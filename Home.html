@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedNexus — Basic Medical Sciences</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            cursive: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            med: {
+              navy: '#0F2544',
+              deep: '#0E223D',
+              slate: '#4A6585',
+              royal: '#1D5FD8',
+              cerulean: '#0E8AC9',
+              ice: '#F0F6FC',
+              mist: '#E3EEF9',
+              band: '#E8F1FB',
+              border: '#D5E4F3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Soft porcelain-ice blue gradient backdrop */
+    body {
+      background: linear-gradient(180deg, #F0F6FC 0%, #EBF3FB 42%, #E3EEF9 100%);
+      color: #0F2544;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic sticky navigation bar */
+    .glass-nav {
+      background: rgba(244, 249, 254, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #D5E4F3;
+    }
+
+    /* Elevated pure white card with soft blue-tinted shadow */
+    .med-card {
+      background: #FFFFFF;
+      border: 1px solid #D5E4F3;
+      box-shadow: 0 10px 30px -12px rgba(15, 37, 68, 0.08), 0 2px 8px -2px rgba(29, 95, 216, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+
+    .med-card:hover {
+      transform: translateY(-6px);
+      border-color: #B8D2EC;
+      box-shadow: 0 22px 44px -14px rgba(15, 37, 68, 0.13), 0 6px 16px -4px rgba(29, 95, 216, 0.08);
+    }
+
+    /* Smooth animated ECG pulse path */
+    @keyframes ecgDraw {
+      0% {
+        stroke-dashoffset: 620;
+      }
+      55% {
+        stroke-dashoffset: 0;
+      }
+      85% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: -620;
+        opacity: 0.75;
+      }
+    }
+
+    .ecg-path {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 620;
+      animation: ecgDraw 4.2s ease-in-out infinite;
+    }
+
+    /* Delicate floating micro-badge motion */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow-1 { animation: floatSoft 5.4s ease-in-out infinite; }
+    .float-slow-2 { animation: floatSoft 6.2s ease-in-out infinite 0.8s; }
+    .float-slow-3 { animation: floatSoft 5.8s ease-in-out infinite 1.6s; }
+
+    /* Smooth pearl fade transition */
+    .pearl-transition {
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+    .pearl-fade-out {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-med-navy">
+
+  <!-- ==================== 1. STICKY TOP NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: Minimal Custom SVG Logo + Wordmark -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform duration-200">
+          <!-- Minimal hexagon + medical pulse SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+            <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3" stroke-width="1.9"/>
+          </svg>
+        </div>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-med-navy">
+          Med<span class="text-med-royal">Nexus</span>
+        </span>
+      </a>
+
+      <!-- Center: Simple Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-med-slate" aria-label="Primary Navigation">
+        <a href="#courses" class="hover:text-med-royal transition-colors py-1">Courses</a>
+        <a href="#pearls" class="hover:text-med-royal transition-colors py-1">Daily Pearls</a>
+        <a href="#highlights" class="hover:text-med-royal transition-colors py-1">About</a>
+      </nav>
+
+      <!-- Right: Subtle Pill CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#courses"
+          class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-med-royal/10 hover:bg-med-royal text-med-royal hover:text-white text-sm font-semibold border border-med-royal/20 transition-all duration-200"
+        >
+          Explore Courses
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-med-border bg-white/80 text-med-navy hover:bg-white transition-colors"
+        >
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-med-border bg-white/95 backdrop-blur-md">
+      <div class="px-5 py-4 space-y-2">
+        <a href="#courses" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Courses</a>
+        <a href="#pearls" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Daily Pearls</a>
+        <a href="#highlights" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">About</a>
+        <div class="pt-2">
+          <a href="#courses" class="mobile-link block w-full text-center px-4 py-2.5 rounded-full bg-med-royal text-white text-sm font-semibold shadow-sm">
+            Explore Courses
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. ELEGANT HERO SECTION ==================== -->
+    <section class="relative pt-14 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+      <!-- Subtle airy glow accents -->
+      <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-blue-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 w-[24rem] h-[24rem] rounded-full bg-sky-200/30 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left Column: Editorial Headline & Actions -->
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-med-border shadow-sm text-med-royal text-xs font-semibold tracking-wide mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-med-cerulean"></span>
+            Basic Medical Sciences
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.12] tracking-tight text-med-navy mb-5">
+            Master the Foundations of Medicine
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed text-med-slate mb-8">
+            MedNexus brings clarity, calm structure, and high-yield depth to your core preclinical studies—designed thoughtfully for focused medical students.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 mb-9">
+            <a
+              href="#courses"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-200"
+            >
+              Browse Courses
+            </a>
+            <a
+              href="#pearls"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white hover:bg-med-ice text-med-royal text-sm font-semibold border border-med-border hover:border-blue-300 shadow-sm transition-all duration-200"
+            >
+              Daily Pearls
+            </a>
+          </div>
+
+          <!-- Minimal Inline Stat Row -->
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-medium text-med-slate">
+            <span class="text-med-navy font-semibold">3 Core Subjects</span>
+            <span class="text-blue-300" aria-hidden="true">&middot;</span>
+            <span class="text-med-navy font-semibold">300 Clinical Pearls</span>
+            <span class="text-blue-300" aria-hidden="true">&middot;</span>
+            <span>Built for Med Students</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Lightweight, Airy ECG Visual Card -->
+        <div class="relative flex items-center justify-center lg:justify-end">
+          <div class="relative w-full max-w-md aspect-[4/3.6] rounded-[2rem] bg-gradient-to-br from-white via-[#F5FAFF] to-[#E5F1FC] border border-med-border shadow-[0_24px_60px_-20px_rgba(15,37,68,0.12)] flex items-center justify-center overflow-hidden p-8">
+            <!-- Subtle Concentric Rings -->
+            <div class="absolute w-72 h-72 rounded-full border border-blue-200/60"></div>
+            <div class="absolute w-52 h-52 rounded-full border border-sky-200/70"></div>
+            <div class="absolute w-32 h-32 rounded-full bg-gradient-to-br from-blue-100/50 to-sky-100/40"></div>
+
+            <!-- Centered Animated ECG Line -->
+            <div class="relative z-10 w-full px-2">
+              <svg viewBox="0 0 420 120" class="w-full h-auto drop-shadow-[0_4px_10px_rgba(29,95,216,0.18)]" fill="none" aria-label="Animated ECG Pulse">
+                <!-- Baseline subtle guide -->
+                <path d="M0 68 H420" stroke="#D5E4F3" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <!-- Smooth ECG Waveform -->
+                <path
+                  class="ecg-path"
+                  d="M0 68 H78 L92 68 L104 52 L116 68 H144 L156 80 L172 18 L188 102 L202 68 H234 L250 48 L268 68 H345 L358 68 L368 58 L380 68 H420"
+                  stroke="url(#ecgGradient)"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <defs>
+                  <linearGradient id="ecgGradient" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0E8AC9" stop-opacity="0.35" />
+                    <stop offset="45%" stop-color="#1D5FD8" />
+                    <stop offset="75%" stop-color="#0E8AC9" />
+                    <stop offset="100%" stop-color="#1D5FD8" stop-opacity="0.35" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <p class="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-med-slate/70">
+                Preclinical Pulse &middot; 72 BPM
+              </p>
+            </div>
+
+            <!-- Floating Micro-Badge: Anatomy -->
+            <div class="float-slow-1 absolute top-6 left-6 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 border border-med-border shadow-md shadow-blue-950/5">
+              <span class="w-2 h-2 rounded-full bg-med-royal"></span>
+              <span class="text-xs font-semibold text-med-navy">Anatomy</span>
+            </div>
+
+            <!-- Floating Micro-Badge: Physiology -->
+            <div class="float-slow-2 absolute top-10 right-6 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 border border-med-border shadow-md shadow-blue-950/5">
+              <span class="w-2 h-2 rounded-full bg-med-cerulean"></span>
+              <span class="text-xs font-semibold text-med-navy">Physiology</span>
+            </div>
+
+            <!-- Floating Micro-Badge: Biochemistry -->
+            <div class="float-slow-3 absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 border border-med-border shadow-md shadow-blue-950/5">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              <span class="text-xs font-semibold text-med-navy">Biochemistry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BASIC MEDICAL SCIENCES COURSES ==================== -->
+    <section id="courses" class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Centered Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-med-royal mb-3">
+            Core Curriculum
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-med-navy mb-4">
+            Basic Medical Sciences
+          </h2>
+          <p class="text-med-slate text-base leading-relaxed">
+            Select a foundational subject below to explore structured lessons, visual concepts, and exam-focused review material.
+          </p>
+        </div>
+
+        <!-- 3-Column Equal-Height Course Card Grid -->
+        <div class="grid md:grid-cols-3 gap-7 lg:gap-8">
+
+          <!-- Card 1: Human Anatomy -->
+          <a
+            href="anatomy.html"
+            class="med-card group relative rounded-2xl overflow-hidden flex flex-col h-full p-8 focus:outline-none focus:ring-2 focus:ring-med-royal"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1D5FD8] to-[#4A8BFF]"></div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 text-med-royal flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="5" r="2.5" />
+                <path d="M12 7.5v8.5" />
+                <path d="M7.5 10.5h9" />
+                <path d="M12 16l-3.5 5" />
+                <path d="M12 16l3.5 5" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-med-navy mb-3 group-hover:text-med-royal transition-colors">
+              Human Anatomy
+            </h3>
+            <p class="text-sm leading-relaxed text-med-slate mb-6 flex-grow">
+              Study the architectural blueprint of the human body—from regional dissections and neuroanatomical pathways to microscopic tissue organization.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Gross Anatomy</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Neuroanatomy</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Histology</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Course</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 2: Human Physiology -->
+          <a
+            href="physiology.html"
+            class="med-card group relative rounded-2xl overflow-hidden flex flex-col h-full p-8 focus:outline-none focus:ring-2 focus:ring-med-cerulean"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0E8AC9] to-[#2BB3D6]"></div>
+            <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 text-med-cerulean flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12h3.5l2.2-5 3.6 10 2.5-5H21" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-med-navy mb-3 group-hover:text-med-cerulean transition-colors">
+              Human Physiology
+            </h3>
+            <p class="text-sm leading-relaxed text-med-slate mb-6 flex-grow">
+              Understand how organ systems cooperate to maintain homeostasis—covering hemodynamics, gas exchange, renal balance, and neural signaling.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Cardiovascular</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Renal</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Respiratory</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Course</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 3: Medical Biochemistry -->
+          <a
+            href="biochemistry.html"
+            class="med-card group relative rounded-2xl overflow-hidden flex flex-col h-full p-8 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#4358D8] to-[#6E82F2]"></div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l6.5 3.75v7.5L12 18l-6.5-3.75v-7.5L12 3z" />
+                <circle cx="12" cy="10.5" r="2.2" />
+                <path d="M12 18v3" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-med-navy mb-3 group-hover:text-indigo-600 transition-colors">
+              Medical Biochemistry
+            </h3>
+            <p class="text-sm leading-relaxed text-med-slate mb-6 flex-grow">
+              Decode the chemical logic of life—from enzymatic kinetics and energy metabolism to vitamins, genetics, and molecular regulation.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Metabolism</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Enzymes</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F0F6FC] border border-[#D5E4F3] text-xs font-medium text-med-slate">Molecular Biology</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600">
+              <span>Open Course</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. AUTOMATIC DAILY MEDICAL PEARLS ==================== -->
+    <section id="pearls" class="py-20 lg:py-24 bg-[#E8F1FB] border-y border-med-border/80">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <!-- Minimal Editorial Heading -->
+        <div class="text-center mb-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-med-royal mb-2.5">
+            DAILY RECALL
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-med-navy">
+            Daily Medical Pearls
+          </h2>
+        </div>
+
+        <!-- Pure White Ultra-Minimal Pearl Card -->
+        <div class="bg-white rounded-3xl border border-med-border shadow-[0_18px_45px_-16px_rgba(15,37,68,0.1)] px-8 py-12 sm:px-14 sm:py-16">
+          <blockquote
+            id="pearlText"
+            class="pearl-transition font-cursive font-semibold text-3xl sm:text-[2.15rem] leading-[1.45] tracking-[0.01em] text-med-navy text-center min-h-[6rem] flex items-center justify-center"
+          >
+            &ldquo;The phrenic nerve arises from cervical roots C3, C4, and C5 &mdash; remember: C3, 4, 5 keeps the diaphragm alive.&rdquo;
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MINIMAL HIGHLIGHTS STRIP ==================== -->
+    <section id="highlights" class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Item 1 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-white border border-med-border text-med-royal flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12l2 2 4-4" />
+                <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-med-navy mb-1">Curated for Exams</h3>
+              <p class="text-xs leading-relaxed text-med-slate">Focused on core preclinical concepts tested in medical assessments.</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-white border border-med-border text-med-cerulean flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-med-navy mb-1">High-Yield Clarity</h3>
+              <p class="text-xs leading-relaxed text-med-slate">Concise explanations that strip away clutter without losing accuracy.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-white border border-med-border text-med-royal flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-med-navy mb-1">Always Accessible</h3>
+              <p class="text-xs leading-relaxed text-med-slate">Fast, lightweight, and comfortably readable on any phone or desktop.</p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-white border border-med-border text-med-cerulean flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-med-navy mb-1">Structured Learning</h3>
+              <p class="text-xs leading-relaxed text-med-slate">Logical progression across anatomy, physiology, and biochemistry.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. CLEAN MINIMAL FOOTER ==================== -->
+  <footer class="bg-med-deep text-blue-100">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-9 border-b border-white/10">
+        <!-- Left: Logo + Brief Tagline -->
+        <div>
+          <a href="#top" class="inline-flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center">
+              <svg class="w-4.5 h-4.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+                <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3"/>
+              </svg>
+            </div>
+            <span class="font-serif text-xl font-semibold text-white">MedNexus</span>
+          </a>
+          <p class="text-xs sm:text-sm text-blue-200/80 max-w-xs">
+            A calm, high-yield foundation for Basic Medical Sciences.
+          </p>
+        </div>
+
+        <!-- Right: Course Navigation Links (No Social Media) -->
+        <nav class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium" aria-label="Footer Courses">
+          <a href="anatomy.html" class="text-blue-100/90 hover:text-white transition-colors">Human Anatomy</a>
+          <a href="physiology.html" class="text-blue-100/90 hover:text-white transition-colors">Human Physiology</a>
+          <a href="biochemistry.html" class="text-blue-100/90 hover:text-white transition-colors">Medical Biochemistry</a>
+        </nav>
+      </div>
+
+      <!-- Subtle Copyright Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <p>&copy; 2026 MedNexus. All rights reserved.</p>
+        <p>Basic Medical Sciences Education</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', !isHidden);
+      menuCloseIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 300 Distinct High-Yield Daily Medical Pearls (100 per Subject)
+    const pearlBanks = {
+      anatomy: {
+        label: 'Human Anatomy',
+        items: [
+          'The phrenic nerve arises from cervical roots C3, C4, and C5 — remember: C3, 4, 5 keeps the diaphragm alive.',
+          'The left recurrent laryngeal nerve hooks beneath the aortic arch (ligamentum arteriosum), whereas the right hooks beneath the right subclavian artery.',
+          'The middle meningeal artery runs directly beneath the pterion; trauma here classically causes an epidural hematoma.',
+          'The femoral vein lies medial to the femoral artery in the femoral triangle (NAVEL: Nerve, Artery, Vein, Empty space, Lymphatics).',
+          'The carpal tunnel contains the median nerve and nine flexor tendons: four FDS, four FDP, and one FPL.',
+          'The radial nerve travels in the spiral groove of the humerus; midshaft humeral fractures classically cause wrist drop.',
+          'The axillary nerve wraps around the surgical neck of the humerus and innervates the deltoid and teres minor.',
+          'The ulnar nerve passes posterior to the medial epicondyle and supplies most intrinsic muscles of the hand.',
+          'The long thoracic nerve (C5–C7) innervates serratus anterior; injury produces a winged scapula.',
+          'The sciatic nerve usually exits the pelvis inferior to the piriformis muscle through the greater sciatic foramen.',
+          'The common fibular nerve wraps around the fibular neck; injury leads to foot drop and loss of eversion.',
+          'The cavernous sinus contains CN III, IV, V1, V2, CN VI, and the internal carotid artery; CN VI lies closest to the artery.',
+          'The internal jugular vein, common carotid artery, and vagus nerve travel together inside the carotid sheath.',
+          'The right main bronchus is wider, shorter, and more vertical than the left, making it the most common site for aspirated foreign bodies.',
+          'The thoracic duct drains lymph from the entire body except the right upper quadrant, emptying into the left venous angle.',
+          'The coronary sinus lies in the posterior atrioventricular groove and drains most myocardial venous blood into the right atrium.',
+          'The SA node is supplied by the right coronary artery in roughly 60% of individuals.',
+          'The AV node is supplied by the right coronary artery in about 80–90% of people (right-dominant circulation).',
+          'The anterior interventricular (LAD) artery supplies the anterior two-thirds of the interventricular septum.',
+          'The portal triad consists of the hepatic portal vein, hepatic artery proper, and common bile duct.',
+          'The hepatoduodenal ligament contains the portal triad and forms the anterior border of the epiploic foramen.',
+          'The superior mesenteric artery arises from the abdominal aorta at the L1 vertebral level.',
+          'The celiac trunk arises at T12 and gives off the left gastric, splenic, and common hepatic arteries.',
+          'The inferior mesenteric artery arises at L3 and supplies the hindgut from the distal transverse colon to the upper rectum.',
+          'The left renal vein passes anterior to the aorta and posterior to the SMA, making it vulnerable to nutcracker compression.',
+          'The left gonadal vein drains into the left renal vein, while the right gonadal vein drains directly into the IVC.',
+          'The ureter passes inferior to the uterine artery in females and the vas deferens in males ("water under the bridge").',
+          'The adult spinal cord typically terminates at the L1–L2 intervertebral disc level as the conus medullaris.',
+          'Lumbar puncture is safely performed at L3–L4 or L4–L5 (intercristal plane) to avoid the spinal cord.',
+          'The circle of Willis links the internal carotid and vertebrobasilar systems at the base of the brain.',
+          'The facial nerve (CN VII) exits the skull via the stylomastoid foramen before branching inside the parotid gland.',
+          'The trigeminal nerve divisions exit via the superior orbital fissure (V1), foramen rotundum (V2), and foramen ovale (V3).',
+          'The foramen spinosum transmits the middle meningeal artery and vein into the middle cranial fossa.',
+          'The internal acoustic meatus transmits CN VII, CN VIII, and the labyrinthine artery.',
+          'The jugular foramen transmits CN IX, CN X, CN XI, and the internal jugular vein.',
+          'The hypoglossal canal transmits CN XII; a unilateral lesion causes the tongue to deviate toward the injured side.',
+          'The cribriform plate transmits olfactory nerve fibers; fracture can cause anosmia and CSF rhinorrhea.',
+          'The optic canal transmits CN II and the ophthalmic artery into the orbit.',
+          'The abducens nerve (CN VI) has the longest intracranial course, making it sensitive to raised intracranial pressure.',
+          'The superior oblique muscle is innervated by CN IV (trochlear) and depresses the adducted eye.',
+          'The lateral rectus muscle is innervated by CN VI (abducens) and abducts the eye.',
+          'The genioglossus muscle protrudes the tongue and is innervated by the hypoglossal nerve (CN XII).',
+          'All intrinsic laryngeal muscles are innervated by the recurrent laryngeal nerve except the cricothyroid (external laryngeal nerve).',
+          'The diaphragm has three major openings: caval (T8), esophageal (T10), and aortic (T12).',
+          'The sternal angle (of Louis) marks the T4–T5 level, second costal cartilage, aortic arch boundary, and tracheal carina.',
+          'The azygos vein arches over the right main bronchus to drain directly into the superior vena cava.',
+          'The esophagus narrows at four sites: cricopharyngeus, aortic arch, left main bronchus, and diaphragmatic hiatus.',
+          'McBurney’s point lies one-third of the distance from the right anterior superior iliac spine to the umbilicus.',
+          'The pectinate line separates the visceral upper anal canal from the somatic lower canal innervated by the pudendal nerve.',
+          'The spleen sits beneath the left 9th, 10th, and 11th ribs.',
+          'The pancreas is primarily retroperitoneal, except for its tail within the splenorenal ligament.',
+          'The second (descending) part of the duodenum receives the major duodenal papilla (ampulla of Vater).',
+          'The gastroduodenal artery runs posterior to the first part of the duodenum; posterior ulcers risk severe bleeding.',
+          'The lesser omentum is formed by the hepatogastric and hepatoduodenal ligaments.',
+          'The superior gluteal nerve exits the greater sciatic foramen superior to the piriformis muscle.',
+          'Injury to the superior gluteal nerve weakens gluteus medius and minimus, causing a positive Trendelenburg sign.',
+          'The inferior gluteal nerve innervates gluteus maximus, the primary extensor of the flexed thigh.',
+          'The femoral nerve (L2–L4) innervates the anterior thigh compartment (quadriceps, sartorius, pectineus).',
+          'The obturator nerve (L2–L4) innervates the medial (adductor) compartment of the thigh.',
+          'The tibial nerve supplies the posterior compartment of the leg and plantar flexes the foot.',
+          'The deep fibular nerve supplies the anterior compartment of the leg and sensation to the first dorsal web space.',
+          'The superficial fibular nerve supplies fibularis longus and brevis (eversion) and most of the dorsum of the foot.',
+          'The rotator cuff muscles are supraspinatus, infraspinatus, teres minor, and subscapularis (SITS).',
+          'Supraspinatus initiates the first 15 degrees of shoulder abduction and is the most frequently torn rotator cuff tendon.',
+          'The anatomical snuffbox is bordered by abductor pollicis longus, extensor pollicis brevis, and extensor pollicis longus.',
+          'The scaphoid bone forms the floor of the anatomical snuffbox and is prone to avascular necrosis.',
+          'The radial artery crosses the floor of the anatomical snuffbox.',
+          'The brachial artery bifurcates into the radial and ulnar arteries at the neck of the radius in the cubital fossa.',
+          'Contents of the cubital fossa (medial to lateral): Median nerve, Brachial artery, Biceps tendon, Radial nerve.',
+          'The palmar cutaneous branch of the median nerve runs superficial to the flexor retinaculum, sparing thenar sensation in carpal tunnel syndrome.',
+          'The recurrent branch of the median nerve supplies the thenar muscles.',
+          'The deep branch of the ulnar nerve supplies the hypothenar muscles, interossei, adductor pollicis, and ulnar two lumbricals.',
+          'The dorsal interossei abduct the digits (DAB), while the palmar interossei adduct the digits (PAD).',
+          'The lumbar plexus lies embedded within the substance of the psoas major muscle.',
+          'The pudendal nerve (S2–S4) hooks around the ischial spine before entering the pudendal (Alcock) canal.',
+          'The inguinal ligament forms the floor of the inguinal canal, reinforced medially by the lacunar ligament.',
+          'Direct inguinal hernias protrude medial to the inferior epigastric vessels through Hesselbach’s triangle.',
+          'Indirect inguinal hernias pass lateral to the inferior epigastric vessels through the deep inguinal ring.',
+          'Femoral hernias pass inferior to the inguinal ligament and medial to the femoral vein.',
+          'The costodiaphragmatic recess is the lowest pleural reflection where small pleural effusions first collect.',
+          'Thoracentesis is performed just superior to a rib’s upper border to avoid the subcostal neurovascular bundle (VAN).',
+          'The right lung has three lobes (superior, middle, inferior) and two fissures (horizontal and oblique).',
+          'The left lung has two lobes, one oblique fissure, a cardiac notch, and a lingula.',
+          'The bronchopulmonary segment is the smallest surgically resectable functional unit of the lung.',
+          'The ligamentum teres hepatis is the fibrous remnant of the obliterated left umbilical vein.',
+          'The ligamentum venosum is the fibrous remnant of the fetal ductus venosus.',
+          'The fossa ovalis in the right atrium is the remnant of the fetal foramen ovale.',
+          'The median umbilical ligament is the remnant of the fetal urachus connecting the bladder apex to the umbilicus.',
+          'The posterior limb of the internal capsule carries corticospinal motor and thalamocortical sensory fibers.',
+          'The lentiform nucleus comprises the putamen and the globus pallidus.',
+          'The blood-brain barrier is maintained by capillary endothelial tight junctions supported by astrocyte foot processes.',
+          'The tentorium cerebelli separates the occipital lobes of the cerebrum from the cerebellum.',
+          'The falx cerebri encloses the superior sagittal sinus along its upper attached border.',
+          'The valveless vertebral venous plexus (Batson’s plexus) provides a route for pelvic metastasis to the spine.',
+          'The stellate (cervicothoracic) ganglion lies anterior to the neck of the first rib.',
+          'Sensory branches of the cervical plexus emerge at Erb’s point on the posterior border of sternocleidomastoid.',
+          'The lingual nerve loops twice around the submandibular duct (Wharton’s duct) in the floor of the mouth.',
+          'The parotid duct (Stensen’s duct) pierces the buccinator muscle opposite the upper second molar.',
+          'The external carotid artery gives off branches in the neck, whereas the internal carotid gives off no cervical branches.',
+          'In the anatomical position, the body stands upright, eyes forward, feet flat, arms at the sides, and palms facing anteriorly.'
+        ]
+      },
+      physiology: {
+        label: 'Human Physiology',
+        items: [
+          'By the Frank-Starling law, greater ventricular preload stretches sarcomeres and increases stroke volume.',
+          'Cardiac output (CO) equals heart rate multiplied by stroke volume: CO = HR × SV.',
+          'Mean arterial pressure (MAP) is approximated by DBP + ⅓(SBP − DBP), or CO × Total Peripheral Resistance.',
+          'Poiseuille’s law shows resistance is inversely proportional to vessel radius to the fourth power (R ∝ 1/r⁴).',
+          'Arterioles are the primary site of systemic vascular resistance and blood pressure regulation.',
+          'The SA node depolarizes fastest via the funny sodium current (If), serving as the heart’s natural pacemaker.',
+          'Phase 0 of the ventricular action potential is driven by rapid opening of voltage-gated Na⁺ channels.',
+          'Phase 2 (the plateau phase) balances inward Ca²⁺ current against outward K⁺ current.',
+          'Phase 3 repolarization occurs when Ca²⁺ channels close and delayed rectifier K⁺ channels open.',
+          'The AV node delays conduction to allow complete ventricular filling before systolic contraction.',
+          'The S1 heart sound reflects closure of the mitral and tricuspid valves at the onset of systole.',
+          'The S2 heart sound reflects closure of the aortic and pulmonic valves at the onset of diastole.',
+          'Normal left ventricular ejection fraction ranges from roughly 55% to 70%.',
+          'The baroreceptor reflex buffers acute blood pressure swings via CN IX (carotid sinus) and CN X (aortic arch).',
+          'Atrial natriuretic peptide (ANP) is released during atrial stretch and promotes natriuresis and vasodilation.',
+          'The oxyhemoglobin curve shifts right with elevated CO₂, H⁺, temperature, or 2,3-BPG (CADET, face Right).',
+          'A rightward shift facilitates oxygen unloading in metabolically active peripheral tissues.',
+          'Fetal hemoglobin (HbF) binds 2,3-BPG weakly, shifting the curve left to draw oxygen across the placenta.',
+          'Pulmonary surfactant from Type II pneumocytes lowers alveolar surface tension (Laplace’s law: P = 2T/r).',
+          'Alveolar ventilation equals (Tidal Volume − Dead Space) × Respiratory Rate.',
+          'Normal physiologic dead space is roughly 150 mL in an average adult.',
+          'The V/Q ratio is highest at the lung apex and lowest at the lung base when upright.',
+          'Hypoxic pulmonary vasoconstriction diverts blood away from poorly ventilated alveoli.',
+          'Most carbon dioxide travels in blood as bicarbonate (HCO₃⁻) via red cell carbonic anhydrase.',
+          'The Haldane effect states that deoxygenated hemoglobin carries carbon dioxide more readily.',
+          'The Bohr effect states that elevated CO₂ and H⁺ reduce hemoglobin’s affinity for oxygen.',
+          'Central chemoreceptors in the medulla primarily sense CSF pH changes driven by arterial CO₂.',
+          'Peripheral chemoreceptors (carotid and aortic bodies) respond strongly when PaO₂ drops below ~60 mmHg.',
+          'Glomerular filtration rate (GFR) is governed by Starling hydrostatic and oncotic pressures across the glomerulus.',
+          'The afferent arteriole regulates GFR through myogenic tone and macula densa tubuloglomerular feedback.',
+          'The proximal convoluted tubule reabsorbs ~65–70% of filtered Na⁺ and water, and nearly all glucose and amino acids.',
+          'Para-aminohippuric acid (PAH) clearance estimates effective renal plasma flow.',
+          'Inulin and creatinine clearance are used to estimate glomerular filtration rate (GFR).',
+          'Filtration fraction equals GFR divided by Renal Plasma Flow (normally ~0.20).',
+          'The thick ascending limb of Henle actively pumps Na⁺/K⁺/2Cl⁻ and is impermeable to water.',
+          'Antidiuretic hormone (ADH) inserts aquaporin-2 channels into principal cells of the collecting duct.',
+          'Aldosterone promotes Na⁺ reabsorption and K⁺/H⁺ secretion in the late distal tubule and collecting duct.',
+          'RAAS is triggered by low renal perfusion, decreased NaCl at the macula densa, or β₁-adrenergic stimulation.',
+          'Angiotensin II preferentially constricts the efferent arteriole to help preserve GFR during low flow.',
+          'Arterial blood pH is tightly buffered between 7.35 and 7.45 by bicarbonate, phosphate, and proteins.',
+          'Henderson-Hasselbalch links pH to bicarbonate and CO₂: pH = 6.1 + log([HCO₃⁻] / [0.03 × PaCO₂]).',
+          'Metabolic acidosis prompts compensatory hyperventilation (Kussmaul breathing) to lower PaCO₂.',
+          'Neuronal resting membrane potential (~−70 mV) sits closest to the equilibrium potential for K⁺.',
+          'The Na⁺/K⁺-ATPase exports 3 Na⁺ and imports 2 K⁺ per ATP, maintaining the resting gradient.',
+          'Myelination enables rapid saltatory conduction between nodes of Ranvier.',
+          'Spatial and temporal summation of synaptic potentials occur at the axon hillock.',
+          'During the absolute refractory period, inactivated Na⁺ channels prevent a new action potential.',
+          'Skeletal muscle excitation-contraction coupling links DHP receptors directly to ryanodine receptors.',
+          'Calcium binds troponin C to shift tropomyosin and expose actin binding sites for myosin.',
+          'Smooth muscle contraction depends on calcium-calmodulin activation of myosin light chain kinase.',
+          'ATP binding detaches myosin from actin; ATP depletion produces muscle rigor.',
+          'Sympathetic postganglionic fibers release norepinephrine, except at eccrine sweat glands (acetylcholine).',
+          'Both preganglionic and postganglionic parasympathetic fibers release acetylcholine.',
+          'β₁ receptors raise heart rate, contractility, AV conduction, and renin release via Gs (↑ cAMP).',
+          'β₂ receptors mediate bronchodilation, uterine relaxation, and skeletal muscle vasodilation.',
+          'α₁ receptors trigger vascular smooth muscle vasoconstriction and pupillary dilation via Gq.',
+          'Gastrin from antral G cells stimulates parietal cell acid secretion and gastric motility.',
+          'Secretin from duodenal S cells stimulates pancreatic bicarbonate secretion in response to acid.',
+          'CCK from I cells responds to fats and amino acids by triggering gallbladder contraction and enzyme release.',
+          'Intrinsic factor from parietal cells is required for vitamin B₁₂ absorption in the terminal ileum.',
+          'Bile salts are recycled primarily in the terminal ileum via enterohepatic circulation.',
+          'The migrating motor complex (MMC) clears the GI tract during fasting under motilin control.',
+          'Segmentation mixes intestinal chyme, while peristalsis propels it forward.',
+          'Parietal cells secrete HCl via the apical H⁺/K⁺-ATPase pump.',
+          'Duodenal enteropeptidase activates pancreatic trypsinogen to trypsin, initiating zymogen activation.',
+          'Insulin from pancreatic β-cells is anabolic and lowers blood glucose.',
+          'GLUT-4 is the insulin-dependent glucose transporter in skeletal muscle and adipose tissue.',
+          'Glucagon from pancreatic α-cells raises blood glucose via glycogenolysis and gluconeogenesis.',
+          'Thyroid hormones (T₃, T₄) elevate basal metabolic rate and β-adrenergic receptor expression.',
+          'T₃ is the more active thyroid hormone; peripheral deiodinase converts T₄ into T₃.',
+          'Parathyroid hormone (PTH) raises serum calcium and lowers serum phosphate.',
+          'Calcitonin from thyroid C-cells lowers serum calcium by inhibiting osteoclasts.',
+          'Cortisol elevates blood glucose, dampens inflammation, and preserves vascular tone.',
+          'Growth hormone drives linear bone growth primarily via hepatic IGF-1.',
+          'Prolactin secretion is tonically inhibited by hypothalamic dopamine.',
+          'Oxytocin drives uterine contractions and milk let-down via positive feedback loops.',
+          'The mid-cycle LH surge triggers ovulation roughly 24–36 hours later.',
+          'Progesterone from the corpus luteum maintains the secretory endometrium in the luteal phase.',
+          'hCG rescues the corpus luteum in early pregnancy until placental hormone production takes over.',
+          'Erythropoietin (EPO) is secreted by renal peritubular cells in response to hypoxia.',
+          'Normal serum osmolality is ~275–295 mOsm/kg (2[Na⁺] + Glucose/18 + BUN/2.8).',
+          'Total body water represents ~60% of body weight: two-thirds intracellular, one-third extracellular.',
+          'Sodium (Na⁺) is the principal extracellular cation; potassium (K⁺) is the principal intracellular cation.',
+          'Capillary Starling forces balance hydrostatic filtration against oncotic reabsorption.',
+          'Plasma albumin provides the majority of colloid oncotic pressure.',
+          'Autoregulation keeps cerebral and renal blood flow steady across wide mean arterial pressures.',
+          'Hypercapnia causes potent cerebral vasodilation, rapidly increasing cerebral blood flow.',
+          'Tight junctions between Sertoli cells form the blood-testis barrier.',
+          'LH stimulates Leydig cells to synthesize testosterone.',
+          'FSH stimulates Sertoli cells to produce androgen-binding protein and inhibin B.',
+          'During near accommodation, ciliary muscle contraction loosens zonular fibers so the lens thickens.',
+          'Rods support dim-light vision via rhodopsin, while cones mediate color and sharp central vision.',
+          'In darkness, high cGMP keeps retinal Na⁺/Ca²⁺ channels open (the dark current).',
+          'High-frequency sounds vibrate the stiff base of the basilar membrane inside the cochlea.',
+          'Semicircular canals detect angular acceleration; utricle and saccule detect linear acceleration.',
+          'Deep slow-wave sleep (N3) displays high-amplitude delta waves on EEG.',
+          'REM sleep features vivid dreaming, rapid eye movements, and skeletal muscle atonia.',
+          'The preoptic anterior hypothalamus sets and regulates core body temperature.',
+          'Heat dissipates via radiation, conduction, convection, and sweat evaporation.',
+          'Negative feedback loops are the cornerstone of physiological homeostasis.'
+        ]
+      },
+      biochemistry: {
+        label: 'Medical Biochemistry',
+        items: [
+          'Phosphofructokinase-1 (PFK-1) is the rate-limiting enzyme of glycolysis, activated by AMP and fructose-2,6-bisphosphate.',
+          'Hexokinase has a low Km (high affinity), while liver and β-cell glucokinase has a high Km and high Vmax.',
+          'Aerobic glycolysis nets 2 ATP, 2 NADH, and 2 pyruvate per glucose molecule.',
+          'Anaerobic glycolysis relies on lactate dehydrogenase to regenerate NAD⁺ from NADH.',
+          'Pyruvate dehydrogenase requires five cofactors: B₁, B₂, B₃, B₅, and lipoic acid.',
+          'The TCA cycle occurs in the mitochondrial matrix and yields 3 NADH, 1 FADH₂, 1 GTP, and 2 CO₂ per acetyl-CoA.',
+          'Isocitrate dehydrogenase is a major rate-limiting enzyme of the TCA cycle, inhibited by ATP and NADH.',
+          'Electron transport chain Complexes I–IV sit in the inner mitochondrial membrane and pump protons.',
+          'ATP synthase (Complex V) uses the proton gradient to phosphorylate ADP into ATP.',
+          'Each NADH yields ~2.5 ATP in oxidative phosphorylation; each FADH₂ yields ~1.5 ATP.',
+          'Carbon monoxide and cyanide inhibit Complex IV (cytochrome c oxidase), halting aerobic ATP production.',
+          'Gluconeogenesis bypasses glycolysis’s irreversible steps using pyruvate carboxylase, PEPCK, F-1,6-BPase, and G-6-Pase.',
+          'Glucose-6-phosphatase is present in the liver and kidney, but absent in skeletal muscle.',
+          'Glycogen phosphorylase is the rate-limiting enzyme of glycogenolysis and requires vitamin B₆.',
+          'Glycogen synthase is the rate-limiting enzyme of glycogenesis, activated by insulin.',
+          'The pentose phosphate pathway operates in the cytoplasm to generate NADPH and ribose-5-phosphate.',
+          'G6PD deficiency impairs NADPH generation, leaving red cells vulnerable to oxidative hemolysis.',
+          'NADPH powers fatty acid synthesis, cholesterol synthesis, cytochrome P450s, and the respiratory burst.',
+          'Acetyl-CoA carboxylase is the rate-limiting enzyme of fatty acid synthesis and requires biotin (B₇).',
+          'CPT-1 shuttles long-chain fatty acids into mitochondria for β-oxidation and is inhibited by malonyl-CoA.',
+          'β-oxidation cleaves fatty acids into 2-carbon acetyl-CoA units while generating NADH and FADH₂.',
+          'HMG-CoA reductase is the rate-limiting step of cholesterol synthesis and is inhibited by statins.',
+          'Ketone bodies are synthesized in liver mitochondria during prolonged fasting or low insulin.',
+          'The liver cannot use ketone bodies as fuel because it lacks thiophorase.',
+          'Carbamoyl phosphate synthetase I (CPS-I) is the rate-limiting enzyme of the urea cycle.',
+          'The urea cycle spans the mitochondria and cytoplasm, converting toxic ammonia into urea.',
+          'The nine essential amino acids must come from the diet (Phe, Val, Thr, Trp, Ile, Met, His, Leu, Lys).',
+          'All standard amino acids except glycine are chiral and exist in the L-configuration in human proteins.',
+          'Proline acts as a rigid helix breaker inside α-helices and is abundant in collagen.',
+          'Glycine appears at every third residue in collagen’s triple helix because of its compact side chain.',
+          'Vitamin C is required by prolyl and lysyl hydroxylases in collagen synthesis; deficiency causes scurvy.',
+          'Km is the substrate concentration at which enzyme velocity reaches half of Vmax.',
+          'Competitive inhibitors raise apparent Km while leaving Vmax unchanged.',
+          'Noncompetitive inhibitors lower Vmax without changing Km.',
+          'On a Lineweaver-Burk plot, the y-intercept is 1/Vmax and the x-intercept is −1/Km.',
+          'Allosteric enzymes exhibit sigmoidal kinetics reflecting cooperative substrate binding.',
+          'Protein phosphorylation is a reversible covalent switch mediated by kinases and phosphatases.',
+          'De novo purine synthesis builds the ring using glycine, aspartate, glutamine, CO₂, and folate.',
+          'PRPP amidotransferase is the committed, rate-limiting step of purine synthesis.',
+          'Xanthine oxidase produces uric acid from purines and is inhibited by allopurinol.',
+          'Lesch-Nyhan syndrome results from HGPRT deficiency in the purine salvage pathway.',
+          'DNA replication is semiconservative, bidirectional, and always runs 5′ → 3′.',
+          'DNA helicase unwinds the helix; topoisomerase relieves supercoiling ahead of the fork.',
+          'The lagging strand is synthesized as Okazaki fragments joined by DNA ligase.',
+          'Telomerase is a reverse transcriptase that preserves chromosome ends in stem and germ cells.',
+          'Eukaryotic RNA polymerase II transcribes mRNA starting near the TATA box.',
+          'mRNA processing adds a 5′ cap, a 3′ poly-A tail, and splices out introns.',
+          'Alternative splicing enables one gene to generate multiple protein isoforms.',
+          'The genetic code is degenerate, unambiguous, non-overlapping, and nearly universal.',
+          'AUG is the start codon (methionine); UAA, UAG, and UGA are stop codons.',
+          'Eukaryotic ribosomes are 80S (40S + 60S); prokaryotic ribosomes are 70S (30S + 50S).',
+          'Peptidyl transferase activity is catalyzed by ribosomal RNA (a ribozyme).',
+          'Chaperones guide protein folding; ubiquitin marks misfolded proteins for proteasomal destruction.',
+          'Silent mutations alter a base without changing the encoded amino acid.',
+          'Missense mutations swap one amino acid for another (e.g., Glu → Val in sickle cell disease).',
+          'Nonsense mutations introduce a premature stop codon, truncating the protein.',
+          'Frameshift mutations arise from insertions or deletions not divisible by three.',
+          'Histone acetylation opens chromatin (euchromatin), favoring active gene transcription.',
+          'Chylomicrons transport dietary triglycerides from the gut via lymphatics.',
+          'VLDL carries endogenous triglycerides from the liver to peripheral tissues.',
+          'LDL delivers cholesterol to cells via ApoB-100 receptor-mediated endocytosis.',
+          'HDL performs reverse cholesterol transport back to the liver.',
+          'Lipoprotein lipase (LPL) hydrolyzes triglycerides and is activated by ApoC-II.',
+          'Fat-soluble vitamins (A, D, E, K) depend on bile salts for intestinal absorption.',
+          'Vitamin A (11-cis-retinal) is vital for vision and epithelial differentiation.',
+          'Vitamin D is hydroxylated first in the liver (25-OH) and then in the kidney (1,25-OH₂ calcitriol).',
+          'Vitamin E acts as a lipid-soluble antioxidant protecting membranes from peroxidation.',
+          'Vitamin K enables γ-carboxylation of clotting factors II, VII, IX, X, and proteins C and S.',
+          'Thiamine (B₁) deficiency impairs PDH, α-ketoglutarate dehydrogenase, and transketolase.',
+          'Riboflavin (B₂) is the precursor for FAD and FMN redox cofactors.',
+          'Niacin (B₃) forms NAD⁺ and NADP⁺; deficiency causes pellagra.',
+          'Pantothenic acid (B₅) is an essential building block of coenzyme A (CoA).',
+          'Pyridoxine (B₆) forms PLP for transamination, decarboxylation, and ALA synthase.',
+          'Biotin (B₇) serves as a cofactor for carboxylation reactions.',
+          'Folate (B₉) carries one-carbon units needed for dTMP and purine synthesis.',
+          'Cobalamin (B₁₂) is required by methionine synthase and methylmalonyl-CoA mutase.',
+          'Heme synthesis starts in mitochondria with ALA synthase, the rate-limiting step.',
+          'Unconjugated bilirubin is conjugated with glucuronic acid in the liver for excretion.',
+          'The Cori cycle returns muscle lactate to the liver for gluconeogenesis.',
+          'The glucose-alanine cycle safely transports nitrogen from muscle to liver.',
+          'ATP stores accessible energy in its high-energy phosphoanhydride bonds.',
+          'A molecule’s isoelectric point (pI) is the pH at which its net charge is zero.',
+          'Buffers work best within ±1 pH unit of their pKa.',
+          'The hydrophobic effect drives protein folding by burying nonpolar residues inward.',
+          'Disulfide bonds covalently cross-link oxidized cysteine residues in secreted proteins.',
+          'Hemoglobin shows positive cooperativity (sigmoidal curve); myoglobin is hyperbolic.',
+          'Aspirin irreversibly acetylates a serine residue in COX-1 and COX-2.',
+          'Superoxide dismutase, catalase, and glutathione peroxidase clear reactive oxygen species.',
+          'Nitric oxide (NO) is made from arginine and raises cGMP to relax smooth muscle.',
+          'cAMP activates protein kinase A, while IP₃ triggers ER calcium release.',
+          'Receptor tyrosine kinases autophosphorylate upon ligand binding (e.g., insulin receptor).',
+          'PCR amplifies DNA through repeated denaturation, annealing, and Taq extension cycles.',
+          'ELISA uses enzyme-linked antibodies to quantify target antigens or antibodies.',
+          'Western blotting identifies proteins separated by SDS-PAGE using specific antibodies.',
+          'Northern blotting detects RNA; Southern blotting detects DNA.',
+          'Epigenetic modifications alter gene expression without changing the DNA sequence.',
+          'Mitochondrial DNA is circular, maternally inherited, and lacks histones.',
+          'A high insulin/glucagon ratio promotes glycolysis, glycogenesis, and lipogenesis.',
+          'Fasting lowers insulin/glucagon, driving glycogenolysis, gluconeogenesis, and ketogenesis.',
+          'Metabolic compartmentalization keeps opposing pathways cleanly regulated.'
+        ]
+      }
+    };
+
+    // Interleave all 300 pearls (100 Anatomy, 100 Physiology, 100 Biochemistry)
+    // into one continuous, hands-free rotating sequence
+    const allPearls = [];
+    const maxLen = Math.max(
+      pearlBanks.anatomy.items.length,
+      pearlBanks.physiology.items.length,
+      pearlBanks.biochemistry.items.length
+    );
+    for (let i = 0; i < maxLen; i++) {
+      if (pearlBanks.anatomy.items[i]) allPearls.push(pearlBanks.anatomy.items[i]);
+      if (pearlBanks.physiology.items[i]) allPearls.push(pearlBanks.physiology.items[i]);
+      if (pearlBanks.biochemistry.items[i]) allPearls.push(pearlBanks.biochemistry.items[i]);
+    }
+
+    // Fisher-Yates shuffle so the starting pearl and rotation order are newly
+    // randomized on every page load or refresh
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    shuffleArray(allPearls);
+
+    let currentPearlIndex = 0;
+    const ROTATE_MS = 60000; // 60 seconds
+
+    const pearlText = document.getElementById('pearlText');
+
+    function renderPearl(animate = true) {
+      const apply = () => {
+        pearlText.textContent = `\u201C${allPearls[currentPearlIndex]}\u201D`;
+      };
+
+      if (!animate) {
+        apply();
+        return;
+      }
+
+      pearlText.classList.add('pearl-fade-out');
+      setTimeout(() => {
+        apply();
+        pearlText.classList.remove('pearl-fade-out');
+      }, 260);
+    }
+
+    // Automatically cross-fade to the next pearl every 60 seconds with zero user controls
+    setInterval(() => {
+      currentPearlIndex = (currentPearlIndex + 1) % allPearls.length;
+      renderPearl(true);
+    }, ROTATE_MS);
+
+    // Initial render
+    renderPearl(false);
+  </script>
+</body>
+</html>
