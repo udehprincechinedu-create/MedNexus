@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Anatomy — MedNexus</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            med: {
+              navy: '#0F2544',
+              deep: '#0E223D',
+              slate: '#4A6585',
+              royal: '#1D5FD8',
+              cerulean: '#0E8AC9',
+              ice: '#F0F6FC',
+              mist: '#E3EEF9',
+              band: '#E8F1FB',
+              border: '#D5E4F3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Soft porcelain-ice blue gradient backdrop matching index.html */
+    body {
+      background: linear-gradient(180deg, #F0F6FC 0%, #EBF3FB 42%, #E3EEF9 100%);
+      color: #0F2544;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic sticky navigation bar */
+    .glass-nav {
+      background: rgba(244, 249, 254, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #D5E4F3;
+    }
+
+    /* Elevated pure white card with soft blue-tinted shadow & hover glow */
+    .med-card {
+      background: #FFFFFF;
+      border: 1px solid #D5E4F3;
+      box-shadow: 0 10px 30px -12px rgba(15, 37, 68, 0.08), 0 2px 8px -2px rgba(29, 95, 216, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+
+    .med-card:hover {
+      transform: translateY(-6px);
+      border-color: #B8D2EC;
+      box-shadow: 0 22px 44px -14px rgba(15, 37, 68, 0.13), 0 6px 16px -4px rgba(29, 95, 216, 0.1);
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col selection:bg-blue-100 selection:text-med-navy">
+
+  <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: MedNexus SVG Logo + Wordmark linking to index.html -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform duration-200">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+            <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3" stroke-width="1.9"/>
+          </svg>
+        </div>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-med-navy">
+          Med<span class="text-med-royal">Nexus</span>
+        </span>
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-med-slate" aria-label="Primary Navigation">
+        <a href="index.html" class="hover:text-med-royal transition-colors py-1">Home</a>
+        <a href="#modules" class="text-med-royal font-semibold py-1">Modules</a>
+        <a href="physiology.html" class="hover:text-med-royal transition-colors py-1">Physiology</a>
+        <a href="biochemistry.html" class="hover:text-med-royal transition-colors py-1">Biochemistry</a>
+      </nav>
+
+      <!-- Right: Back to Homepage Pill + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="index.html"
+          class="hidden sm:inline-flex items-center gap-1.5 justify-center px-5 py-2.5 rounded-full bg-med-royal/10 hover:bg-med-royal text-med-royal hover:text-white text-sm font-semibold border border-med-royal/20 transition-all duration-200"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Homepage</span>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-med-border bg-white/80 text-med-navy hover:bg-white transition-colors"
+        >
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-med-border bg-white/95 backdrop-blur-md">
+      <div class="px-5 py-4 space-y-2">
+        <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">&larr; Back to Homepage</a>
+        <a href="#modules" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-med-royal bg-med-ice/70">Anatomy Modules</a>
+        <a href="physiology.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Human Physiology</a>
+        <a href="biochemistry.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Medical Biochemistry</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden">
+      <!-- Subtle airy glow accents -->
+      <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-blue-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 w-[22rem] h-[22rem] rounded-full bg-sky-200/30 blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Breadcrumb Navigation -->
+        <nav class="flex items-center gap-2 text-xs sm:text-sm font-medium text-med-slate mb-8" aria-label="Breadcrumb">
+          <a href="index.html" class="inline-flex items-center gap-1.5 hover:text-med-royal transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="M12 19l-7-7 7-7" />
+            </svg>
+            <span>Home</span>
+          </a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <span class="text-med-navy font-semibold">Human Anatomy</span>
+        </nav>
+
+        <!-- Centered Editorial Header -->
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-med-border shadow-sm text-med-royal text-xs font-semibold uppercase tracking-[0.16em] mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-med-cerulean"></span>
+            Basic Medical Sciences
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-med-navy mb-4">
+            Human Anatomy
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed text-med-slate">
+            Explore the structural blueprint of the human body across macroscopic dissections, microscopic tissue architecture, developmental embryology, and medical genetics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FOUR SUB-COURSE CARDS (2x2 GRID) ==================== -->
+    <section id="modules" class="pb-20 lg:pb-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
+
+          <!-- Card 1: Gross Anatomy -->
+          <a
+            href="gross.html"
+            class="med-card group relative rounded-2xl overflow-hidden flex flex-col h-full p-8 focus:outline-none focus:ring-2 focus:ring-med-royal"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1D5FD8] to-[#4A8BFF]"></div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 text-med-royal flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+              <!-- Minimalist Anatomical Figure / Body Structure Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="5" r="2.5" />
+                <path d="M12 7.5v8.5" />
+                <path d="M7.5 10.5h9" />
+                <path d="M12 16l-3.5 5" />
+                <path d="M12 16l3.5 5" />
+              </svg>
+            </div>
+            <h2 class="font-serif text-2xl font-semibold text-med-navy mb-3 group-hover:text-med-royal transition-colors">
+              Gross Anatomy
+            </h2>
+            <p class="text-sm leading-relaxed text-med-slate mb-7 flex-grow">
+              Study macroscopic structures of the human body—covering regional dissections, musculoskeletal relationships, neurovascular bundles, and major organ systems.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Explore Module</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 2: Histology -->
+          <a
+            href="histology.html"
+            class="med-card group relative rounded-2xl overflow-hidden flex flex-col h-full p-8 focus:outline-none focus:ring-2 focus:ring-med-cerulean"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0E8AC9] to-[#2BB3D6]"></div>
+            <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 text-med-cerulean flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+              <!-- Minimalist Microscope Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 18h8" />
+                <path d="M3 22h18" />
+                <path d="M14 22a7 7 0 1 0 0-14h-1" />
+                <path d="M9 14h2" />
+                <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
+                <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />
+              </svg>
+            </div>
+            <h2 class="font-serif text-2xl font-semibold text-med-navy mb-3 group-hover:text-med-cerulean transition-colors">
+              Histology
+            </h2>
+            <p class="text-sm leading-relaxed text-med-slate mb-7 flex-grow">
+              Examine the microscopic organization of cells, basic tissues, and organ microarchitecture—linking histological staining patterns directly to function.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Explore Module</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 3: Embryology -->
+          <a
+            href="embryology.html"
+            class="med-card group relative rounded-2xl overflow-hidden flex flex-col h-full p-8 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#4358D8] to-[#6E82F2]"></div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+              <!-- Minimalist Cell / Developmental Layers Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h2 class="font-serif text-2xl font-semibold text-med-navy mb-3 group-hover:text-indigo-600 transition-colors">
+              Embryology
+            </h2>
+            <p class="text-sm leading-relaxed text-med-slate mb-7 flex-grow">
+              Follow human development from fertilization and germ layer formation through organogenesis, alongside the embryologic basis of congenital anomalies.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600">
+              <span>Explore Module</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Card 4: Medical Genetics -->
+          <a
+            href="genetics.html"
+            class="med-card group relative rounded-2xl overflow-hidden flex flex-col h-full p-8 focus:outline-none focus:ring-2 focus:ring-med-royal"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0E8AC9] to-[#1D5FD8]"></div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 text-med-royal flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
+              <!-- Minimalist DNA Helix Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 15c6.667-6 13.333 0 20-6" />
+                <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
+                <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+                <path d="m17 6-2.5-2.5" />
+                <path d="m14 8-1-1" />
+                <path d="m7 18 2.5 2.5" />
+                <path d="m3.5 14.5.5.5" />
+                <path d="m20 9 .5.5" />
+                <path d="m6.5 12.5 1 1" />
+                <path d="m16.5 10.5 1 1" />
+                <path d="m10 16 1.5 1.5" />
+              </svg>
+            </div>
+            <h2 class="font-serif text-2xl font-semibold text-med-navy mb-3 group-hover:text-med-royal transition-colors">
+              Medical Genetics
+            </h2>
+            <p class="text-sm leading-relaxed text-med-slate mb-7 flex-grow">
+              Understand chromosomal organization, Mendelian and non-classical inheritance patterns, pedigree analysis, and genetic disorders in clinical medicine.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Explore Module</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4. CLEAN DEEP-NAVY FOOTER (NO SOCIAL MEDIA) ==================== -->
+  <footer class="bg-med-deep text-blue-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-9 border-b border-white/10">
+        <!-- Left: Logo + Brief Tagline -->
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+                <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3"/>
+              </svg>
+            </div>
+            <span class="font-serif text-xl font-semibold text-white">MedNexus</span>
+          </a>
+          <p class="text-xs sm:text-sm text-blue-200/80 max-w-xs">
+            A calm, high-yield foundation for Basic Medical Sciences.
+          </p>
+        </div>
+
+        <!-- Right: Homepage & Anatomy Module Links -->
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium" aria-label="Footer Navigation">
+          <a href="index.html" class="text-blue-100/90 hover:text-white transition-colors">Home</a>
+          <a href="gross.html" class="text-blue-100/90 hover:text-white transition-colors">Gross Anatomy</a>
+          <a href="histology.html" class="text-blue-100/90 hover:text-white transition-colors">Histology</a>
+          <a href="embryology.html" class="text-blue-100/90 hover:text-white transition-colors">Embryology</a>
+          <a href="genetics.html" class="text-blue-100/90 hover:text-white transition-colors">Medical Genetics</a>
+        </nav>
+      </div>
+
+      <!-- Subtle Copyright Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <p>&copy; 2026 MedNexus. All rights reserved.</p>
+        <p>Basic Medical Sciences Education</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', !isHidden);
+      menuCloseIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
