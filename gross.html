@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gross Anatomy — MedNexus</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            med: {
+              navy: '#0F2544',
+              deep: '#0B1D36',
+              slate: '#4A607A',
+              royal: '#1D5FD8',
+              cerulean: '#0E8AC9',
+              ice: '#F0F6FC',
+              mist: '#E3EEF9',
+              band: '#E8F1FB',
+              border: '#D8E6F5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Soft porcelain-ice blue gradient backdrop matching index.html and anatomy.html */
+    body {
+      background: linear-gradient(180deg, #F0F6FC 0%, #EBF3FB 42%, #E3EEF9 100%);
+      color: #0F2544;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic sticky navigation bar */
+    .glass-nav {
+      background: rgba(244, 249, 254, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #D8E6F5;
+    }
+
+    /* Elevated pure white card with soft blue-tinted shadow & hover lift */
+    .med-card {
+      background: #FFFFFF;
+      border: 1px solid #D8E6F5;
+      box-shadow: 0 10px 28px -12px rgba(15, 37, 68, 0.08), 0 2px 8px -2px rgba(29, 95, 216, 0.04);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+
+    .med-card:hover {
+      transform: translateY(-5px);
+      border-color: #B4D0EC;
+      box-shadow: 0 20px 40px -14px rgba(15, 37, 68, 0.13), 0 6px 16px -4px rgba(29, 95, 216, 0.09);
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col selection:bg-blue-100 selection:text-med-navy">
+
+  <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: MedNexus SVG Logo + Wordmark linking to index.html -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform duration-200">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+            <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3" stroke-width="1.9"/>
+          </svg>
+        </div>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-med-navy">
+          Med<span class="text-med-royal">Nexus</span>
+        </span>
+      </a>
+
+      <!-- Center: Clean Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-med-slate" aria-label="Primary Navigation">
+        <a href="index.html" class="hover:text-med-royal transition-colors py-1">Home</a>
+        <a href="anatomy.html" class="text-med-royal font-semibold py-1">Human Anatomy</a>
+        <a href="physiology.html" class="hover:text-med-royal transition-colors py-1">Human Physiology</a>
+        <a href="biochemistry.html" class="hover:text-med-royal transition-colors py-1">Medical Biochemistry</a>
+      </nav>
+
+      <!-- Right: Back to Anatomy Pill & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="anatomy.html"
+          class="hidden sm:inline-flex items-center gap-1.5 justify-center px-5 py-2.5 rounded-full bg-med-royal/10 hover:bg-med-royal text-med-royal hover:text-white text-sm font-semibold border border-med-royal/20 transition-all duration-200"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Anatomy</span>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-med-border bg-white/80 text-med-navy hover:bg-white transition-colors"
+        >
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-med-border bg-white/95 backdrop-blur-md">
+      <div class="px-5 py-4 space-y-2">
+        <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Home</a>
+        <a href="anatomy.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-med-royal bg-med-ice/80">Human Anatomy</a>
+        <a href="physiology.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Human Physiology</a>
+        <a href="biochemistry.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Medical Biochemistry</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ==================== 2. BREADCRUMB & HERO HEADER ==================== -->
+    <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden">
+      <!-- Subtle airy glow accents -->
+      <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-blue-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 w-[22rem] h-[22rem] rounded-full bg-sky-200/30 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Breadcrumb Trail -->
+        <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-med-slate mb-8" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-med-royal transition-colors">Home</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <a href="anatomy.html" class="hover:text-med-royal transition-colors">Human Anatomy</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <span class="text-med-navy font-semibold">Gross Anatomy</span>
+        </nav>
+
+        <!-- Centered Hero Header -->
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-med-border shadow-sm text-med-royal text-xs font-semibold uppercase tracking-[0.16em] mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-med-cerulean"></span>
+            Human Anatomy Module
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-med-navy mb-4">
+            Gross Anatomy
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed text-med-slate mb-8">
+            Explore foundational anatomical principles and detailed regional anatomy of the upper limb.
+          </p>
+
+          <!-- Quick Jump Pills & Back Link -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#introduction"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 transition-all duration-200"
+            >
+              <span>Introduction</span>
+              <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">4</span>
+            </a>
+            <a
+              href="#upper-limb"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-med-ice text-med-royal text-sm font-semibold border border-med-border hover:border-blue-300 shadow-sm transition-all duration-200"
+            >
+              <span>Upper Limb</span>
+              <span class="text-xs bg-blue-50 text-med-royal px-2 py-0.5 rounded-full">13</span>
+            </a>
+            <a
+              href="anatomy.html"
+              class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/70 hover:bg-white text-med-slate hover:text-med-navy text-sm font-medium border border-med-border transition-all duration-200"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>Back to Anatomy</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SECTION 1: INTRODUCTION ==================== -->
+    <section id="introduction" class="py-12 lg:py-16 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-9 border-b border-med-border/80">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-med-royal mb-2">Section 01</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-med-navy">Introduction</h2>
+          </div>
+          <p class="text-sm text-med-slate max-w-md">
+            Essential orientation, terminology, and foundational tissue concepts before regional dissection.
+          </p>
+        </div>
+
+        <!-- 2x2 Grid for Introduction (4 Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+
+          <!-- 1. Anatomical position and Body planes -->
+          <a href="position.html" class="med-card group rounded-2xl p-6 sm:p-7 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold tracking-wide">01</span>
+              <div class="w-10 h-10 rounded-xl bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2" />
+                  <path d="M12 7v9m-4-6h8m-4 6-3 4m3-4 3 4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Anatomical position and Body planes
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Standard reference posture and sagittal, coronal, and transverse planes.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 2. Nomenclature of bones, muscles and other key structures -->
+          <a href="nomenclature.html" class="med-card group rounded-2xl p-6 sm:p-7 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold tracking-wide">02</span>
+              <div class="w-10 h-10 rounded-xl bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6h16M4 12h10M4 18h14" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Nomenclature of bones, muscles and other key structures
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Naming conventions for bony landmarks, muscle attachments, and vessels.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 3. Terms of position and movement -->
+          <a href="terms.html" class="med-card group rounded-2xl p-6 sm:p-7 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold tracking-wide">03</span>
+              <div class="w-10 h-10 rounded-xl bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-4-4 4 4-4 4M9 8l-4 4 4 4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Terms of position and movement
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Directional terms, flexion, extension, abduction, rotation, and more.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 4. Introduction to tissues of the body -->
+          <a href="body-tissues.html" class="med-card group rounded-2xl p-6 sm:p-7 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold tracking-wide">04</span>
+              <div class="w-10 h-10 rounded-xl bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Introduction to tissues of the body
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Overview of epithelial, connective, muscular, and nervous tissues.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SECTION 2: UPPER LIMB ==================== -->
+    <section id="upper-limb" class="py-12 lg:py-20 bg-[#E8F1FB]/70 border-t border-med-border/80 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-9 border-b border-med-border">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-med-cerulean mb-2">Section 02</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-med-navy">Upper Limb</h2>
+          </div>
+          <p class="text-sm text-med-slate max-w-md">
+            Regional osteology, musculature, neurovascular plexuses, and clinical anatomy of the pectoral girdle, arm, and forearm.
+          </p>
+        </div>
+
+        <!-- Responsive 1/2/3-Column Grid for Upper Limb (13 Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 1. Bones of the pectoral region -->
+          <a href="pectoral-bones.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">01</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M7 9l-2 3 2 3M17 9l2 3-2 3" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-cerulean transition-colors">
+              Bones of the pectoral region
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Osteology and clinical fractures of the clavicle and scapula.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 2. Superficial muscles of the back -->
+          <a href="back-superficial-muscles.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">02</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v18M7 7l5 3 5-3M7 14l5 3 5-3" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Superficial muscles of the back
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Trapezius, latissimus dorsi, rhomboids, and levator scapulae.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 3. Scapula Anastomosis -->
+          <a href="scapula-anastomosis.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">03</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="7" />
+                  <path d="M12 5v4M12 15v4M5 12h4M15 12h4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-cerulean transition-colors">
+              Scapula Anastomosis
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Collateral arterial network connecting subclavian and axillary arteries.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 4. Muscles of the shoulder region -->
+          <a href="shoulder-region-muscles.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">04</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 17c3-6 13-6 16 0" />
+                  <path d="M12 6v6" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Muscles of the shoulder region
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Deltoid, teres major, and the four rotator cuff (SITS) muscles.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 5. Muscles of the Pectoral region -->
+          <a href="pectoral-region-muscles.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">05</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="6" width="16" height="12" rx="3" />
+                  <path d="M12 6v12" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-cerulean transition-colors">
+              Muscles of the Pectoral region
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Pectoralis major, pectoralis minor, subclavius, and serratus anterior.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 6. Brachial plexus -->
+          <a href="brachial-plexus.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">06</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12h4l4-5h5l5-2M7 12l4 5h5l5 2M11 7v10" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Brachial plexus
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Roots, trunks, divisions, cords, terminal branches, and nerve lesions.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 7. Axilla -->
+          <a href="Axilla.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">07</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4L4 20h16L12 4z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-cerulean transition-colors">
+              Axilla
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Boundaries, axillary artery, vein, lymph nodes, and neurovascular contents.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 8. Breast -->
+          <a href="breast.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">08</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Breast
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Structure, blood supply, lymphatic drainage, and clinical correlations.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 9. Bones of the arm and forearm -->
+          <a href="arm-and-forearm bones.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">09</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 4v16M16 4v16M8 12h8" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-cerulean transition-colors">
+              Bones of the arm and forearm
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Detailed osteology of the humerus, radius, and ulna with key landmarks.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 10. Muscles of the anterior and posterior compartment of the arm -->
+          <a href="anterior-and-posterior-arm-muscles.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">10</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 18c2-4 2-8 0-12M17 18c-2-4-2-8 0-12" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Muscles of the anterior and posterior compartment of the arm
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Biceps brachii, brachialis, coracobrachialis, and triceps brachii.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 11. Cubital fossa -->
+          <a href="cubital-fossa.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">11</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7l8 12 8-12" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-cerulean transition-colors">
+              Cubital fossa
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Triangular elbow boundaries, roof, floor, and MBBR contents.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 12. Elbow anastomosis -->
+          <a href="elbow-anastomosis.html" class="med-card group rounded-2xl p-6 flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-med-royal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">12</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-royal flex items-center justify-center group-hover:bg-med-royal group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v16M7 8c0 4 10 4 10 0M7 16c0-4 10-4 10 0" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-royal transition-colors">
+              Elbow anastomosis
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Periarticular arterial network linking brachial, radial, and ulnar vessels.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-royal">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- 13. Muscles of the anterior and posterior compartment of the forearm -->
+          <a href="anterior-and-posterior-forearm-muscles.html" class="med-card group rounded-2xl p-6 flex flex-col h-full md:col-span-2 lg:col-span-1 focus:outline-none focus:ring-2 focus:ring-med-cerulean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-sky-50 border border-sky-100 text-med-cerulean text-xs font-bold">13</span>
+              <div class="w-9 h-9 rounded-lg bg-med-ice text-med-cerulean flex items-center justify-center group-hover:bg-med-cerulean group-hover:text-white transition-colors">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 19L18 5M9 5h9v9" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-med-navy mb-2 group-hover:text-med-cerulean transition-colors">
+              Muscles of the anterior and posterior compartment of the forearm
+            </h3>
+            <p class="text-sm text-med-slate leading-relaxed mb-5 flex-grow">
+              Superficial and deep flexor-pronator and extensor-supinator muscle groups.
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-med-cerulean">
+              <span>Open Lesson</span>
+              <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 5. CLEAN DEEP-NAVY FOOTER (NO SOCIAL MEDIA) ==================== -->
+  <footer class="bg-med-deep text-blue-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-9 border-b border-white/10">
+        <!-- Left: Logo + Brief Tagline -->
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+                <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3"/>
+              </svg>
+            </div>
+            <span class="font-serif text-xl font-semibold text-white">MedNexus</span>
+          </a>
+          <p class="text-xs sm:text-sm text-blue-200/80 max-w-xs">
+            A calm, high-yield foundation for Basic Medical Sciences.
+          </p>
+        </div>
+
+        <!-- Right: Core Navigation Links (No Social Media) -->
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium" aria-label="Footer Navigation">
+          <a href="index.html" class="text-blue-100/90 hover:text-white transition-colors">Home</a>
+          <a href="anatomy.html" class="text-blue-100/90 hover:text-white transition-colors">Human Anatomy</a>
+          <a href="physiology.html" class="text-blue-100/90 hover:text-white transition-colors">Human Physiology</a>
+          <a href="biochemistry.html" class="text-blue-100/90 hover:text-white transition-colors">Medical Biochemistry</a>
+        </nav>
+      </div>
+
+      <!-- Subtle Copyright Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <p>&copy; 2026 MedNexus. All rights reserved.</p>
+        <p>Basic Medical Sciences Education</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', !isHidden);
+      menuCloseIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
