@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomical Positions and Body Planes | MedNexus</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            med: {
+              navy: '#0F2544',
+              deep: '#0B1D36',
+              slate: '#4A607A',
+              royal: '#1D5FD8',
+              cerulean: '#0E8AC9',
+              ice: '#F0F6FC',
+              mist: '#E3EEF9',
+              band: '#E8F1FB',
+              border: '#D5E4F3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Soft porcelain-ice blue gradient backdrop matching MedNexus design system */
+    body {
+      background: linear-gradient(180deg, #F0F6FC 0%, #EBF3FB 42%, #E3EEF9 100%);
+      color: #0F2544;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic sticky navigation bar */
+    .glass-nav {
+      background: rgba(244, 249, 254, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #D5E4F3;
+    }
+
+    /* Elevated white cards with soft blue-tinted shadow */
+    .med-card {
+      background: #FFFFFF;
+      border: 1px solid #D5E4F3;
+      box-shadow: 0 10px 30px -12px rgba(15, 37, 68, 0.08), 0 2px 8px -2px rgba(29, 95, 216, 0.04);
+    }
+
+    .med-callout {
+      background: linear-gradient(135deg, #F5FAFF 0%, #EBF4FD 100%);
+      border-left: 4px solid #1D5FD8;
+      border-top: 1px solid #D5E4F3;
+      border-right: 1px solid #D5E4F3;
+      border-bottom: 1px solid #D5E4F3;
+    }
+
+    .clinical-callout {
+      background: linear-gradient(135deg, #F2FAFD 0%, #E6F4FA 100%);
+      border-left: 4px solid #0E8AC9;
+      border-top: 1px solid #CBE5F2;
+      border-right: 1px solid #CBE5F2;
+      border-bottom: 1px solid #CBE5F2;
+    }
+
+    /* Custom subtle scrollbar for TOC */
+    .toc-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .toc-scroll::-webkit-scrollbar-thumb {
+      background: #C5D9EE;
+      border-radius: 9999px;
+    }
+
+    /* Tab active indicator */
+    .tab-btn-active {
+      background: #1D5FD8;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(29, 95, 216, 0.4);
+    }
+    .tab-btn-inactive {
+      background: #FFFFFF;
+      color: #4A607A;
+      border: 1px solid #D5E4F3;
+    }
+    .tab-btn-inactive:hover {
+      color: #1D5FD8;
+      border-color: #B4D0EC;
+      background: #F5FAFF;
+    }
+
+    /* Timer alert states */
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .timer-danger {
+      animation: pulseSoft 1.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col selection:bg-blue-100 selection:text-med-navy">
+
+  <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: MedNexus SVG Logo + Wordmark -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform duration-200">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+            <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3" stroke-width="1.9"/>
+          </svg>
+        </div>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-med-navy">
+          Med<span class="text-med-royal">Nexus</span>
+        </span>
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-med-slate" aria-label="Primary Navigation">
+        <a href="index.html" class="hover:text-med-royal transition-colors py-1">Home</a>
+        <a href="anatomy.html" class="hover:text-med-royal transition-colors py-1">Human Anatomy</a>
+        <a href="gross.html" class="text-med-royal font-semibold py-1">Gross Anatomy</a>
+      </nav>
+
+      <!-- Right: Quick Switch & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="gross.html"
+          class="hidden sm:inline-flex items-center gap-1.5 justify-center px-5 py-2.5 rounded-full bg-med-royal/10 hover:bg-med-royal text-med-royal hover:text-white text-sm font-semibold border border-med-royal/20 transition-all duration-200"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Gross Anatomy</span>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-med-border bg-white/80 text-med-navy hover:bg-white transition-colors"
+        >
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-med-border bg-white/95 backdrop-blur-md">
+      <div class="px-5 py-4 space-y-2">
+        <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Home</a>
+        <a href="anatomy.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Human Anatomy</a>
+        <a href="gross.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-med-royal bg-med-ice/80">Gross Anatomy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ==================== 2. HERO & BREADCRUMB ==================== -->
+    <section class="relative pt-8 pb-10 sm:pt-12 sm:pb-12 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-blue-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 w-[22rem] h-[22rem] rounded-full bg-sky-200/30 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Breadcrumb Trail -->
+        <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-med-slate mb-7" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-med-royal transition-colors">Home</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <a href="anatomy.html" class="hover:text-med-royal transition-colors">Human Anatomy</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <a href="gross.html" class="hover:text-med-royal transition-colors">Gross Anatomy</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <span class="text-med-navy font-semibold">Anatomical Positions &amp; Body Planes</span>
+        </nav>
+
+        <!-- Title Banner -->
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-med-border shadow-sm text-med-royal text-xs font-semibold uppercase tracking-[0.16em] mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-med-cerulean"></span>
+            Gross Anatomy &middot; Introduction 01
+          </div>
+          <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-med-navy mb-4 leading-tight">
+            Anatomical Positions and Body Planes
+          </h1>
+          <p class="text-base sm:text-lg leading-relaxed text-med-slate mb-7">
+            A comprehensive preclinical guide covering the foundations of anatomy, the standard anatomical position, cardinal and oblique body planes, cross-sectional orientation, clinical patient positioning, and radiological imaging applications.
+          </p>
+
+          <!-- Main Switchable Tabs -->
+          <div class="inline-flex flex-wrap items-center gap-3 p-1.5 rounded-2xl bg-white/80 border border-med-border shadow-sm" role="tablist" aria-label="Page View Switcher">
+            <button
+              id="tabNotesBtn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="lectureNotesPanel"
+              class="tab-btn-active inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span>Lecture Notes</span>
+            </button>
+            <button
+              id="tabExamBtn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="examPanel"
+              class="tab-btn-inactive inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span>Timed Examination (60 Min)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 1: LECTURE NOTES PANEL ==================== -->
+    <div id="lectureNotesPanel" role="tabpanel" aria-labelledby="tabNotesBtn" class="pb-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
+
+          <!-- Sticky Table of Contents Sidebar (Desktop) -->
+          <aside class="hidden lg:block w-72 shrink-0 sticky top-24">
+            <div class="med-card rounded-2xl p-6 toc-scroll max-h-[calc(100vh-7.5rem)] overflow-y-auto">
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-med-royal mb-4">Table of Contents</p>
+              <nav class="space-y-1.5 text-sm" aria-label="Lecture Notes Sections">
+                <a href="#sec-1-1" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">1.1 Introduction to Anatomy</a>
+                <a href="#sec-1-2" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">1.2 Anatomical Position</a>
+                <a href="#sec-1-3" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">1.3 Anatomical Planes</a>
+                <a href="#sec-1-4" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">1.4 Anatomical Sections</a>
+                <a href="#sec-1-5" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">1.5 Clinical Positions</a>
+                <a href="#sec-1-6" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">1.6 Clinical &amp; Radiological Applications</a>
+              </nav>
+              <div class="mt-6 pt-5 border-t border-med-border">
+                <button
+                  type="button"
+                  onclick="switchTab('exam')"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-med-royal hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                >
+                  <span>Take 60-Min Exam</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Lecture Content Column -->
+          <div class="flex-1 min-w-0 space-y-10">
+
+            <!-- Mobile Quick Jump Strip -->
+            <div class="lg:hidden med-card rounded-2xl p-4 flex flex-wrap gap-2">
+              <a href="#sec-1-1" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">1.1 Intro</a>
+              <a href="#sec-1-2" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">1.2 Position</a>
+              <a href="#sec-1-3" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">1.3 Planes</a>
+              <a href="#sec-1-4" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">1.4 Sections</a>
+              <a href="#sec-1-5" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">1.5 Clinical</a>
+              <a href="#sec-1-6" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">1.6 Imaging</a>
+            </div>
+
+            <!-- ============ 1.1 INTRODUCTION TO ANATOMY ============ -->
+            <article id="sec-1-1" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">1.1</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Introduction to Anatomy</h2>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Definition of Anatomy</h3>
+              <p class="text-med-slate leading-relaxed mb-4">
+                <strong class="text-med-navy">Anatomy</strong> is the branch of biological and medical science concerned with the study of the structure, organization, and spatial relationships of the parts of the human body. The word is derived from the ancient Greek term <em class="text-med-navy font-medium">anatomē</em> (<em class="text-med-slate">ana</em> = &ldquo;up&rdquo; or &ldquo;apart&rdquo;, <em class="text-med-slate">tomē</em> = &ldquo;a cutting&rdquo;), literally meaning <strong class="text-med-navy">&ldquo;to cut apart&rdquo;</strong> or dissect.
+              </p>
+
+              <div class="med-callout rounded-2xl p-5 my-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-med-royal mb-1">Key Concept</p>
+                <p class="text-sm text-med-navy leading-relaxed">
+                  <strong>Structure determines function:</strong> Anatomy cannot be separated from physiology. Every anatomical arrangement—such as the thickness of the left ventricular wall or the microscopic folds of intestinal villi—directly supports its physiological role.
+                </p>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-7 mb-3">History and Development of Anatomy</h3>
+              <p class="text-med-slate leading-relaxed mb-4">
+                Our modern understanding of the human body evolved through millennia of observation, dissection, and technological advancement:
+              </p>
+              <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <p class="text-xs font-bold text-med-royal uppercase tracking-wide mb-1">Ancient Egypt (~1600 BCE)</p>
+                  <p class="text-sm text-med-slate leading-relaxed">Embalming practices and the <em>Edwin Smith Papyrus</em> documented early surgical trauma observations, including the brain, skull, heart, and major vessels.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <p class="text-xs font-bold text-med-royal uppercase tracking-wide mb-1">Hippocrates (460–370 BCE)</p>
+                  <p class="text-sm text-med-slate leading-relaxed">Known as the <em>Father of Medicine</em>, he grounded medical reasoning in natural observation rather than superstition and described basic skeletal and organ concepts.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <p class="text-xs font-bold text-med-royal uppercase tracking-wide mb-1">Claudius Galen (129–216 CE)</p>
+                  <p class="text-sm text-med-slate leading-relaxed">A prolific Greek physician whose animal dissections (especially apes and pigs) dominated European medical teaching for over 1,300 years despite anatomical inaccuracies in humans.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <p class="text-xs font-bold text-med-royal uppercase tracking-wide mb-1">Andreas Vesalius (1514–1564)</p>
+                  <p class="text-sm text-med-slate leading-relaxed">The <em>Father of Modern Anatomy</em>. Through direct human cadaveric dissection, he corrected Galen&rsquo;s errors in his landmark 1543 atlas, <em>De Humani Corporis Fabrica</em>.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <p class="text-xs font-bold text-med-royal uppercase tracking-wide mb-1">William Harvey (1578–1657)</p>
+                  <p class="text-sm text-med-slate leading-relaxed">Demonstrated the continuous circulation of blood driven by the heart (1628), bridging anatomical structure with dynamic physiological function.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <p class="text-xs font-bold text-med-royal uppercase tracking-wide mb-1">Modern Imaging Era (1895–Present)</p>
+                  <p class="text-sm text-med-slate leading-relaxed">The discovery of X-rays by Wilhelm R&ouml;ntgen, followed by ultrasound, CT, MRI, and PET imaging, revolutionized anatomy by enabling non-invasive visualization of living patients.</p>
+                </div>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-7 mb-3">Branches of Anatomy</h3>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">1. Gross (Macroscopic) Anatomy</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Study of structures visible to the unaided naked eye. Subdivided into <em>regional</em> (e.g., upper limb, thorax), <em>systemic</em> (e.g., cardiovascular), and <em>surface</em> anatomy.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">2. Microscopic Anatomy</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Study of minute structures requiring a microscope. Includes <em>cytology</em> (cells) and <em>histology</em> (tissues and organ microarchitecture).</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">3. Developmental Anatomy</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Study of structural changes from fertilization to adulthood. Its early prenatal branch, <em>embryology</em>, explains congenital anomalies.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">4. Surface Anatomy</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Study of external body landmarks and their relationship to underlying deep organs, muscles, vessels, and nerves—vital for physical examination.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">5. Radiological Anatomy</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Study of internal structures visualized via medical imaging modalities including X-rays, CT scans, MRI, fluoroscopy, and ultrasonography.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">6. Applied &amp; Clinical Anatomy</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Emphasizes anatomical facts directly relevant to clinical diagnosis, surgical procedures, trauma management, and disease pathophysiology.</p>
+                </div>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-7 mb-2">Importance of Anatomical Terminology in Medical Practice</h3>
+              <p class="text-med-slate leading-relaxed mb-3">
+                Standardized international anatomical terminology—governed by <strong class="text-med-navy"><em>Terminologia Anatomica</em> (TA)</strong>, established by the Federative International Programme for Anatomical Terminology (FIPAT)—is critical for safe healthcare delivery. It ensures:
+              </p>
+              <ul class="list-disc pl-6 space-y-2 text-sm text-med-slate">
+                <li><strong class="text-med-navy">Zero Ambiguity:</strong> Eliminates vague lay terms (e.g., &ldquo;front&rdquo;, &ldquo;back&rdquo;, &ldquo;above&rdquo;) that change meaning when a patient lies down or turns over.</li>
+                <li><strong class="text-med-navy">Global Communication:</strong> Enables physicians, surgeons, radiologists, and researchers worldwide to communicate precisely across languages.</li>
+                <li><strong class="text-med-navy">Patient Safety:</strong> Prevents catastrophic surgical and diagnostic errors (such as wrong-site surgery or misinterpreting radiological findings).</li>
+                <li><strong class="text-med-navy">Clear Documentation:</strong> Provides exact, legally sound descriptions in medical charts, operative notes, and pathology reports.</li>
+              </ul>
+            </article>
+
+            <!-- ============ 1.2 ANATOMICAL POSITION ============ -->
+            <article id="sec-1-2" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">1.2</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Anatomical Position</h2>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-5 mb-2">Definition</h3>
+              <p class="text-med-slate leading-relaxed mb-4">
+                The <strong class="text-med-navy">standard anatomical position</strong> is an internationally agreed-upon reference posture used to describe the location, orientation, and spatial relationship of all human body structures—regardless of the actual physical posture of the patient or cadaver.
+              </p>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">Characteristics of the Standard Anatomical Position</h3>
+              <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="text-sm font-semibold text-med-navy mb-1">Head and Neck</h4>
+                  <p class="text-sm text-med-slate leading-relaxed">The head is held erect and straight on the neck. The eyes look horizontally straight ahead toward the horizon (aligning the skull with the <em>Frankfurt horizontal plane</em>).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="text-sm font-semibold text-med-navy mb-1">Upper Limbs</h4>
+                  <p class="text-sm text-med-slate leading-relaxed">Both upper limbs hang naturally and straight down at the sides of the trunk, slightly away from the thighs, with elbows fully extended.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="text-sm font-semibold text-med-navy mb-1">Hands and Palms</h4>
+                  <p class="text-sm text-med-slate leading-relaxed">Forearms are fully <strong>supinated</strong> so that the palms face strictly <strong>anteriorly (forward)</strong>. The thumbs point laterally (away from the midline), and fingers are extended and slightly together.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="text-sm font-semibold text-med-navy mb-1">Lower Limbs and Feet</h4>
+                  <p class="text-sm text-med-slate leading-relaxed">The lower limbs are straight and parallel, knees extended, legs close together, and feet flat on the ground with heels slightly together and toes pointing directly anteriorly (forward).</p>
+                </div>
+              </div>
+
+              <!-- Image Figure: anatomical-position.jpg -->
+              <figure class="my-6 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[200px]">
+                  <img
+                    src="anatomical-position.jpg"
+                    alt="Standard Anatomical Position"
+                    class="w-full max-h-[380px] object-contain"
+                    onerror="handleImgFallback(this, 'anatomical-position.jpg', 'Standard Anatomical Position')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure:</strong> Standard Anatomical Position &mdash; standing upright, facing forward, upper limbs at the sides with palms facing anteriorly (supinated), and feet flat pointing forward.
+                </figcaption>
+              </figure>
+
+              <!-- Image Figure: prone-and-supine.jpg -->
+              <figure class="my-6 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[200px]">
+                  <img
+                    src="prone-and-supine.jpg"
+                    alt="Prone and supine hand position"
+                    class="w-full max-h-[360px] object-contain"
+                    onerror="handleImgFallback(this, 'prone-and-supine.jpg', 'Prone & Supine Hand/Forearm Position')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 1.1:</strong> Comparison of the <em>supinated</em> forearm/hand (palm facing anteriorly, standard anatomical position) versus the <em>pronated</em> forearm/hand (palm facing posteriorly).
+                </figcaption>
+              </figure>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Importance in Describing Body Structures</h3>
+              <p class="text-med-slate leading-relaxed mb-5">
+                Without a fixed reference posture, directional terms would constantly contradict one another. For instance, in the anatomical position, the radius is always <strong>lateral</strong> to the ulna. If the forearm is pronated, the radius crosses over the ulna anteriorly. By mentally placing every patient back into the anatomical position, clinicians avoid confusion during exams, imaging, and surgery.
+              </p>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">Anatomical Position vs. Ordinary Standing Position</h3>
+              <div class="overflow-x-auto rounded-2xl border border-med-border">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-med-navy text-white">
+                      <th class="px-5 py-3.5 font-semibold">Feature</th>
+                      <th class="px-5 py-3.5 font-semibold">Standard Anatomical Position</th>
+                      <th class="px-5 py-3.5 font-semibold">Ordinary Standing Position</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-med-border bg-white">
+                    <tr>
+                      <td class="px-5 py-3 font-semibold text-med-navy">Palms of the hands</td>
+                      <td class="px-5 py-3 text-med-slate">Face strictly anteriorly (forward); forearms supinated</td>
+                      <td class="px-5 py-3 text-med-slate">Face medially (toward the thighs); mid-prone position</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-5 py-3 font-semibold text-med-navy">Thumbs</td>
+                      <td class="px-5 py-3 text-med-slate">Point laterally (away from the body midline)</td>
+                      <td class="px-5 py-3 text-med-slate">Point anteriorly (forward)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-3 font-semibold text-med-navy">Radius &amp; Ulna</td>
+                      <td class="px-5 py-3 text-med-slate">Lie parallel to each other (radius lateral, ulna medial)</td>
+                      <td class="px-5 py-3 text-med-slate">Partially crossed anteriorly</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-5 py-3 font-semibold text-med-navy">Feet &amp; Toes</td>
+                      <td class="px-5 py-3 text-med-slate">Parallel, close together, toes pointing straight forward</td>
+                      <td class="px-5 py-3 text-med-slate">Slightly apart and naturally turned outward</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-3 font-semibold text-med-navy">Gaze &amp; Head</td>
+                      <td class="px-5 py-3 text-med-slate">Strictly horizontal gaze (Frankfurt plane)</td>
+                      <td class="px-5 py-3 text-med-slate">Variable posture depending on comfort</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- ============ 1.3 ANATOMICAL PLANES ============ -->
+            <article id="sec-1-3" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">1.3</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Anatomical Planes</h2>
+              </div>
+
+              <p class="text-med-slate leading-relaxed mb-5">
+                <strong class="text-med-navy">Anatomical planes</strong> are imaginary flat, two-dimensional geometric surfaces that pass through the body in the standard anatomical position. They allow clinicians and anatomists to precisely describe sections, movements, and radiological slices.
+              </p>
+
+              <!-- Custom Inline SVG Diagram: Three Cardinal Planes -->
+              <figure class="my-6 rounded-2xl border border-med-border bg-gradient-to-br from-white to-[#F0F7FF] p-5 sm:p-6">
+                <svg viewBox="0 0 640 270" class="w-full h-auto max-h-[290px] mx-auto" role="img" aria-label="Diagram of the three cardinal anatomical planes: Median/Sagittal, Coronal/Frontal, and Transverse/Horizontal">
+                  <!-- Background subtle panels -->
+                  <rect x="10" y="10" width="195" height="250" rx="16" fill="#FFFFFF" stroke="#D5E4F3" />
+                  <rect x="222" y="10" width="195" height="250" rx="16" fill="#FFFFFF" stroke="#D5E4F3" />
+                  <rect x="435" y="10" width="195" height="250" rx="16" fill="#FFFFFF" stroke="#D5E4F3" />
+
+                  <!-- Panel 1: Median (Midsagittal) Plane -->
+                  <text x="107" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2544">Median (Sagittal)</text>
+                  <text x="107" y="50" text-anchor="middle" font-size="10" fill="#4A607A">Right &amp; Left Halves</text>
+                  <!-- Human silhouette -->
+                  <circle cx="107" cy="82" r="14" fill="#DCEBFB" stroke="#4A607A" stroke-width="1.5"/>
+                  <path d="M84 104 Q107 96 130 104 L138 158 L126 160 L121 122 L121 174 L118 228 L109 228 L107 180 L105 228 L96 228 L93 174 L93 122 L88 160 L76 158 Z" fill="#DCEBFB" stroke="#4A607A" stroke-width="1.5"/>
+                  <!-- Vertical Median Plane -->
+                  <polygon points="107,60 124,72 124,238 107,228" fill="#1D5FD8" fill-opacity="0.22" stroke="#1D5FD8" stroke-width="2"/>
+                  <line x1="107" y1="58" x2="107" y2="238" stroke="#1D5FD8" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+                  <!-- Panel 2: Coronal (Frontal) Plane -->
+                  <text x="320" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2544">Coronal (Frontal)</text>
+                  <text x="320" y="50" text-anchor="middle" font-size="10" fill="#4A607A">Anterior &amp; Posterior</text>
+                  <circle cx="320" cy="82" r="14" fill="#DCEBFB" stroke="#4A607A" stroke-width="1.5"/>
+                  <path d="M297 104 Q320 96 343 104 L351 158 L339 160 L334 122 L334 174 L331 228 L322 228 L320 180 L318 228 L309 228 L306 174 L306 122 L301 160 L289 158 Z" fill="#DCEBFB" stroke="#4A607A" stroke-width="1.5"/>
+                  <!-- Frontal sheet -->
+                  <polygon points="274,68 366,68 366,232 274,232" fill="#0E8AC9" fill-opacity="0.18" stroke="#0E8AC9" stroke-width="2"/>
+
+                  <!-- Panel 3: Transverse (Horizontal/Axial) Plane -->
+                  <text x="532" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2544">Transverse (Axial)</text>
+                  <text x="532" y="50" text-anchor="middle" font-size="10" fill="#4A607A">Superior &amp; Inferior</text>
+                  <circle cx="532" cy="82" r="14" fill="#DCEBFB" stroke="#4A607A" stroke-width="1.5"/>
+                  <path d="M509 104 Q532 96 555 104 L563 158 L551 160 L546 122 L546 174 L543 228 L534 228 L532 180 L530 228 L521 228 L518 174 L518 122 L513 160 L501 158 Z" fill="#DCEBFB" stroke="#4A607A" stroke-width="1.5"/>
+                  <!-- Horizontal disk -->
+                  <ellipse cx="532" cy="148" rx="54" ry="13" fill="#4358D8" fill-opacity="0.22" stroke="#4358D8" stroke-width="2"/>
+                </svg>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 1.2:</strong> The three mutually perpendicular cardinal anatomical planes passing through a body in the standard anatomical position.
+                </figcaption>
+              </figure>
+
+              <!-- Image Figure: planes-through-an-organ.jpg -->
+              <figure class="my-6 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                  <img
+                    src="planes-through-an-organ.jpg"
+                    alt="Planes through an organ"
+                    class="w-full max-h-[340px] object-contain"
+                    onerror="handleImgFallback(this, 'planes-through-an-organ.jpg', 'Anatomical Planes Through an Organ')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 1.3:</strong> Illustration of anatomical planes passing through an individual organ.
+                </figcaption>
+              </figure>
+
+              <!-- Plane Definitions Grid -->
+              <div class="space-y-4 my-6">
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h3 class="text-base font-semibold text-med-royal mb-1">1. Median (Midsagittal) Plane</h3>
+                  <p class="text-sm text-med-slate leading-relaxed">A vertical plane passing exactly through the midline of the body, dividing it into equal <strong>right and left halves</strong>. There is only <em>one</em> median plane in the human body.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h3 class="text-base font-semibold text-med-royal mb-1">2. Sagittal (Parasagittal) Plane</h3>
+                  <p class="text-sm text-med-slate leading-relaxed">Any vertical plane parallel to the median plane that divides the body into <strong>unequal right and left portions</strong>. There are infinitely many parasagittal planes.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h3 class="text-base font-semibold text-med-cerulean mb-1">3. Coronal (Frontal) Plane</h3>
+                  <p class="text-sm text-med-slate leading-relaxed">A vertical plane running at right angles (90&deg;) to the median plane, dividing the body into <strong>anterior (front) and posterior (back)</strong> portions. Named after the coronal suture of the skull.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h3 class="text-base font-semibold text-indigo-600 mb-1">4. Transverse (Horizontal / Axial) Plane</h3>
+                  <p class="text-sm text-med-slate leading-relaxed">A horizontal plane perpendicular to both the median and coronal planes, dividing the body into <strong>superior (upper) and inferior (lower)</strong> parts. Widely termed the <em>axial plane</em> in CT and MRI.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h3 class="text-base font-semibold text-med-navy mb-1">5. Oblique Plane</h3>
+                  <p class="text-sm text-med-slate leading-relaxed">Any plane passing through the body at an angle <strong>other than 90&deg; or 0&deg;</strong> relative to the three cardinal planes. Useful for visualizing slanted structures such as the heart&rsquo;s long axis or shoulder tendons.</p>
+                </div>
+              </div>
+
+              <!-- Image Figure: oblique.jpg -->
+              <figure class="my-6 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                  <img
+                    src="oblique.jpg"
+                    alt="Oblique plane"
+                    class="w-full max-h-[320px] object-contain"
+                    onerror="handleImgFallback(this, 'oblique.jpg', 'Oblique Anatomical Plane')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 1.4:</strong> An oblique plane cuts diagonally across the body or organ at an angle intermediate between the cardinal planes.
+                </figcaption>
+              </figure>
+
+              <!-- Frankfurt Horizontal Plane with Inline SVG -->
+              <div class="clinical-callout rounded-2xl p-6 my-6">
+                <h3 class="text-base font-semibold text-med-navy mb-2">6. Frankfurt Horizontal Plane (Orbitomeatal / Auriculo-infraorbital Plane)</h3>
+                <p class="text-sm text-med-slate leading-relaxed mb-4">
+                  An important craniometric reference plane passing through the <strong class="text-med-navy">inferior margin of the orbit (orbitale)</strong> and the <strong class="text-med-navy">superior margin of the external acoustic meatus (porion)</strong>. When a person&rsquo;s head is aligned in the Frankfurt plane, their gaze is perfectly horizontal—standardizing skull radiographs, dental cephalometry, and anthropological measurements.
+                </p>
+                <div class="rounded-xl bg-white border border-med-border p-4 flex justify-center">
+                  <svg viewBox="0 0 360 150" class="w-full max-w-sm h-auto" role="img" aria-label="Diagram of the Frankfurt horizontal plane on a lateral skull">
+                    <!-- Minimal skull profile -->
+                    <path d="M135 28 C195 16, 255 34, 260 76 C263 102, 245 122, 212 126 L195 128 L192 114 L168 118 L158 128 L138 122 L134 102 L118 96 L124 80 L118 70 L122 50 Z" fill="#EBF3FB" stroke="#0F2544" stroke-width="2"/>
+                    <!-- Orbit -->
+                    <ellipse cx="144" cy="76" rx="13" ry="11" fill="#FFFFFF" stroke="#0F2544" stroke-width="1.8"/>
+                    <!-- External acoustic meatus -->
+                    <circle cx="212" cy="87" r="6" fill="#FFFFFF" stroke="#0F2544" stroke-width="1.8"/>
+                    <!-- Frankfurt Plane line -->
+                    <line x1="72" y1="87" x2="292" y2="87" stroke="#0E8AC9" stroke-width="2.6" stroke-dasharray="6 4"/>
+                    <!-- Orbitale dot -->
+                    <circle cx="144" cy="87" r="4" fill="#1D5FD8"/>
+                    <!-- Porion dot -->
+                    <circle cx="212" cy="81" r="3.5" fill="#1D5FD8"/>
+                    <!-- Labels -->
+                    <text x="82" y="108" font-size="10" font-weight="600" fill="#1D5FD8">Orbitale (inferior orbit)</text>
+                    <text x="220" y="72" font-size="10" font-weight="600" fill="#1D5FD8">Porion (superior EAM)</text>
+                    <text x="180" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#0E8AC9">Frankfurt Horizontal Plane</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Image Figure: planes.jpg -->
+              <figure class="my-6 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                  <img
+                    src="planes.jpg"
+                    alt="Anatomical planes overview"
+                    class="w-full max-h-[360px] object-contain"
+                    onerror="handleImgFallback(this, 'planes.jpg', 'Overview of Body Planes')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 1.5:</strong> Overview comparing the major anatomical body planes in the standard anatomical position.
+                </figcaption>
+              </figure>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">Comparison of Anatomical Planes</h3>
+              <div class="overflow-x-auto rounded-2xl border border-med-border">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-med-navy text-white">
+                      <th class="px-4 py-3 font-semibold">Plane</th>
+                      <th class="px-4 py-3 font-semibold">Orientation</th>
+                      <th class="px-4 py-3 font-semibold">Division</th>
+                      <th class="px-4 py-3 font-semibold">Imaging Example</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-med-border bg-white">
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-med-navy">Median (Midsagittal)</td>
+                      <td class="px-4 py-3 text-med-slate">Vertical, at midline</td>
+                      <td class="px-4 py-3 text-med-slate">Equal right &amp; left halves</td>
+                      <td class="px-4 py-3 text-med-slate">Midline brain/spine MRI</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-4 py-3 font-semibold text-med-navy">Sagittal (Parasagittal)</td>
+                      <td class="px-4 py-3 text-med-slate">Vertical, off-midline</td>
+                      <td class="px-4 py-3 text-med-slate">Unequal right &amp; left parts</td>
+                      <td class="px-4 py-3 text-med-slate">Knee ACL MRI</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-med-navy">Coronal (Frontal)</td>
+                      <td class="px-4 py-3 text-med-slate">Vertical, side-to-side</td>
+                      <td class="px-4 py-3 text-med-slate">Anterior &amp; posterior parts</td>
+                      <td class="px-4 py-3 text-med-slate">Chest X-ray, sinus CT</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-4 py-3 font-semibold text-med-navy">Transverse (Axial)</td>
+                      <td class="px-4 py-3 text-med-slate">Horizontal</td>
+                      <td class="px-4 py-3 text-med-slate">Superior &amp; inferior parts</td>
+                      <td class="px-4 py-3 text-med-slate">Abdominal/head CT</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-med-navy">Oblique</td>
+                      <td class="px-4 py-3 text-med-slate">Diagonal / slanted</td>
+                      <td class="px-4 py-3 text-med-slate">Angled irregular parts</td>
+                      <td class="px-4 py-3 text-med-slate">Echocardiography</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- ============ 1.4 ANATOMICAL SECTIONS ============ -->
+            <article id="sec-1-4" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">1.4</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Anatomical Sections</h2>
+              </div>
+
+              <p class="text-med-slate leading-relaxed mb-5">
+                An <strong class="text-med-navy">anatomical section</strong> is an actual physical cut (or digitally reconstructed slice) made along an anatomical plane to expose the internal architecture of an organ, limb, or body cavity.
+              </p>
+
+              <div class="grid sm:grid-cols-3 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1">Longitudinal Section</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">A cut made <strong>lengthwise</strong> along the long axis of the body or an organ (e.g., sagittal or coronal section of a long bone or kidney).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1">Transverse (Cross) Section</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">A cut made at <strong>right angles (90&deg;)</strong> to the long axis of the body or organ, showing internal compartments like rings in a tree trunk.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1">Oblique Section</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">A cut made at any <strong>diagonal angle</strong> between the longitudinal and transverse axes—often seen in histology slides of coiled tubes.</p>
+                </div>
+              </div>
+
+              <!-- Two Side-by-Side Image Figures -->
+              <div class="grid md:grid-cols-2 gap-5 my-6">
+                <figure class="rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                  <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                    <img
+                      src="transverse-section-of-the-abdominal-cavity.jpg"
+                      alt="Transverse section of the abdominal cavity"
+                      class="w-full max-h-[260px] object-contain"
+                      onerror="handleImgFallback(this, 'transverse-section-of-the-abdominal-cavity.jpg', 'Transverse Section of the Abdominal Cavity')"
+                    />
+                  </div>
+                  <figcaption class="mt-3 text-xs text-center text-med-slate">
+                    <strong class="text-med-navy">Figure 1.6:</strong> Transverse (cross) section of the abdominal cavity.
+                  </figcaption>
+                </figure>
+
+                <figure class="rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                  <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                    <img
+                      src="transverse-section-of-the-arm.jpg"
+                      alt="Transverse section of the arm"
+                      class="w-full max-h-[260px] object-contain"
+                      onerror="handleImgFallback(this, 'transverse-section-of-the-arm.jpg', 'Transverse Section of the Arm')"
+                    />
+                  </div>
+                  <figcaption class="mt-3 text-xs text-center text-med-slate">
+                    <strong class="text-med-navy">Figure 1.7:</strong> Transverse (cross) section through the arm showing fascial compartments.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Cross-Sectional Anatomy</h3>
+              <p class="text-med-slate leading-relaxed mb-5">
+                Cross-sectional anatomy is the systematic study of serial transverse (or coronal/sagittal) slices of the body. Because CT and MRI scanners generate 2D image slices, mastery of cross-sectional relationships is indispensable for diagnosing tumors, hemorrhages, fractures, and abscesses.
+              </p>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">Difference Between Anatomical Planes and Anatomical Sections</h3>
+              <div class="overflow-x-auto rounded-2xl border border-med-border">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-med-navy text-white">
+                      <th class="px-5 py-3 font-semibold">Feature</th>
+                      <th class="px-5 py-3 font-semibold">Anatomical Plane</th>
+                      <th class="px-5 py-3 font-semibold">Anatomical Section</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-med-border bg-white">
+                    <tr>
+                      <td class="px-5 py-3 font-semibold text-med-navy">Nature</td>
+                      <td class="px-5 py-3 text-med-slate">Imaginary flat 2D geometric surface</td>
+                      <td class="px-5 py-3 text-med-slate">Actual physical cut, slice, or rendered image</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-5 py-3 font-semibold text-med-navy">Purpose</td>
+                      <td class="px-5 py-3 text-med-slate">Reference guide for orientation and movement</td>
+                      <td class="px-5 py-3 text-med-slate">To expose internal structures for direct viewing</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-3 font-semibold text-med-navy">Example</td>
+                      <td class="px-5 py-3 text-med-slate">The imaginary transverse plane through the waist</td>
+                      <td class="px-5 py-3 text-med-slate">An axial CT slice of the abdomen at L2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- ============ 1.5 CLINICAL POSITIONS ============ -->
+            <article id="sec-1-5" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">1.5</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Anatomical Positions Used in Clinical Practice</h2>
+              </div>
+
+              <p class="text-med-slate leading-relaxed mb-6">
+                In wards, examination rooms, and operating theaters, patients are placed in specific clinical positions to maximize surgical access, breathing mechanics, comfort, or blood flow.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <!-- 1. Supine -->
+                <div class="rounded-2xl border border-med-border bg-white overflow-hidden flex flex-col">
+                  <div class="bg-med-ice/60 p-3 border-b border-med-border flex items-center justify-center min-h-[160px]">
+                    <img src="supine.jpg" alt="Supine position" class="w-full max-h-[180px] object-contain rounded-lg" onerror="handleImgFallback(this, 'supine.jpg', 'Supine Position')" />
+                  </div>
+                  <div class="p-5 flex-grow">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">1. Supine Position</h3>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Lying flat on the back (face upward).</p>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Abdominal, thoracic, cardiac, and facial surgeries; routine physical exam.</p>
+                    <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Risk of pressure ulcers over occiput, scapulae, sacrum, and heels; potential airway obstruction if sedated.</p>
+                  </div>
+                </div>
+
+                <!-- 2. Prone -->
+                <div class="rounded-2xl border border-med-border bg-white overflow-hidden flex flex-col">
+                  <div class="bg-med-ice/60 p-3 border-b border-med-border flex items-center justify-center min-h-[160px]">
+                    <img src="prone.jpg" alt="Prone position" class="w-full max-h-[180px] object-contain rounded-lg" onerror="handleImgFallback(this, 'prone.jpg', 'Prone Position')" />
+                  </div>
+                  <div class="p-5 flex-grow">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">2. Prone Position</h3>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Lying flat on the abdomen/chest (face downward).</p>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Spinal surgery, posterior neurosurgery, improving oxygenation in severe ARDS.</p>
+                    <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Protect eyes, nose, endotracheal tube, and genitalia; monitor chest wall expansion.</p>
+                  </div>
+                </div>
+
+                <!-- 3. Lateral Recumbent -->
+                <div class="rounded-2xl border border-med-border bg-white overflow-hidden flex flex-col">
+                  <div class="bg-med-ice/60 p-3 border-b border-med-border flex items-center justify-center min-h-[160px]">
+                    <img src="lateral.jpg" alt="Lateral recumbent position" class="w-full max-h-[180px] object-contain rounded-lg" onerror="handleImgFallback(this, 'lateral.jpg', 'Lateral Recumbent Position')" />
+                  </div>
+                  <div class="p-5 flex-grow">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">3. Lateral Recumbent Position</h3>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Lying on either the left or right side.</p>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Thoracotomy, renal surgery, lumbar puncture, left lateral position in late pregnancy to relieve IVC compression.</p>
+                    <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Pad the dependent shoulder (axillary roll), hip, and knees to protect brachial plexus and peroneal nerves.</p>
+                  </div>
+                </div>
+
+                <!-- 4. Lithotomy -->
+                <div class="rounded-2xl border border-med-border bg-white overflow-hidden flex flex-col">
+                  <div class="bg-med-ice/60 p-3 border-b border-med-border flex items-center justify-center min-h-[160px]">
+                    <img src="lithotomy.jpg" alt="Lithotomy position" class="w-full max-h-[180px] object-contain rounded-lg" onerror="handleImgFallback(this, 'lithotomy.jpg', 'Lithotomy Position')" />
+                  </div>
+                  <div class="p-5 flex-grow">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">4. Lithotomy Position</h3>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Supine with hips and knees flexed, thighs abducted, and feet supported in stirrups.</p>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Childbirth, gynecological, urological, and perineal/anorectal procedures.</p>
+                    <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Common fibular nerve compression at the fibular neck; lower legs slowly to prevent hypotension.</p>
+                  </div>
+                </div>
+
+                <!-- 5. Trendelenburg -->
+                <div class="rounded-2xl border border-med-border bg-white overflow-hidden flex flex-col">
+                  <div class="bg-med-ice/60 p-3 border-b border-med-border flex items-center justify-center min-h-[160px]">
+                    <img src="trendelenburg.jpg" alt="Trendelenburg position" class="w-full max-h-[180px] object-contain rounded-lg" onerror="handleImgFallback(this, 'trendelenburg.jpg', 'Trendelenburg Position')" />
+                  </div>
+                  <div class="p-5 flex-grow">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">5. Trendelenburg Position</h3>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Supine with the table tilted so the <strong>head is lower than the feet</strong> (typically 15&deg;–30&deg;).</p>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Central venous line insertion (reduces air embolism risk), pelvic/lower abdominal surgery (shifts bowel upward).</p>
+                    <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Increases intracranial pressure, intraocular pressure, and diaphragmatic load.</p>
+                  </div>
+                </div>
+
+                <!-- 6. Reverse Trendelenburg -->
+                <div class="rounded-2xl border border-med-border bg-white overflow-hidden flex flex-col">
+                  <div class="bg-med-ice/60 p-3 border-b border-med-border flex items-center justify-center min-h-[160px]">
+                    <img src="reverse-trendelenburg.jpg" alt="Reverse Trendelenburg position" class="w-full max-h-[180px] object-contain rounded-lg" onerror="handleImgFallback(this, 'reverse-trendelenburg.jpg', 'Reverse Trendelenburg Position')" />
+                  </div>
+                  <div class="p-5 flex-grow">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">6. Reverse Trendelenburg Position</h3>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Supine with the table tilted so the <strong>head is higher than the feet</strong>.</p>
+                    <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Head/neck, upper GI, bariatric, and laparoscopic cholecystectomy procedures; reduces gastroesophageal reflux.</p>
+                    <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Venous pooling in lower limbs may cause hypotension; DVT prophylaxis and footrests are essential.</p>
+                  </div>
+                </div>
+
+                <!-- 7. Sitting Position -->
+                <div class="rounded-2xl border border-med-border bg-med-ice/60 p-5">
+                  <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">7. Sitting Position (e.g., Fowler&rsquo;s / Beach-Chair)</h3>
+                  <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Patient seated upright with trunk flexed 45&deg;–90&deg; relative to thighs.</p>
+                  <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Cardiorespiratory relief in dyspnea/heart failure, shoulder arthroscopy, ENT exams, and some posterior cranial surgeries.</p>
+                  <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Risk of orthostatic hypotension and venous air embolism during open cranial procedures.</p>
+                </div>
+
+                <!-- 8. Erect Position -->
+                <div class="rounded-2xl border border-med-border bg-med-ice/60 p-5">
+                  <h3 class="font-serif text-lg font-semibold text-med-navy mb-1.5">8. Erect (Standing) Position</h3>
+                  <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Description:</strong> Patient stands upright on both feet with trunk straight.</p>
+                  <p class="text-xs text-med-slate leading-relaxed mb-2"><strong>Uses:</strong> Chest X-rays (PA view), abdominal X-rays (to detect air-fluid levels or free air under diaphragm), varicose vein &amp; hernia assessments, scoliosis screening.</p>
+                  <p class="text-xs text-med-royal leading-relaxed"><strong>Caution:</strong> Monitor dizzy or hemodynamically unstable patients to prevent syncope and falls.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- ============ 1.6 CLINICAL & RADIOLOGICAL APPLICATIONS ============ -->
+            <article id="sec-1-6" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">1.6</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Clinical and Radiological Applications</h2>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4 mb-6">
+                <div class="p-4 rounded-2xl border border-med-border bg-med-ice/60">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1.5">CT Scans (Computed Tomography)</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">Acquires serial <strong>axial (transverse)</strong> X-ray slices. Modern multi-detector scanners reconstruct crisp <em>coronal</em> and <em>sagittal</em> views for trauma, lung, and abdominal imaging.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-med-ice/60">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1.5">MRI (Magnetic Resonance Imaging)</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">Directly acquires images in <strong>any plane</strong>—axial, sagittal, coronal, or oblique—without ionizing radiation. Ideal for brain, spinal cord, joints, and soft tissues.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-med-ice/60">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1.5">Ultrasonography</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">Uses real-time sound waves. Clinicians freely rotate the probe across transverse, longitudinal, and oblique planes to visualize fetal anatomy, gallbladder, heart, and vessels.</p>
+                </div>
+              </div>
+
+              <div class="med-callout rounded-2xl p-5 mb-5">
+                <h3 class="text-sm font-bold text-med-royal uppercase tracking-wider mb-1.5">Golden Rule of Cross-Sectional Image Interpretation</h3>
+                <p class="text-sm text-med-navy leading-relaxed">
+                  In standard axial (transverse) CT and MRI scans, imagine standing at the <strong>foot of the patient&rsquo;s bed looking upward toward the head</strong>. Therefore, the <strong>patient&rsquo;s RIGHT side appears on the VIEWER&rsquo;S LEFT</strong>, and the <strong>patient&rsquo;s LEFT side appears on the VIEWER&rsquo;S RIGHT</strong>. Anterior (sternum/abdomen) is at the top of the screen, and posterior (spine/back) is at the bottom.
+                </p>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Importance in Clinical Examination &amp; Surgery</h3>
+              <p class="text-sm text-med-slate leading-relaxed">
+                Accurate knowledge of anatomical position and planes allows clinicians to palpate pulses, align fracture reductions, place chest tubes safely, and guide needles during biopsies, lumbar punctures, and central venous catheterizations—ensuring precision and optimal patient safety across every medical specialty.
+              </p>
+            </article>
+
+            <!-- Bottom Prompt to Launch Exam -->
+            <div class="rounded-3xl bg-gradient-to-r from-med-royal to-med-cerulean p-8 sm:p-10 text-white shadow-xl shadow-blue-600/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-blue-100 mb-1.5">Ready to Test Your Mastery?</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Start the 60-Minute Timed Examination</h3>
+                <p class="text-sm text-blue-100 mt-1">90 questions across True/False, Multiple Choice, Fill-in-the-Gaps, and Theory.</p>
+              </div>
+              <button
+                type="button"
+                onclick="switchTab('exam')"
+                class="shrink-0 px-7 py-3.5 rounded-full bg-white text-med-royal hover:bg-blue-50 text-sm font-bold shadow-md transition-all"
+              >
+                Go to Examination &rarr;
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PART 2: TIMED EXAMINATION PANEL ==================== -->
+    <div id="examPanel" role="tabpanel" aria-labelledby="tabExamBtn" class="hidden pb-24">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+
+        <!-- Exam Cover Card (Shown before Start) -->
+        <div id="examCover" class="med-card rounded-3xl p-8 sm:p-12 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 border border-blue-100 text-med-royal flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-med-royal mb-2">MedNexus Assessment</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-med-navy mb-3">
+            Anatomical Positions &amp; Body Planes
+          </h2>
+          <p class="text-med-slate text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+            This formal timed assessment evaluates your understanding of Sections 1.1–1.6. Your 60-minute countdown begins immediately when you click <strong class="text-med-navy">Start Examination</strong>.
+          </p>
+
+          <!-- Exam Structure Breakdown -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-9 text-left">
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-royal">Section A</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">25</p>
+              <p class="text-xs text-med-slate">True / False</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-cerulean">Section B</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">30</p>
+              <p class="text-xs text-med-slate">Multiple Choice</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-indigo-600">Section C</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">30</p>
+              <p class="text-xs text-med-slate">Fill in the Gaps</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-navy">Section D</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">5</p>
+              <p class="text-xs text-med-slate">Theory Essays</p>
+            </div>
+          </div>
+
+          <button
+            id="startExamBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-med-royal hover:bg-blue-700 text-white text-base font-bold shadow-lg shadow-blue-600/25 hover:scale-[1.02] transition-all"
+          >
+            <span>Start Examination</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <p class="mt-4 text-xs text-med-slate">Duration: <strong>60 Minutes</strong> &middot; Auto-submits at 00:00</p>
+        </div>
+
+        <!-- Active Exam Container (Hidden until Start) -->
+        <div id="examActive" class="hidden space-y-8">
+
+          <!-- Sticky Exam Header & Countdown Timer -->
+          <div class="sticky top-20 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-med-border shadow-md px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-med-slate">Time Remaining</span>
+              <span
+                id="timerDisplay"
+                class="font-mono text-xl sm:text-2xl font-bold px-3.5 py-1 rounded-xl bg-med-ice text-med-navy border border-med-border"
+              >
+                60:00
+              </span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button
+                id="topSubmitBtn"
+                type="button"
+                class="px-5 py-2.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+              >
+                Submit Examination
+              </button>
+            </div>
+          </div>
+
+          <!-- Score Dashboard (Shown after submission) -->
+          <div id="scoreDashboard" class="hidden med-card rounded-3xl p-7 sm:p-10 border-t-4 border-t-med-royal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-med-border">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-royal mb-1">Examination Results</p>
+                <h3 class="font-serif text-3xl font-semibold text-med-navy" id="resultHeadline">Score Summary</h3>
+                <p class="text-sm text-med-slate mt-1" id="resultSubtitle">Review your objective scores and Section D model rubrics below.</p>
+              </div>
+              <div class="text-center sm:text-right">
+                <p class="text-4xl font-serif font-bold text-med-royal" id="totalPctDisplay">0%</p>
+                <p class="text-xs font-semibold text-med-slate" id="totalScoreDisplay">0 / 85 Objective Marks</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section A (True/False)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secAScore">0 / 25</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section B (MCQ)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secBScore">0 / 30</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section C (Fill-in-Gaps)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secCScore">0 / 30</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button
+                id="retakeExamBtn"
+                type="button"
+                class="px-6 py-3 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors"
+              >
+                Retake Exam
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('notes')"
+                class="px-6 py-3 rounded-full bg-white hover:bg-med-ice text-med-royal border border-med-border text-sm font-semibold transition-colors"
+              >
+                Back to Lecture Notes
+              </button>
+            </div>
+          </div>
+
+          <!-- Section A: 25 True or False -->
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-royal">Section A &middot; 25 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">True or False Questions</h3>
+              <p class="text-xs sm:text-sm text-med-slate mt-1">Select True or False for each statement below.</p>
+            </div>
+            <div id="sectionAContainer" class="space-y-4"></div>
+          </section>
+
+          <!-- Section B: 30 Multiple Choice -->
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-cerulean">Section B &middot; 30 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Multiple Choice Questions</h3>
+              <p class="text-xs sm:text-sm text-med-slate mt-1">Choose the single best option (A–D) for each question.</p>
+            </div>
+            <div id="sectionBContainer" class="space-y-6"></div>
+          </section>
+
+          <!-- Section C: 30 Fill in the Gaps -->
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">Section C &middot; 30 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Fill-in-the-Gaps Questions</h3>
+              <p class="text-xs sm:text-sm text-med-slate mt-1">Type the exact anatomical term to complete each statement (case-insensitive).</p>
+            </div>
+            <div id="sectionCContainer" class="space-y-5"></div>
+          </section>
+
+          <!-- Section D: 5 Theory Questions -->
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-navy">Section D &middot; Theory &amp; Model Rubrics</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Structured Theory Questions</h3>
+              <p class="text-xs sm:text-sm text-med-slate mt-1">Write concise, well-organized answers. Expandable model answer rubrics unlock after submitting the exam.</p>
+            </div>
+            <div id="sectionDContainer" class="space-y-6"></div>
+          </section>
+
+          <!-- Bottom Submit Bar -->
+          <div class="text-center pt-2">
+            <button
+              id="bottomSubmitBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full bg-med-royal hover:bg-blue-700 text-white text-base font-bold shadow-lg shadow-blue-600/25 transition-all"
+            >
+              <span>Submit Examination</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== IN-PAGE CONFIRMATION MODAL (NO alert()/confirm()) ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-med-deep/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="bg-white rounded-3xl border border-med-border shadow-2xl max-w-md w-full p-7 text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-med-royal flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 12l2 2 4-4" />
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+      </div>
+      <h3 id="confirmTitle" class="font-serif text-2xl font-semibold text-med-navy mb-2">Submit Examination?</h3>
+      <p class="text-sm text-med-slate leading-relaxed mb-6">
+        Are you sure you want to submit your answers now? Your timer will stop, all 85 objective questions will be graded, and Section D model rubrics will be revealed.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="cancelSubmitBtn" type="button" class="px-5 py-2.5 rounded-full bg-med-ice hover:bg-med-mist text-med-navy text-sm font-semibold transition-colors">
+          Keep Working
+        </button>
+        <button id="confirmSubmitBtn" type="button" class="px-6 py-2.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors">
+          Yes, Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. CLEAN DEEP-NAVY FOOTER (NO SOCIAL MEDIA) ==================== -->
+  <footer class="bg-med-deep text-blue-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-9 border-b border-white/10">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+                <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3"/>
+              </svg>
+            </div>
+            <span class="font-serif text-xl font-semibold text-white">MedNexus</span>
+          </a>
+          <p class="text-xs sm:text-sm text-blue-200/80 max-w-xs">
+            A calm, high-yield foundation for Basic Medical Sciences.
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium" aria-label="Footer Navigation">
+          <a href="index.html" class="text-blue-100/90 hover:text-white transition-colors">Home</a>
+          <a href="anatomy.html" class="text-blue-100/90 hover:text-white transition-colors">Human Anatomy</a>
+          <a href="gross.html" class="text-blue-100/90 hover:text-white transition-colors">Gross Anatomy</a>
+        </nav>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <p>&copy; 2026 MedNexus. All rights reserved.</p>
+        <p>Basic Medical Sciences Education</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', !isHidden);
+      menuCloseIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Neat fallback card when a local image file is missing
+    function handleImgFallback(img, filename, label) {
+      const parent = img.parentElement;
+      parent.innerHTML = `
+        <div class="w-full py-10 px-6 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#F4F9FE] to-[#E6F1FC] text-med-slate rounded-xl border border-dashed border-[#B4D0EC]">
+          <svg class="w-10 h-10 text-med-royal/70 mb-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <p class="text-sm font-semibold text-med-navy mb-1">${label}</p>
+          <span class="inline-block px-3 py-1 rounded-full bg-white border border-med-border text-[11px] font-mono text-med-royal">${filename}</span>
+        </div>
+      `;
+    }
+
+    // Tab Switcher Logic
+    const tabNotesBtn = document.getElementById('tabNotesBtn');
+    const tabExamBtn = document.getElementById('tabExamBtn');
+    const lectureNotesPanel = document.getElementById('lectureNotesPanel');
+    const examPanel = document.getElementById('examPanel');
+
+    function switchTab(target) {
+      const isNotes = target === 'notes';
+      lectureNotesPanel.classList.toggle('hidden', !isNotes);
+      examPanel.classList.toggle('hidden', isNotes);
+
+      tabNotesBtn.className = `${isNotes ? 'tab-btn-active' : 'tab-btn-inactive'} inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200`;
+      tabExamBtn.className = `${!isNotes ? 'tab-btn-active' : 'tab-btn-inactive'} inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200`;
+
+      tabNotesBtn.setAttribute('aria-selected', String(isNotes));
+      tabExamBtn.setAttribute('aria-selected', String(!isNotes));
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabNotesBtn.addEventListener('click', () => switchTab('notes'));
+    tabExamBtn.addEventListener('click', () => switchTab('exam'));
+
+    // ==================== EXAMINATION DATA ====================
+    // SECTION A: 25 True / False
+    const tfQuestions = [
+      { q: 'The word "anatomy" is derived from Greek roots meaning "to cut apart."', a: true, exp: 'Greek "anatomē" comes from ana (up/apart) and tomē (a cutting).' },
+      { q: 'Claudius Galen is widely regarded as the Father of Modern Anatomy for correcting Vesalius’s errors.', a: false, exp: 'Andreas Vesalius is the Father of Modern Anatomy; he corrected Galen’s errors.' },
+      { q: 'William Harvey demonstrated the continuous circulation of blood in 1628.', a: true, exp: 'Harvey published De Motu Cordis demonstrating blood circulation.' },
+      { q: 'Histology is a branch of gross (macroscopic) anatomy.', a: false, exp: 'Histology is a branch of microscopic anatomy studying tissues.' },
+      { q: 'Surface anatomy studies external body landmarks and their relation to deeper structures.', a: true, exp: 'Surface anatomy links palpable/visible landmarks to underlying organs and vessels.' },
+      { q: 'In the standard anatomical position, the palms of the hands face medially toward the thighs.', a: false, exp: 'Palms face anteriorly (forward) with forearms supinated.' },
+      { q: 'In the standard anatomical position, the thumbs point laterally away from the midline.', a: true, exp: 'When the forearms are supinated, the thumbs point laterally.' },
+      { q: 'The radius and ulna cross over each other in the standard anatomical position.', a: false, exp: 'They lie parallel to each other when the forearm is supinated.' },
+      { q: 'Anatomical terminology standardized in Terminologia Anatomica prevents ambiguity across languages.', a: true, exp: 'Terminologia Anatomica provides unified international terms.' },
+      { q: 'There are infinitely many median (midsagittal) planes in the human body.', a: false, exp: 'There is only one median plane dividing the body into equal right and left halves.' },
+      { q: 'A parasagittal plane divides the body into unequal right and left portions.', a: true, exp: 'Any sagittal plane parallel to but off the midline creates unequal left/right parts.' },
+      { q: 'The coronal (frontal) plane divides the body into superior and inferior portions.', a: false, exp: 'The coronal plane divides the body into anterior and posterior portions.' },
+      { q: 'The transverse plane is also known as the horizontal or axial plane.', a: true, exp: 'All three terms refer to the horizontal plane dividing superior from inferior.' },
+      { q: 'An oblique plane intersects the body at an exact 90° angle to the cardinal planes.', a: false, exp: 'Oblique planes pass at angles other than 0° or 90°.' },
+      { q: 'The Frankfurt horizontal plane connects the inferior margin of the orbit to the superior margin of the external acoustic meatus.', a: true, exp: 'It links the orbitale to the porion.' },
+      { q: 'An anatomical plane is an actual physical slice made through an organ.', a: false, exp: 'A plane is an imaginary 2D surface; a section is an actual cut or slice.' },
+      { q: 'A cross-section of the arm cuts perpendicular to the long axis of the humerus.', a: true, exp: 'Transverse/cross sections cut at right angles to the long axis.' },
+      { q: 'A patient lying flat on their chest/abdomen is in the supine position.', a: false, exp: 'Lying face downward on the abdomen/chest is the prone position.' },
+      { q: 'The lithotomy position carries a risk of common fibular nerve compression at the fibular neck.', a: true, exp: 'Stirrups can compress the common fibular nerve laterally near the knee.' },
+      { q: 'In the Trendelenburg position, the patient’s head is elevated higher than the feet.', a: false, exp: 'In Trendelenburg, the head is lower than the feet (15°–30°).' },
+      { q: 'Reverse Trendelenburg position is frequently used during laparoscopic cholecystectomy.', a: true, exp: 'Elevating the head shifts abdominal organs downward for upper GI/biliary access.' },
+      { q: 'The erect standing position is useful for detecting free air under the diaphragm on chest X-ray.', a: true, exp: 'Free intraperitoneal air rises beneath the diaphragm when upright.' },
+      { q: 'MRI relies on high-dose ionizing X-ray radiation to acquire multiplanar images.', a: false, exp: 'MRI uses magnetic fields and radio waves, without ionizing radiation.' },
+      { q: 'On a standard axial CT scan, the patient’s right side appears on the viewer’s left side.', a: true, exp: 'Standard convention views the axial slice from the feet looking upward.' },
+      { q: 'Ultrasonography allows clinicians to visualize structures only in the transverse plane.', a: false, exp: 'Ultrasound probes can freely scan transverse, longitudinal, and oblique planes.' }
+    ];
+
+    // SECTION B: 30 Multiple Choice (Strictly 4 distinct options A–D)
+    const mcqQuestions = [
+      { q: 'Who authored the landmark 1543 anatomical atlas "De Humani Corporis Fabrica"?', opts: ['Claudius Galen', 'Andreas Vesalius', 'William Harvey', 'Hippocrates'], a: 1 },
+      { q: 'Which ancient document is famous for early Egyptian surgical trauma observations?', opts: ['Papyrus of Alexandria', 'Edwin Smith Papyrus', 'Hippocratic Corpus', 'Fabrica Manuscript'], a: 1 },
+      { q: 'Which branch of anatomy specifically studies tissues under a microscope?', opts: ['Cytology', 'Histology', 'Embryology', 'Surface anatomy'], a: 1 },
+      { q: 'Which subdivision of anatomy is most directly concerned with congenital anomalies?', opts: ['Radiological anatomy', 'Gross anatomy', 'Embryology', 'Regional anatomy'], a: 2 },
+      { q: 'What is the internationally recognized standard source for anatomical nomenclature?', opts: ['Terminologia Anatomica', 'Gray’s Lexicon', 'Index Medicus', 'Nomina Clinica'], a: 0 },
+      { q: 'In the standard anatomical position, the forearms are:', opts: ['Fully pronated', 'Mid-prone', 'Fully supinated', 'Flexed at 90 degrees'], a: 2 },
+      { q: 'In the ordinary standing position, the thumbs typically point:', opts: ['Laterally', 'Medially', 'Anteriorly', 'Posteriorly'], a: 2 },
+      { q: 'Which term correctly describes the relationship of the radius to the ulna in the anatomical position?', opts: ['Medial', 'Lateral', 'Proximal', 'Posterior'], a: 1 },
+      { q: 'How many median (midsagittal) planes exist in the human body?', opts: ['One', 'Two', 'Three', 'Infinitely many'], a: 0 },
+      { q: 'Which plane divides the body into anterior and posterior portions?', opts: ['Median plane', 'Sagittal plane', 'Coronal plane', 'Transverse plane'], a: 2 },
+      { q: 'The coronal plane is named after which cranial structure?', opts: ['Sagittal suture', 'Coronal suture', 'Lambdoid suture', 'Squamous suture'], a: 1 },
+      { q: 'Which plane is most commonly called the "axial plane" in CT imaging?', opts: ['Coronal', 'Transverse', 'Oblique', 'Parasagittal'], a: 1 },
+      { q: 'A plane dividing the body diagonally at a 45° angle is classified as:', opts: ['Median', 'Frontal', 'Transverse', 'Oblique'], a: 3 },
+      { q: 'Which two landmarks define the Frankfurt horizontal plane?', opts: ['Nasion and inion', 'Orbitale and porion', 'Glabella and bregma', 'Asterion and vertex'], a: 1 },
+      { q: 'Which plane is best suited to compare the left and right lungs side-by-side in a single image?', opts: ['Median plane', 'Coronal plane', 'Parasagittal plane', 'Oblique plane'], a: 1 },
+      { q: 'What is the primary distinction between an anatomical plane and an anatomical section?', opts: ['A plane is physical; a section is imaginary', 'A plane is imaginary; a section is an actual cut', 'Planes only apply to organs', 'Sections are only horizontal'], a: 1 },
+      { q: 'A cut made lengthwise along the long axis of a femur is a:', opts: ['Longitudinal section', 'Transverse section', 'Oblique section', 'Cross-section'], a: 0 },
+      { q: 'Which imaging view best shows the fascial compartments of the arm around the humerus?', opts: ['Longitudinal coronal', 'Transverse cross-section', 'Median sagittal', 'Lateral oblique'], a: 1 },
+      { q: 'Which patient position involves lying flat on the back facing upward?', opts: ['Prone', 'Supine', 'Lateral recumbent', 'Trendelenburg'], a: 1 },
+      { q: 'Which position is frequently used to improve oxygenation in patients with severe ARDS?', opts: ['Supine', 'Prone', 'Lithotomy', 'Reverse Trendelenburg'], a: 1 },
+      { q: 'A pregnant patient in the third trimester is placed in which position to relieve IVC compression?', opts: ['Right lateral recumbent', 'Left lateral recumbent', 'Prone', 'Trendelenburg'], a: 1 },
+      { q: 'Which clinical position requires the patient’s hips and knees flexed with feet in stirrups?', opts: ['Fowler’s position', 'Lithotomy position', 'Prone position', 'Erect position'], a: 1 },
+      { q: 'In which position is the patient’s head lowered 15°–30° below the level of the feet?', opts: ['Trendelenburg', 'Reverse Trendelenburg', 'Fowler’s', 'Sitting'], a: 0 },
+      { q: 'Which risk is most notably increased during prolonged Trendelenburg positioning?', opts: ['Decreased intracranial pressure', 'Increased intracranial pressure', 'Lower limb venous pooling', 'Air embolism during line placement'], a: 1 },
+      { q: 'Which position helps minimize gastroesophageal reflux during upper abdominal surgery?', opts: ['Trendelenburg', 'Reverse Trendelenburg', 'Lithotomy', 'Prone'], a: 1 },
+      { q: 'Why is the erect standing position preferred for certain abdominal radiographs?', opts: ['It eliminates bowel shadows', 'It reveals air-fluid levels', 'It prevents radiation exposure', 'It relaxes the diaphragm'], a: 1 },
+      { q: 'Which imaging modality directly acquires multiplanar slices without ionizing radiation?', opts: ['Conventional X-ray', 'CT scan', 'MRI', 'Fluoroscopy'], a: 2 },
+      { q: 'When interpreting a standard axial CT slice, the viewer imagines standing:', opts: ['At the head looking down', 'At the foot looking up', 'To the patient’s left side', 'Directly above the chest'], a: 1 },
+      { q: 'On a standard axial CT of the abdomen, the liver (anatomically on the right) appears on the:', opts: ['Viewer’s right side', 'Viewer’s left side', 'Bottom edge of the image', 'Posterior to the spine'], a: 1 },
+      { q: 'Which modality uses real-time high-frequency sound waves freely angled in any plane?', opts: ['CT scan', 'MRI', 'Ultrasonography', 'Positron emission tomography'], a: 2 }
+    ];
+
+    // SECTION C: 30 Fill-in-the-Gaps (answers array allows synonyms)
+    const gapQuestions = [
+      { q: 'Anatomy is derived from the Greek word ________, meaning "to cut apart."', a: ['anatome', 'anatomē'] },
+      { q: '________ is revered as the Father of Medicine for grounding practice in natural observation.', a: ['hippocrates'] },
+      { q: 'Andreas ________ published De Humani Corporis Fabrica in 1543.', a: ['vesalius'] },
+      { q: 'William ________ discovered the continuous circulation of blood in 1628.', a: ['harvey'] },
+      { q: 'The study of structures visible to the naked eye is called ________ anatomy.', a: ['gross', 'macroscopic'] },
+      { q: 'The microscopic study of cells is specifically known as ________.', a: ['cytology'] },
+      { q: 'The microscopic study of tissues is known as ________.', a: ['histology'] },
+      { q: 'The branch of developmental anatomy covering prenatal development is ________.', a: ['embryology'] },
+      { q: 'The international reference list of anatomical names is called ________ Anatomica.', a: ['terminologia'] },
+      { q: 'In the standard anatomical position, the palms face ________.', a: ['anteriorly', 'forward', 'anterior'] },
+      { q: 'In the standard anatomical position, the forearms are fully ________.', a: ['supinated', 'supine'] },
+      { q: 'In the standard anatomical position, the thumbs point ________.', a: ['laterally', 'lateral'] },
+      { q: 'In the standard anatomical position, the toes point ________.', a: ['anteriorly', 'forward', 'anterior'] },
+      { q: 'The ________ plane is the single vertical plane dividing the body into equal right and left halves.', a: ['median', 'midsagittal'] },
+      { q: 'A vertical plane parallel to the midline creating unequal right and left parts is a ________ plane.', a: ['parasagittal', 'sagittal'] },
+      { q: 'The ________ (frontal) plane divides the body into anterior and posterior portions.', a: ['coronal'] },
+      { q: 'The ________ plane divides the body into superior and inferior portions.', a: ['transverse', 'horizontal', 'axial'] },
+      { q: 'A plane angled diagonally relative to the cardinal planes is an ________ plane.', a: ['oblique'] },
+      { q: 'The Frankfurt horizontal plane connects the orbitale and the ________.', a: ['porion'] },
+      { q: 'An anatomical ________ is an actual physical cut or slice made through a structure.', a: ['section'] },
+      { q: 'A cut made lengthwise along the long axis of an organ is a ________ section.', a: ['longitudinal'] },
+      { q: 'A cut made perpendicular to the long axis of a limb is a ________ section.', a: ['transverse', 'cross', 'cross-section'] },
+      { q: 'Lying flat on the back facing upward is the ________ position.', a: ['supine'] },
+      { q: 'Lying flat on the abdomen facing downward is the ________ position.', a: ['prone'] },
+      { q: 'Lying on the left or right side is the ________ recumbent position.', a: ['lateral'] },
+      { q: 'The ________ position places hips and knees flexed with feet in stirrups.', a: ['lithotomy'] },
+      { q: 'In the ________ position, the head is tilted lower than the feet.', a: ['trendelenburg'] },
+      { q: 'In the ________ Trendelenburg position, the head is elevated above the feet.', a: ['reverse'] },
+      { q: 'On a standard axial CT scan, the patient’s right appears on the viewer’s ________ side.', a: ['left'] },
+      { q: 'The transverse plane is commonly referred to as the ________ plane in CT and MRI.', a: ['axial'] }
+    ];
+
+    // SECTION D: 5 Theory Questions
+    const theoryQuestions = [
+      {
+        q: 'Define the standard anatomical position and state five key characteristics that distinguish it from an ordinary standing posture.',
+        rubric: 'Definition: Agreed-upon upright reference posture used universally to describe body structures without ambiguity. Characteristics: (1) Head erect, eyes looking straight ahead (Frankfurt plane); (2) Upper limbs hanging straight at the sides; (3) Forearms fully supinated with palms facing anteriorly (forward) and thumbs pointing laterally (vs. palms facing medially and thumbs forward in ordinary standing); (4) Radius and ulna parallel (vs. slightly crossed); (5) Lower limbs straight, feet parallel and close together with toes pointing straight forward (vs. slightly abducted/turned out).'
+      },
+      {
+        q: 'Compare and contrast the three cardinal anatomical planes (median, coronal, and transverse), including how each divides the body and one imaging application for each.',
+        rubric: 'Median (midsagittal): Vertical midline plane dividing the body into equal right and left halves (e.g., midline brain/spine MRI). Coronal (frontal): Vertical plane perpendicular to median dividing into anterior and posterior portions (e.g., chest X-ray, sinus CT). Transverse (horizontal/axial): Horizontal plane perpendicular to both dividing into superior and inferior portions (e.g., abdominal or head CT slices).'
+      },
+      {
+        q: 'Differentiate between an anatomical plane and an anatomical section, and briefly explain longitudinal, transverse, and oblique sections.',
+        rubric: 'Plane vs. Section: A plane is an imaginary flat 2D geometric surface used for orientation, whereas a section is an actual physical cut, slice, or rendered imaging view that exposes internal structures. Longitudinal section: Cut lengthwise along the long axis. Transverse (cross) section: Cut perpendicular (90°) to the long axis. Oblique section: Cut at an angle other than 0° or 90° between longitudinal and transverse axes.'
+      },
+      {
+        q: 'Describe the Trendelenburg, Reverse Trendelenburg, and Lithotomy positions, stating one primary clinical use and one important caution for each.',
+        rubric: 'Trendelenburg: Supine with head lower than feet (15°–30°); Use: central venous line insertion / pelvic surgery; Caution: raises intracranial & intraocular pressure. Reverse Trendelenburg: Supine with head elevated above feet; Use: laparoscopic cholecystectomy / bariatric / upper GI surgery; Caution: lower-limb venous pooling & hypotension (DVT risk). Lithotomy: Supine, hips/knees flexed, feet in stirrups; Use: gynecological, urological, childbirth, or perineal procedures; Caution: common fibular nerve compression at fibular neck & hypotension upon lowering legs.'
+      },
+      {
+        q: 'Explain the standard orientation convention used when interpreting axial CT and MRI scans, and discuss why standardized anatomical terminology (Terminologia Anatomica) is essential in medical practice.',
+        rubric: 'Imaging Convention: Imagine standing at the foot of the patient’s bed looking upward toward the head; therefore the patient’s right side is on the viewer’s left, patient’s left is on viewer’s right, anterior is at the top, and posterior is at the bottom. Terminology Importance: Terminologia Anatomica eliminates ambiguous lay descriptions, enables clear global communication across specialties, protects patient safety (preventing wrong-site surgery), and provides precise medico-legal documentation.'
+      }
+    ];
+
+    // Render Exam Questions into DOM
+    function buildExamUI() {
+      const secA = document.getElementById('sectionAContainer');
+      secA.innerHTML = tfQuestions.map((item, i) => `
+        <div id="tf-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40 transition-colors">
+          <p class="text-sm font-medium text-med-navy mb-3"><span class="font-bold text-med-royal mr-1.5">${i + 1}.</span>${item.q}</p>
+          <div class="flex flex-wrap gap-3">
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-royal text-sm font-medium text-med-navy">
+              <input type="radio" name="tf_${i}" value="true" class="accent-blue-600" /> True
+            </label>
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-royal text-sm font-medium text-med-navy">
+              <input type="radio" name="tf_${i}" value="false" class="accent-blue-600" /> False
+            </label>
+          </div>
+          <p id="tf-fb-${i}" class="hidden mt-2.5 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      const secB = document.getElementById('sectionBContainer');
+      secB.innerHTML = mcqQuestions.map((item, i) => `
+        <div id="mcq-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40 transition-colors">
+          <p class="text-sm font-medium text-med-navy mb-3"><span class="font-bold text-med-cerulean mr-1.5">${i + 1}.</span>${item.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${item.opts.map((opt, j) => `
+              <label class="flex items-start gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-cerulean text-sm text-med-navy">
+                <input type="radio" name="mcq_${i}" value="${j}" class="mt-0.5 accent-sky-600" />
+                <span><strong class="text-med-slate mr-1">${String.fromCharCode(65 + j)}.</strong>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="mcq-fb-${i}" class="hidden mt-2.5 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      const secC = document.getElementById('sectionCContainer');
+      secC.innerHTML = gapQuestions.map((item, i) => `
+        <div id="gap-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40 transition-colors">
+          <label for="gap_${i}" class="block text-sm font-medium text-med-navy mb-2.5">
+            <span class="font-bold text-indigo-600 mr-1.5">${i + 1}.</span>${item.q}
+          </label>
+          <input
+            id="gap_${i}"
+            type="text"
+            placeholder="Type your answer..."
+            class="w-full sm:w-80 px-4 py-2.5 rounded-xl bg-white border border-med-border text-sm text-med-navy focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <p id="gap-fb-${i}" class="hidden mt-2 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      const secD = document.getElementById('sectionDContainer');
+      secD.innerHTML = theoryQuestions.map((item, i) => `
+        <div class="p-5 rounded-2xl border border-med-border bg-med-ice/40">
+          <p class="text-sm font-semibold text-med-navy mb-3"><span class="font-bold text-med-royal mr-1.5">Q${i + 1}.</span>${item.q}</p>
+          <textarea
+            id="theory_${i}"
+            rows="4"
+            placeholder="Write your detailed answer here..."
+            class="w-full p-4 rounded-xl bg-white border border-med-border text-sm text-med-navy focus:outline-none focus:ring-2 focus:ring-med-royal resize-y"
+          ></textarea>
+          <details id="rubric_${i}" class="hidden mt-3 rounded-xl bg-white border border-med-border p-4">
+            <summary class="text-xs font-bold uppercase tracking-wider text-med-royal cursor-pointer select-none">View Model Answer Rubric</summary>
+            <p class="mt-2.5 text-sm text-med-slate leading-relaxed">${item.rubric}</p>
+          </details>
+        </div>
+      `).join('');
+    }
+
+    buildExamUI();
+
+    // Timer & Exam State
+    let timeLeft = 3600; // 60 minutes in seconds
+    let timerInterval = null;
+    let examSubmitted = false;
+
+    const examCover = document.getElementById('examCover');
+    const examActive = document.getElementById('examActive');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const scoreDashboard = document.getElementById('scoreDashboard');
+    const confirmModal = document.getElementById('confirmModal');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(timeLeft);
+      timerDisplay.classList.remove('bg-med-ice', 'text-med-navy', 'bg-amber-100', 'text-amber-800', 'bg-red-100', 'text-red-700', 'timer-danger');
+      if (timeLeft <= 120) {
+        timerDisplay.classList.add('bg-red-100', 'text-red-700', 'timer-danger');
+      } else if (timeLeft <= 600) {
+        timerDisplay.classList.add('bg-amber-100', 'text-amber-800');
+      } else {
+        timerDisplay.classList.add('bg-med-ice', 'text-med-navy');
+      }
+    }
+
+    function startExam() {
+      examSubmitted = false;
+      timeLeft = 3600;
+      updateTimerUI();
+      examCover.classList.add('hidden');
+      examActive.classList.remove('hidden');
+      scoreDashboard.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timeLeft <= 1) {
+          timeLeft = 0;
+          updateTimerUI();
+          clearInterval(timerInterval);
+          gradeExamination();
+          return;
+        }
+        timeLeft--;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function gradeExamination() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      clearInterval(timerInterval);
+      confirmModal.classList.add('hidden');
+
+      let scoreA = 0, scoreB = 0, scoreC = 0;
+
+      // Grade Section A
+      tfQuestions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="tf_${i}"]:checked`);
+        const card = document.getElementById(`tf-card-${i}`);
+        const fb = document.getElementById(`tf-fb-${i}`);
+        const isCorrect = selected && (selected.value === String(item.a));
+        if (isCorrect) scoreA++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.classList.remove('hidden');
+        fb.className = `mt-2.5 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = `${isCorrect ? 'Correct!' : `Incorrect. Answer: ${item.a ? 'True' : 'False'}.`} ${item.exp}`;
+      });
+
+      // Grade Section B
+      mcqQuestions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="mcq_${i}"]:checked`);
+        const card = document.getElementById(`mcq-card-${i}`);
+        const fb = document.getElementById(`mcq-fb-${i}`);
+        const isCorrect = selected && Number(selected.value) === item.a;
+        if (isCorrect) scoreB++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.classList.remove('hidden');
+        fb.className = `mt-2.5 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = isCorrect
+          ? 'Correct!'
+          : `Incorrect. Correct answer: ${String.fromCharCode(65 + item.a)}. ${item.opts[item.a]}`;
+      });
+
+      // Grade Section C
+      gapQuestions.forEach((item, i) => {
+        const input = document.getElementById(`gap_${i}`);
+        const card = document.getElementById(`gap-card-${i}`);
+        const fb = document.getElementById(`gap-fb-${i}`);
+        const val = input.value.trim().toLowerCase();
+        const isCorrect = item.a.includes(val);
+        if (isCorrect) scoreC++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.classList.remove('hidden');
+        fb.className = `mt-2 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = isCorrect
+          ? 'Correct!'
+          : `Incorrect. Expected answer: ${item.a[0]}`;
+      });
+
+      // Reveal Section D Rubrics
+      theoryQuestions.forEach((_, i) => {
+        document.getElementById(`rubric_${i}`).classList.remove('hidden');
+      });
+
+      // Disable inputs & submit buttons
+      examActive.querySelectorAll('input, textarea').forEach(el => { el.disabled = true; });
+      document.getElementById('topSubmitBtn').disabled = true;
+      document.getElementById('bottomSubmitBtn').disabled = true;
+
+      // Update Dashboard
+      const total = scoreA + scoreB + scoreC;
+      const pct = Math.round((total / 85) * 100);
+      document.getElementById('secAScore').textContent = `${scoreA} / 25`;
+      document.getElementById('secBScore').textContent = `${scoreB} / 30`;
+      document.getElementById('secCScore').textContent = `${scoreC} / 30`;
+      document.getElementById('totalScoreDisplay').textContent = `${total} / 85 Objective Marks`;
+      document.getElementById('totalPctDisplay').textContent = `${pct}%`;
+      document.getElementById('resultHeadline').textContent = pct >= 70 ? 'Excellent Performance!' : pct >= 50 ? 'Good Effort — Keep Reviewing' : 'Keep Studying & Try Again';
+      scoreDashboard.classList.remove('hidden');
+      scoreDashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Event Listeners
+    document.getElementById('startExamBtn').addEventListener('click', startExam);
+    document.getElementById('topSubmitBtn').addEventListener('click', () => {
+      if (!examSubmitted) confirmModal.classList.remove('hidden');
+    });
+    document.getElementById('bottomSubmitBtn').addEventListener('click', () => {
+      if (!examSubmitted) confirmModal.classList.remove('hidden');
+    });
+    document.getElementById('cancelSubmitBtn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+    document.getElementById('confirmSubmitBtn').addEventListener('click', gradeExamination);
+
+    document.getElementById('retakeExamBtn').addEventListener('click', () => {
+      buildExamUI();
+      document.getElementById('topSubmitBtn').disabled = false;
+      document.getElementById('bottomSubmitBtn').disabled = false;
+      startExam();
+    });
+  </script>
+</body>
+</html>
