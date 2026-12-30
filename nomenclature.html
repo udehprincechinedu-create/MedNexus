@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomenclature of Bones, Muscles and Other Key Structures | MedNexus</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            med: {
+              navy: '#0F2544',
+              deep: '#0B1D36',
+              slate: '#4A607A',
+              royal: '#1D5FD8',
+              cerulean: '#0E8AC9',
+              ice: '#F0F6FC',
+              mist: '#E3EEF9',
+              band: '#E8F1FB',
+              border: '#DCE7F4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Soft porcelain-ice blue gradient backdrop matching MedNexus design system */
+    body {
+      background: linear-gradient(180deg, #F0F6FC 0%, #EBF3FB 42%, #E3EEF9 100%);
+      color: #0F2544;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic sticky navigation bar */
+    .glass-nav {
+      background: rgba(244, 249, 254, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #DCE7F4;
+    }
+
+    /* Elevated pure white cards with subtle blue borders */
+    .med-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE7F4;
+      box-shadow: 0 10px 30px -12px rgba(15, 37, 68, 0.08), 0 2px 8px -2px rgba(29, 95, 216, 0.04);
+    }
+
+    .med-callout {
+      background: linear-gradient(135deg, #F5FAFF 0%, #EBF4FD 100%);
+      border-left: 4px solid #1D5FD8;
+      border-top: 1px solid #DCE7F4;
+      border-right: 1px solid #DCE7F4;
+      border-bottom: 1px solid #DCE7F4;
+    }
+
+    .clinical-callout {
+      background: linear-gradient(135deg, #F2FAFD 0%, #E6F4FA 100%);
+      border-left: 4px solid #0E8AC9;
+      border-top: 1px solid #CBE5F2;
+      border-right: 1px solid #CBE5F2;
+      border-bottom: 1px solid #CBE5F2;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .timer-danger {
+      animation: pulseSoft 1.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col selection:bg-blue-100 selection:text-med-navy">
+
+  <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: MedNexus SVG Logo -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform duration-200">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+            <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3" stroke-width="1.9"/>
+          </svg>
+        </div>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-med-navy">
+          Med<span class="text-med-royal">Nexus</span>
+        </span>
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-med-slate" aria-label="Primary Navigation">
+        <a href="index.html" class="hover:text-med-royal transition-colors py-1">Home</a>
+        <a href="anatomy.html" class="hover:text-med-royal transition-colors py-1">Anatomy</a>
+        <a href="gross.html" class="hover:text-med-royal transition-colors py-1">Gross Anatomy</a>
+        <a href="#assessment" class="text-med-royal font-semibold py-1">Assessment</a>
+      </nav>
+
+      <!-- Right: Jump to Exam Pill & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#assessment"
+          class="hidden sm:inline-flex items-center gap-1.5 justify-center px-5 py-2.5 rounded-full bg-med-royal/10 hover:bg-med-royal text-med-royal hover:text-white text-sm font-semibold border border-med-royal/20 transition-all duration-200"
+        >
+          <span>60-Min Exam</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-med-border bg-white/80 text-med-navy hover:bg-white transition-colors"
+        >
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-med-border bg-white/95 backdrop-blur-md">
+      <div class="px-5 py-4 space-y-2">
+        <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Home</a>
+        <a href="anatomy.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Anatomy</a>
+        <a href="gross.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Gross Anatomy</a>
+        <a href="#assessment" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-med-royal bg-med-ice/80">Assessment</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ==================== 2. BREADCRUMB & HERO HEADER ==================== -->
+    <section class="relative pt-8 pb-10 sm:pt-12 sm:pb-14 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-blue-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 w-[22rem] h-[22rem] rounded-full bg-sky-200/30 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Breadcrumb Trail -->
+        <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-med-slate mb-7" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-med-royal transition-colors">Home</a>
+          <span class="text-blue-300" aria-hidden="true">&gt;</span>
+          <a href="anatomy.html" class="hover:text-med-royal transition-colors">Human Anatomy</a>
+          <span class="text-blue-300" aria-hidden="true">&gt;</span>
+          <a href="gross.html" class="hover:text-med-royal transition-colors">Gross Anatomy</a>
+          <span class="text-blue-300" aria-hidden="true">&gt;</span>
+          <span class="text-med-navy font-semibold">Nomenclature of Bones, Muscles and Other Key Structures</span>
+        </nav>
+
+        <!-- Clean Hero Header -->
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-med-border shadow-sm text-med-royal text-xs font-semibold uppercase tracking-[0.16em] mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-med-cerulean"></span>
+            Gross Anatomy &bull; Lecture 02
+          </div>
+          <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-med-navy mb-4 leading-tight">
+            Nomenclature of Bones, Muscles &amp; Other Key Structures
+          </h1>
+          <p class="text-base sm:text-lg leading-relaxed text-med-slate mb-7">
+            A clear, official guide to the systematic language of human anatomy—covering osteological landmarks, muscle naming conventions, vascular and neural terminology, and essential structural spaces.
+          </p>
+
+          <!-- Quick Jump Pills -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="#sec-2-1" class="px-4 py-2 rounded-full bg-white hover:bg-med-ice text-med-navy hover:text-med-royal text-xs sm:text-sm font-semibold border border-med-border shadow-sm transition-colors">2.1 Introduction</a>
+            <a href="#sec-2-2" class="px-4 py-2 rounded-full bg-white hover:bg-med-ice text-med-navy hover:text-med-royal text-xs sm:text-sm font-semibold border border-med-border shadow-sm transition-colors">2.2 Bones</a>
+            <a href="#sec-2-3" class="px-4 py-2 rounded-full bg-white hover:bg-med-ice text-med-navy hover:text-med-royal text-xs sm:text-sm font-semibold border border-med-border shadow-sm transition-colors">2.3 Muscles</a>
+            <a href="#sec-2-4" class="px-4 py-2 rounded-full bg-white hover:bg-med-ice text-med-navy hover:text-med-royal text-xs sm:text-sm font-semibold border border-med-border shadow-sm transition-colors">2.4 Vascular &amp; Neural</a>
+            <a href="#sec-2-7" class="px-4 py-2 rounded-full bg-white hover:bg-med-ice text-med-navy hover:text-med-royal text-xs sm:text-sm font-semibold border border-med-border shadow-sm transition-colors">2.7 Other Structures</a>
+            <a href="#assessment" class="px-4 py-2 rounded-full bg-med-royal hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">Assessment (60 Min)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. COMPREHENSIVE LECTURE NOTES ==================== -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 pb-16">
+
+      <!-- ============ 2.1 INTRODUCTION TO ANATOMICAL NOMENCLATURE ============ -->
+      <article id="sec-2-1" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">2.1</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Introduction to Anatomical Nomenclature</h2>
+        </div>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-5 mb-2">Definition of Anatomical Nomenclature</h3>
+        <p class="text-sm sm:text-base text-med-slate leading-relaxed mb-4">
+          <strong class="text-med-navy">Anatomical nomenclature</strong> is the official, standardized system of names used in medicine and biology to identify every structure of the human body accurately and without ambiguity.
+        </p>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Principles of Naming Anatomical Structures</h3>
+        <ul class="list-disc pl-6 space-y-2 text-sm text-med-slate mb-5">
+          <li>Each anatomical structure should have <strong class="text-med-navy">one single official name</strong> rather than multiple competing synonyms.</li>
+          <li>Names should be <strong class="text-med-navy">descriptive and informative</strong>—often indicating shape, location, size, attachment, or function (e.g., <em>flexor carpi radialis</em>).</li>
+          <li>Related structures in the same region should share consistent root terms (e.g., <em>femoral artery</em>, <em>femoral vein</em>, <em>femoral nerve</em>).</li>
+          <li>Traditional <strong class="text-med-navy">eponyms</strong> (names based on people, such as &ldquo;Eustachian tube&rdquo;) are gradually replaced by descriptive terms (e.g., <em>pharyngotympanic tube</em>).</li>
+        </ul>
+
+        <div class="med-callout rounded-2xl p-5 my-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-med-royal mb-1">Terminologia Anatomica (TA)</p>
+          <p class="text-sm text-med-navy leading-relaxed">
+            <strong><em>Terminologia Anatomica</em></strong> is the international standard reference for human gross anatomical terminology, published by the Federative International Programme for Anatomical Terminology (FIPAT). It contains over 7,500 standardized Latin terms alongside approved English equivalents.
+          </p>
+        </div>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Importance of Standardised Anatomical Names</h3>
+        <p class="text-sm text-med-slate leading-relaxed mb-5">
+          Standardized terminology ensures <strong class="text-med-navy">universal clarity</strong> across countries and languages, improves <strong class="text-med-navy">patient safety</strong> by preventing surgical or diagnostic errors, streamlines medical education, and maintains exact medico-legal accuracy in operative notes and imaging reports.
+        </p>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">Latin and Greek Origins of Anatomical Terms</h3>
+        <p class="text-sm text-med-slate leading-relaxed mb-4">
+          Most official anatomical names originate from <strong class="text-med-navy">Latin</strong> (used for descriptive gross anatomy, e.g., <em>femur</em>, <em>musculus</em>, <em>arteria</em>) and <strong class="text-med-navy">ancient Greek</strong> (commonly used for pathology, clinical procedures, and prefixes/suffixes, e.g., <em>cardio-</em>, <em>nephro-</em>, <em>-itis</em>, <em>-ectomy</em>). Because Latin and Greek are classical languages whose meanings do not shift over time, they provide permanent global stability.
+        </p>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">Common Anatomical Prefixes, Suffixes &amp; Root Words</h3>
+        <div class="overflow-x-auto rounded-2xl border border-med-border">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-med-navy text-white">
+                <th class="px-4 py-3 font-semibold">Term / Affix</th>
+                <th class="px-4 py-3 font-semibold">Type</th>
+                <th class="px-4 py-3 font-semibold">Meaning</th>
+                <th class="px-4 py-3 font-semibold">Anatomical Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-med-border bg-white text-med-slate">
+              <tr><td class="px-4 py-2.5 font-semibold text-med-navy">epi-</td><td class="px-4 py-2.5">Prefix</td><td class="px-4 py-2.5">Upon, above</td><td class="px-4 py-2.5">Epicondyle, epidermis</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2.5 font-semibold text-med-navy">sub- / hypo-</td><td class="px-4 py-2.5">Prefix</td><td class="px-4 py-2.5">Below, under</td><td class="px-4 py-2.5">Subclavian, hypoglossal</td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold text-med-navy">supra- / hyper-</td><td class="px-4 py-2.5">Prefix</td><td class="px-4 py-2.5">Above, excessive</td><td class="px-4 py-2.5">Supraspinatus, hypertrophy</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2.5 font-semibold text-med-navy">inter- / intra-</td><td class="px-4 py-2.5">Prefix</td><td class="px-4 py-2.5">Between / within</td><td class="px-4 py-2.5">Intercostal / intramuscular</td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold text-med-navy">peri-</td><td class="px-4 py-2.5">Prefix</td><td class="px-4 py-2.5">Around</td><td class="px-4 py-2.5">Periosteum, pericardium</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2.5 font-semibold text-med-navy">osteo-</td><td class="px-4 py-2.5">Root</td><td class="px-4 py-2.5">Bone</td><td class="px-4 py-2.5">Osteology, osteocyte</td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold text-med-navy">myo-</td><td class="px-4 py-2.5">Root</td><td class="px-4 py-2.5">Muscle</td><td class="px-4 py-2.5">Myocardium, myology</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2.5 font-semibold text-med-navy">neuro-</td><td class="px-4 py-2.5">Root</td><td class="px-4 py-2.5">Nerve</td><td class="px-4 py-2.5">Neurovascular, neuron</td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold text-med-navy">brachi-</td><td class="px-4 py-2.5">Root</td><td class="px-4 py-2.5">Arm</td><td class="px-4 py-2.5">Brachial artery, biceps brachii</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2.5 font-semibold text-med-navy">-oid</td><td class="px-4 py-2.5">Suffix</td><td class="px-4 py-2.5">Resembling, like</td><td class="px-4 py-2.5">Deltoid, sesamoid, mastoid</td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold text-med-navy">-logy</td><td class="px-4 py-2.5">Suffix</td><td class="px-4 py-2.5">Study of</td><td class="px-4 py-2.5">Osteology, myology</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ============ 2.2 NOMENCLATURE OF BONES ============ -->
+      <article id="sec-2-2" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">2.2</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Nomenclature of Bones (Osteological Terminology)</h2>
+        </div>
+
+        <!-- 2.2 A -->
+        <h3 class="text-lg font-semibold text-med-navy mt-5 mb-3">A. Classification and Naming of Bones</h3>
+        <div class="space-y-5 mb-8">
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">1. Long Bones</h4>
+            <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">Greater in length than width; consist of a shaft (diaphysis) and two ends (epiphyses). Act as levers for movement (e.g., <em>humerus, femur, radius, ulna, phalanges</em>).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[140px]">
+                <img src="long-bone.jpg" alt="Long bone structure" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'long-bone.jpg', 'Long Bone Structure')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.1a:</strong> Long bone showing diaphysis and epiphyses.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">2. Short Bones</h4>
+            <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">Roughly cuboidal or box-shaped with similar length, width, and thickness. Provide stability and limited gliding motion (e.g., <em>carpal and tarsal bones</em>).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[140px]">
+                <img src="short-bones.jpg" alt="Short bones" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'short-bones.jpg', 'Short Bones')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.1b:</strong> Short bones (e.g., carpals and tarsals).</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">3. Flat Bones</h4>
+            <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">Thin, flattened plates enclosing cancellous diplo&euml; between two compact layers. Protect vital organs and offer broad muscle attachments (e.g., <em>scapula, sternum, ribs, cranial vault</em>).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[140px]">
+                <img src="flat-bones.jpg" alt="Flat bones" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'flat-bones.jpg', 'Flat Bones')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.1c:</strong> Flat bones protecting vital organs.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">4. Irregular Bones</h4>
+            <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">Complex, varied shapes that do not fit other categories (e.g., <em>vertebrae, hip bone, mandible, sphenoid</em>).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[140px]">
+                <img src="irregular-bones.jpg" alt="Irregular bones" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'irregular-bones.jpg', 'Irregular Bones')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.1d:</strong> Irregular bones (e.g., vertebrae).</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">5. Sesamoid Bones</h4>
+            <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">Small, seed-like bones embedded within tendons where they cross joints, reducing friction and altering pull angle (e.g., <em>patella, pisiform</em>).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[140px]">
+                <img src="sesamoid-bones.jpg" alt="Sesamoid bones" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'sesamoid-bones.jpg', 'Sesamoid Bones')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.1e:</strong> Sesamoid bone (patella).</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">6. Pneumatic Bones</h4>
+            <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">Contain air-filled cavities (sinuses) lined by mucosa, lightening the skull and adding voice resonance (e.g., <em>maxilla, frontal, ethmoid, sphenoid</em>).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[140px]">
+                <img src="pneumatic-bones.jpg" alt="Pneumatic bones" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'pneumatic-bones.jpg', 'Pneumatic Bones')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.1f:</strong> Pneumatic skull bones containing sinuses.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">7. Sutural (Wormian) Bones</h4>
+            <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">Small, extra ossicles located within the cranial sutures—most commonly the lambdoid suture. They represent normal anatomical variations in ossification.</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[140px]">
+                <img src="sutural-bones.jpg" alt="Sutural bones" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'sutural-bones.jpg', 'Sutural (Wormian) Bones')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.1g:</strong> Sutural (Wormian) bones inside cranial sutures.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 2.2 B -->
+        <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">B. Anatomical Features Used in Naming Bones (Bone Markings)</h3>
+        <figure class="mb-5 rounded-2xl border border-med-border bg-med-ice/40 p-3 max-w-xl">
+          <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[150px]">
+            <img src="bone-markings.jpg" alt="Bone markings overview" class="w-full max-h-[220px] object-contain" onerror="handleImgFallback(this, 'bone-markings.jpg', 'Overview of Bone Markings')" />
+          </div>
+          <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.2:</strong> Overview of osteological bone markings.</figcaption>
+        </figure>
+        <div class="overflow-x-auto rounded-2xl border border-med-border mb-6">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-med-navy text-white">
+                <th class="px-4 py-3 font-semibold">Feature</th>
+                <th class="px-4 py-3 font-semibold">Definition &amp; Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-med-border bg-white text-med-slate">
+              <tr>
+                <td class="px-4 py-2 font-semibold text-med-navy">Head</td>
+                <td class="px-4 py-2">
+                  Rounded, expanded articular end of a bone (e.g., head of femur, head of humerus).
+                  <figure class="mt-2.5 rounded-xl border border-med-border bg-med-ice/30 p-2.5 max-w-xs">
+                    <img src="head-of-bone.jpg" alt="Head of bone" class="w-full max-h-[150px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'head-of-bone.jpg', 'Head of Bone')" />
+                    <figcaption class="mt-1.5 text-[11px] text-center text-med-slate">Articular head of a long bone.</figcaption>
+                  </figure>
+                </td>
+              </tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Neck</td><td class="px-4 py-2">Narrowed constriction just below the head (e.g., anatomical and surgical neck of humerus).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Body</td><td class="px-4 py-2">Main central mass of a bone (e.g., body of sternum, vertebral body).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Shaft</td><td class="px-4 py-2">Tubular mid-portion (diaphysis) of a long bone (e.g., shaft of tibia).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Base</td><td class="px-4 py-2">Broader, flatter end of a bone (e.g., base of metacarpal, base of patella).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Apex</td><td class="px-4 py-2">Pointed, narrow tip of a bone (e.g., apex of patella, apex of sacrum).</td></tr>
+              <tr>
+                <td class="px-4 py-2 font-semibold text-med-navy">Condyle</td>
+                <td class="px-4 py-2">
+                  Smooth, rounded articular prominence (e.g., medial and lateral femoral condyles).
+                  <figure class="mt-2.5 rounded-xl border border-med-border bg-med-ice/30 p-2.5 max-w-xs">
+                    <img src="condyle.jpg" alt="Condyle" class="w-full max-h-[150px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'condyle.jpg', 'Condyle')" />
+                    <figcaption class="mt-1.5 text-[11px] text-center text-med-slate">Articular condyles.</figcaption>
+                  </figure>
+                </td>
+              </tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Epicondyle</td><td class="px-4 py-2">Non-articular bump positioned above or beside a condyle (e.g., medial epicondyle of humerus).</td></tr>
+              <tr>
+                <td class="px-4 py-2 font-semibold text-med-navy">Tubercle</td>
+                <td class="px-4 py-2">
+                  Small, rounded elevation for tendon/ligament attachment (e.g., greater tubercle of humerus).
+                  <figure class="mt-2.5 rounded-xl border border-med-border bg-med-ice/30 p-2.5 max-w-xs">
+                    <img src="tubercles.jpg" alt="Tubercles" class="w-full max-h-[150px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'tubercles.jpg', 'Tubercles')" />
+                    <figcaption class="mt-1.5 text-[11px] text-center text-med-slate">Greater and lesser tubercles.</figcaption>
+                  </figure>
+                </td>
+              </tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Tuberosity</td><td class="px-4 py-2">Large, rough rounded elevation (e.g., deltoid tuberosity, ischial tuberosity).</td></tr>
+              <tr>
+                <td class="px-4 py-2 font-semibold text-med-navy">Trochanter</td>
+                <td class="px-4 py-2">
+                  Very large, blunt projection unique to the femur (greater &amp; lesser trochanters).
+                  <figure class="mt-2.5 rounded-xl border border-med-border bg-med-ice/30 p-2.5 max-w-xs">
+                    <img src="trochanter.jpg" alt="Trochanter" class="w-full max-h-[150px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'trochanter.jpg', 'Trochanter of the Femur')" />
+                    <figcaption class="mt-1.5 text-[11px] text-center text-med-slate">Greater and lesser trochanters.</figcaption>
+                  </figure>
+                </td>
+              </tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Crest</td><td class="px-4 py-2">Prominent, narrow bony ridge (e.g., iliac crest).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Spine</td><td class="px-4 py-2">Sharp, slender, pointed projection (e.g., ischial spine, spine of scapula).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Process</td><td class="px-4 py-2">Any distinct bony outgrowth or projection (e.g., coracoid process, spinous process).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Ramus</td><td class="px-4 py-2">Arm-like bar of bone extending from a main body (e.g., ramus of mandible, pubic ramus).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Facet</td><td class="px-4 py-2">Small, smooth, flat articular surface (e.g., costal facets on thoracic vertebrae).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Canal</td><td class="px-4 py-2">Bony tunnel or passageway (e.g., optic canal, vertebral canal).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Meatus</td><td class="px-4 py-2">External opening or short tube-like passage (e.g., external acoustic meatus).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Fissure</td><td class="px-4 py-2">Narrow, slit-like cleft between adjacent bones (e.g., superior orbital fissure).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Fossa</td><td class="px-4 py-2">Shallow depression or hollow on a bone surface (e.g., olecranon fossa, glenoid fossa).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Sulcus (groove)</td><td class="px-4 py-2">Elongated furrow holding a vessel, nerve, or tendon (e.g., radial groove of humerus).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Notch</td><td class="px-4 py-2">Indentation along the border of a bone (e.g., greater sciatic notch, suprascapular notch).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Sinus</td><td class="px-4 py-2">Air-filled hollow cavity within a bone (e.g., frontal and maxillary sinuses).</td></tr>
+              <tr class="bg-med-ice/40"><td class="px-4 py-2 font-semibold text-med-navy">Line</td><td class="px-4 py-2">Low, narrow bony ridge (e.g., linea aspera, soleal line).</td></tr>
+              <tr><td class="px-4 py-2 font-semibold text-med-navy">Ridge</td><td class="px-4 py-2">Raised, linear elevation on bone (e.g., supracondylar ridge of humerus).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.2 D -->
+        <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">D. Anatomical Naming of Bones</h3>
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-sm text-med-slate">
+          <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy block mb-1">By Shape</strong><em>Trapezium</em> (four-sided), <em>pisiform</em> (pea-shaped), <em>scaphoid</em> (boat-shaped), <em>navicular</em> (little ship).</div>
+          <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy block mb-1">By Location</strong><em>Frontal</em> (forehead), <em>occipital</em> (back of head), <em>ulna</em> (elbow side), <em>nasal</em> (nose).</div>
+          <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy block mb-1">By Function</strong><em>Atlas</em> (supports the globe of the skull), <em>axis</em> (pivot for rotation).</div>
+          <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy block mb-1">By Associated Structures</strong><em>Ribs</em> (costal region), <em>clavicle</em> (collar key), <em>tibia</em> (shin flute).</div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-med-ice/50 border border-med-border">
+            <p class="text-sm text-med-slate leading-relaxed mb-3">
+              The <strong class="text-med-navy">Axial Skeleton</strong> consists of 80 bones (skull, vertebral column, ribs, sternum, hyoid).
+            </p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[150px]">
+                <img src="axial-skeleton.jpg" alt="Axial skeleton" class="w-full max-h-[220px] object-contain" onerror="handleImgFallback(this, 'axial-skeleton.jpg', 'Axial Skeleton (80 Bones)')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.3a:</strong> Axial skeleton.</figcaption>
+            </figure>
+          </div>
+          <div class="p-4 rounded-2xl bg-med-ice/50 border border-med-border">
+            <p class="text-sm text-med-slate leading-relaxed mb-3">
+              The <strong class="text-med-navy">Appendicular Skeleton</strong> consists of 126 bones (pectoral girdle, upper limbs, pelvic girdle, lower limbs).
+            </p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[150px]">
+                <img src="appendicular-skeleton.jpg" alt="Appendicular skeleton" class="w-full max-h-[220px] object-contain" onerror="handleImgFallback(this, 'appendicular-skeleton.jpg', 'Appendicular Skeleton (126 Bones)')" />
+              </div>
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.3b:</strong> Appendicular skeleton.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ 2.3 NOMENCLATURE OF MUSCLES ============ -->
+      <article id="sec-2-3" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">2.3</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Nomenclature of Muscles (Myological Terminology)</h2>
+        </div>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-5 mb-2">Naming According to Attachments</h3>
+        <p class="text-sm text-med-slate leading-relaxed mb-3">
+          Many muscles directly state their <strong class="text-med-navy">origin</strong> (proximal, less movable attachment) followed by their <strong class="text-med-navy">insertion</strong> (distal, more movable attachment):
+        </p>
+        <figure class="mb-4 rounded-2xl border border-med-border bg-med-ice/40 p-3 max-w-md">
+          <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[140px]">
+            <img src="origin-and-insertion-of-muscles.jpg" alt="Origin and insertion of muscles" class="w-full max-h-[200px] object-contain" onerror="handleImgFallback(this, 'origin-and-insertion-of-muscles.jpg', 'Origin & Insertion of Muscles')" />
+          </div>
+          <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.4:</strong> Origin (proximal) vs. insertion (distal) attachments.</figcaption>
+        </figure>
+        <ul class="list-disc pl-6 space-y-2 text-sm text-med-slate mb-6">
+          <li>
+            <strong class="text-med-navy">Sternocleidomastoid:</strong> Originates from the <em>sternum</em> and <em>clavicle</em> (cleido-), inserts onto the <em>mastoid process</em>.
+            <figure class="mt-2 rounded-2xl border border-med-border bg-med-ice/40 p-3 max-w-sm">
+              <img src="sternocleidomastoid.jpg" alt="Sternocleidomastoid muscle" class="w-full max-h-[180px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'sternocleidomastoid.jpg', 'Sternocleidomastoid Muscle')" />
+              <figcaption class="mt-1.5 text-xs text-center text-med-slate">Sternocleidomastoid attachments.</figcaption>
+            </figure>
+          </li>
+          <li><strong class="text-med-navy">Coracobrachialis:</strong> Runs from the <em>coracoid process</em> of the scapula to the <em>brachium</em> (humerus).</li>
+          <li><strong class="text-med-navy">Brachioradialis:</strong> Extends from the distal humerus (<em>brachium</em>) to the styloid process of the <em>radius</em>.</li>
+        </ul>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">Naming According to Action</h3>
+        <div class="grid sm:grid-cols-3 gap-3 mb-6 text-xs text-med-slate">
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Flexor:</strong> Decreases joint angle</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Extensor:</strong> Increases joint angle</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Adductor:</strong> Moves toward midline</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Abductor:</strong> Moves away from midline</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Levator:</strong> Elevates a structure</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Depressor:</strong> Lowers a structure</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Rotator:</strong> Rotates around an axis</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Pronator:</strong> Turns palm posteriorly</div>
+          <div class="p-3 rounded-xl bg-med-ice/60 border border-med-border"><strong class="text-med-navy">Supinator:</strong> Turns palm anteriorly</div>
+        </div>
+
+        <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Shape, Fibre Direction &amp; Muscle Fascicles</h3>
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-med-ice/50 border border-med-border">
+            <p class="text-sm text-med-slate leading-relaxed mb-3">
+              Muscles named by <strong class="text-med-navy">shape</strong> reflect geometric outlines (<em>deltoid</em> = triangular, <em>trapezius</em> = trapezoid, <em>rhomboid</em> = diamond).
+            </p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="muscle-nomenclature-shape.jpg" alt="Muscle nomenclature by shape" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'muscle-nomenclature-shape.jpg', 'Muscle Naming by Shape')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.5a:</strong> Muscles named by shape.</figcaption>
+            </figure>
+          </div>
+          <div class="p-4 rounded-2xl bg-med-ice/50 border border-med-border">
+            <p class="text-sm text-med-slate leading-relaxed mb-3">
+              Muscles named by <strong class="text-med-navy">fibre direction</strong> describe orientation relative to the midline (<em>rectus</em> = straight/parallel, <em>obliquus</em> = diagonal, <em>transversus</em> = perpendicular).
+            </p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="muscle-nomenclature-direction.jpg" alt="Muscle nomenclature by direction" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'muscle-nomenclature-direction.jpg', 'Muscle Naming by Fibre Direction')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.5b:</strong> Muscles named by fibre direction.</figcaption>
+            </figure>
+          </div>
+          <div class="p-4 rounded-2xl bg-med-ice/50 border border-med-border">
+            <p class="text-sm text-med-slate leading-relaxed mb-3">
+              Internally, skeletal muscle fibres are bundled into <strong class="text-med-navy">fascicles</strong> surrounded by perimysium.
+            </p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="muscle-fascicle.jpg" alt="Muscle fascicle" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'muscle-fascicle.jpg', 'Muscle Fascicle Organization')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.6:</strong> Muscle fascicle structure.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ 2.7 OTHER IMPORTANT ANATOMICAL STRUCTURES ============ -->
+      <article id="sec-2-7" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">2.7</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Nomenclature of Other Important Anatomical Structures</h2>
+        </div>
+
+        <div class="space-y-5 text-sm text-med-slate">
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Fascia</strong>
+            <p class="leading-relaxed mb-3">Superficial fascia (loose subcutaneous layer) and deep fascia (dense fibrous investment forming compartments).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="fascia.jpg" alt="Superficial and deep fascia" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'fascia.jpg', 'Superficial & Deep Fascia')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.7:</strong> Superficial and deep fascial layers.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Ligaments, Tendons, Aponeuroses &amp; Bursae</strong>
+            <p class="leading-relaxed mb-3">Ligaments connect bone to bone to stabilize joints; cord-like tendons and flat aponeuroses attach muscle to bone; bursae are synovial sacs reducing friction.</p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <figure class="rounded-2xl border border-med-border bg-white p-3">
+                <img src="human-knee-ligament.jpg" alt="Human knee ligament" class="w-full max-h-[185px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'human-knee-ligament.jpg', 'Human Knee Ligaments')" />
+                <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.8a:</strong> Ligaments of the knee.</figcaption>
+              </figure>
+              <figure class="rounded-2xl border border-med-border bg-white p-3">
+                <img src="structures-in-human-knee.jpg" alt="Structures in human knee" class="w-full max-h-[185px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'structures-in-human-knee.jpg', 'Tendons, Bursae & Knee Structures')" />
+                <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.8b:</strong> Tendons, bursae, and menisci.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-2">Cartilage Types</strong>
+            <div class="space-y-4">
+              <div>
+                <p class="leading-relaxed mb-2"><strong class="text-med-navy">Hyaline cartilage:</strong> Smooth, glassy matrix covering articular surfaces of synovial joints and costal cartilages.</p>
+                <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-sm">
+                  <img src="hyaline-cartilage.jpg" alt="Hyaline cartilage" class="w-full max-h-[175px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'hyaline-cartilage.jpg', 'Hyaline Cartilage')" />
+                  <figcaption class="mt-1.5 text-xs text-center text-med-slate">Hyaline cartilage.</figcaption>
+                </figure>
+              </div>
+              <div>
+                <p class="leading-relaxed mb-2"><strong class="text-med-navy">Elastic cartilage:</strong> Dense elastic fiber network providing flexibility (e.g., external ear, epiglottis).</p>
+                <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-sm">
+                  <img src="elastic-cartilage.jpg" alt="Elastic cartilage" class="w-full max-h-[175px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'elastic-cartilage.jpg', 'Elastic Cartilage')" />
+                  <figcaption class="mt-1.5 text-xs text-center text-med-slate">Elastic cartilage.</figcaption>
+                </figure>
+              </div>
+              <div>
+                <p class="leading-relaxed mb-2"><strong class="text-med-navy">Fibrocartilage:</strong> Thick collagen bundles suited for high tensile and compressive loads (e.g., intervertebral discs, menisci).</p>
+                <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-sm">
+                  <img src="fibrocartilage.jpg" alt="Fibrocartilage" class="w-full max-h-[175px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'fibrocartilage.jpg', 'Fibrocartilage')" />
+                  <figcaption class="mt-1.5 text-xs text-center text-med-slate">Fibrocartilage.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Membranes, Organs &amp; Visceral/Parietal Structures</strong>
+            <p class="leading-relaxed mb-3"><em>Visceral</em> layers cover organs directly; <em>parietal</em> layers line the outer cavity wall.</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="visceral-and-parietal.jpg" alt="Visceral and parietal layers" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'visceral-and-parietal.jpg', 'Visceral & Parietal Serous Layers')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.9:</strong> Visceral vs. parietal serous layers.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Body Cavities</strong>
+            <p class="leading-relaxed mb-3">Protected internal compartments housing organs (cranial, thoracic, abdominopelvic).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="cavities.jpg" alt="Body cavities" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'cavities.jpg', 'Major Body Cavities')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.10:</strong> Major body cavities.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Anatomical Spaces</strong>
+            <p class="leading-relaxed mb-3">Intermuscular corridors transmitting vessels and nerves—for example, the quadrangular space of the shoulder.</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="quadrangular-space.jpg" alt="Quadrangular space" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'quadrangular-space.jpg', 'Quadrangular Anatomical Space')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.11:</strong> Quadrangular space.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Anatomical Triangles</strong>
+            <p class="leading-relaxed mb-3">Clinically useful surface/deep boundaries (e.g., cervical and femoral triangles).</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="triangles.jpg" alt="Anatomical triangles" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'triangles.jpg', 'Anatomical Triangles')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.12:</strong> Anatomical triangles.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Anatomical Fossae &amp; Canals</strong>
+            <p class="leading-relaxed mb-3">Depressions and tunnels housing neurovascular bundles—such as the cubital fossa at the anterior elbow.</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="cubital-fossa.jpg" alt="Cubital fossa" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'cubital-fossa.jpg', 'Cubital Fossa')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.13:</strong> Cubital fossa.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+            <strong class="text-med-navy text-base block mb-1">Anatomical Foramina</strong>
+            <p class="leading-relaxed mb-3">Natural openings through bones that transmit cranial/spinal nerves and blood vessels.</p>
+            <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md">
+              <img src="foramina.jpg" alt="Anatomical foramina" class="w-full max-h-[190px] object-contain rounded-lg bg-white" onerror="handleImgFallback(this, 'foramina.jpg', 'Anatomical Foramina')" />
+              <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Fig. 2.14:</strong> Cranial foramina.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ==================== 4. INTERACTIVE 60-MINUTE EXAMINATION ==================== -->
+    <section id="assessment" class="py-16 bg-[#E8F1FB]/80 border-t border-med-border scroll-mt-20">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+
+        <!-- Pre-Exam Lock Card -->
+        <div id="examCover" class="med-card rounded-3xl p-8 sm:p-12 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 border border-blue-100 text-med-royal flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-med-royal mb-2">MedNexus Assessment</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-med-navy mb-3">
+            Nomenclature Timed Examination
+          </h2>
+          <p class="text-med-slate text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+            This assessment is locked until you begin. Clicking <strong class="text-med-navy">Start Examination</strong> unlocks all 90 questions and starts your live 60-minute countdown timer.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-9 text-left">
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-royal">Section A</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">25</p>
+              <p class="text-xs text-med-slate">True / False</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-cerulean">Section B</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">30</p>
+              <p class="text-xs text-med-slate">Multiple Choice</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-indigo-600">Section C</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">30</p>
+              <p class="text-xs text-med-slate">Fill in the Gaps</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-navy">Section D</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">5</p>
+              <p class="text-xs text-med-slate">Theory Essays</p>
+            </div>
+          </div>
+
+          <button
+            id="startExamBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-med-royal hover:bg-blue-700 text-white text-base font-bold shadow-lg shadow-blue-600/25 hover:scale-[1.02] transition-all"
+          >
+            <span>Start Examination</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <p class="mt-4 text-xs text-med-slate">Duration: <strong>60 Minutes</strong> &middot; Auto-submits at 00:00</p>
+        </div>
+
+        <!-- Active Examination (Hidden until Start) -->
+        <div id="examActive" class="hidden space-y-8">
+          <!-- Sticky Countdown Bar -->
+          <div class="sticky top-20 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-med-border shadow-md px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-med-slate">Time Remaining</span>
+              <span id="timerDisplay" class="font-mono text-xl sm:text-2xl font-bold px-3.5 py-1 rounded-xl bg-med-ice text-med-navy border border-med-border">60:00</span>
+            </div>
+            <button id="topSubmitBtn" type="button" class="px-5 py-2.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+              Submit Examination
+            </button>
+          </div>
+
+          <!-- Score Dashboard -->
+          <div id="scoreDashboard" class="hidden med-card rounded-3xl p-7 sm:p-10 border-t-4 border-t-med-royal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-med-border">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-royal mb-1">Examination Results</p>
+                <h3 class="font-serif text-3xl font-semibold text-med-navy" id="resultHeadline">Score Summary</h3>
+                <p class="text-sm text-med-slate mt-1">Review your inline objective feedback and expanded Section D model rubrics below.</p>
+              </div>
+              <div class="text-center sm:text-right">
+                <p class="text-4xl font-serif font-bold text-med-royal" id="totalPctDisplay">0%</p>
+                <p class="text-xs font-semibold text-med-slate" id="totalScoreDisplay">0 / 85 Objective Marks</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section A (True/False)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secAScore">0 / 25</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section B (MCQ)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secBScore">0 / 30</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section C (Fill-in-Gaps)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secCScore">0 / 30</p>
+              </div>
+            </div>
+            <button id="retakeExamBtn" type="button" class="px-6 py-3 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              Retake Exam
+            </button>
+          </div>
+
+          <!-- Section A -->
+          <div class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-royal">Section A &middot; 25 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">True or False Questions</h3>
+            </div>
+            <div id="sectionAContainer" class="space-y-4"></div>
+          </div>
+
+          <!-- Section B -->
+          <div class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-cerulean">Section B &middot; 30 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Multiple Choice Questions</h3>
+            </div>
+            <div id="sectionBContainer" class="space-y-6"></div>
+          </div>
+
+          <!-- Section C -->
+          <div class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">Section C &middot; 30 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Fill-in-the-Gaps Questions</h3>
+            </div>
+            <div id="sectionCContainer" class="space-y-5"></div>
+          </div>
+
+          <!-- Section D -->
+          <div class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-navy">Section D &middot; Theory &amp; Model Rubrics</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Structured Theory Questions</h3>
+            </div>
+            <div id="sectionDContainer" class="space-y-6"></div>
+          </div>
+
+          <div class="text-center pt-2">
+            <button id="bottomSubmitBtn" type="button" class="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full bg-med-royal hover:bg-blue-700 text-white text-base font-bold shadow-lg shadow-blue-600/25 transition-all">
+              Submit Examination
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-page Submit Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-med-deep/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-med-border shadow-2xl max-w-md w-full p-7 text-center">
+      <h3 class="font-serif text-2xl font-semibold text-med-navy mb-2">Submit Examination?</h3>
+      <p class="text-sm text-med-slate leading-relaxed mb-6">
+        Your timer will stop, all 85 objective questions will be graded, and Section D model rubrics will unlock.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="cancelSubmitBtn" type="button" class="px-5 py-2.5 rounded-full bg-med-ice hover:bg-med-mist text-med-navy text-sm font-semibold">Keep Working</button>
+        <button id="confirmSubmitBtn" type="button" class="px-6 py-2.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. CLEAN DEEP-NAVY FOOTER (NO SOCIAL MEDIA) ==================== -->
+  <footer class="bg-med-navy text-blue-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-9 border-b border-white/10">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+                <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3"/>
+              </svg>
+            </div>
+            <span class="font-serif text-xl font-semibold text-white">MedNexus</span>
+          </a>
+          <p class="text-xs sm:text-sm text-blue-200/80 max-w-xs">
+            A calm, high-yield foundation for Basic Medical Sciences.
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium" aria-label="Footer Navigation">
+          <a href="index.html" class="text-blue-100/90 hover:text-white transition-colors">Home</a>
+          <a href="anatomy.html" class="text-blue-100/90 hover:text-white transition-colors">Human Anatomy</a>
+          <a href="gross.html" class="text-blue-100/90 hover:text-white transition-colors">Gross Anatomy</a>
+        </nav>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <p>&copy; 2026 MedNexus. All rights reserved.</p>
+        <p>Basic Medical Sciences Education</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', !isHidden);
+      menuCloseIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Neat blue-tinted fallback when local images aren't loaded yet
+    function handleImgFallback(img, filename, label) {
+      const parent = img.parentElement;
+      parent.innerHTML = `
+        <div class="w-full py-8 px-4 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#F4F9FE] to-[#E6F1FC] text-med-slate rounded-xl border border-dashed border-[#B4D0EC]">
+          <svg class="w-8 h-8 text-med-royal/70 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <p class="text-xs font-semibold text-med-navy mb-1">${label}</p>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-med-border text-[10px] font-mono text-med-royal">${filename}</span>
+        </div>
+      `;
+    }
+
+    // ==================== 90-QUESTION ASSESSMENT DATA ====================
+    const tfQuestions = [
+      { q: 'Terminologia Anatomica is the international standard reference for human anatomical names.', a: true, exp: 'Published by FIPAT, it provides standardized Latin and English terms.' },
+      { q: 'Traditional eponyms are actively encouraged over descriptive anatomical names.', a: false, exp: 'Descriptive names are preferred because they convey structure or location.' },
+      { q: 'The prefix "epi-" means beneath or below a structure.', a: false, exp: '"Epi-" means upon or above; "sub-" or "hypo-" means below.' },
+      { q: 'The suffix "-oid" translates to "resembling" or "shaped like."', a: true, exp: 'Examples include deltoid and sesamoid.' },
+      { q: 'Long bones are always defined by being longer than 20 cm.', a: false, exp: 'They are defined by having greater length than width (e.g., phalanges are long bones).' },
+      { q: 'Carpal and tarsal bones are classic examples of short bones.', a: true, exp: 'They are roughly cuboidal and provide stability.' },
+      { q: 'The scapula and sternum are classified as flat bones.', a: true, exp: 'Both are thin, protective plates.' },
+      { q: 'Vertebrae are classified as pneumatic bones.', a: false, exp: 'Vertebrae are irregular bones.' },
+      { q: 'The patella is the largest sesamoid bone in the human body.', a: true, exp: 'It develops within the quadriceps femoris tendon.' },
+      { q: 'Sutural (Wormian) bones are typically found inside cranial sutures.', a: true, exp: 'Most commonly within the lambdoid suture.' },
+      { q: 'An epicondyle is a smooth articular surface that forms a joint.', a: false, exp: 'A condyle is articular; an epicondyle is a non-articular bump above it.' },
+      { q: 'Trochanters are massive, blunt projections found exclusively on the femur.', a: true, exp: 'The femur has a greater and lesser trochanter.' },
+      { q: 'A sulcus is an elongated groove that often lodges a vessel, nerve, or tendon.', a: true, exp: 'Example: the radial groove of the humerus.' },
+      { q: 'The axial skeleton consists of 126 bones.', a: false, exp: 'The axial skeleton has 80 bones; the appendicular has 126.' },
+      { q: 'The sternocleidomastoid muscle is named according to its bony attachments.', a: true, exp: 'Sternum, clavicle, and mastoid process.' },
+      { q: 'A supinator muscle turns the palm of the hand posteriorly.', a: false, exp: 'A pronator turns the palm posteriorly; a supinator turns it anteriorly.' },
+      { q: 'The radial artery runs along the lateral side of the forearm.', a: true, exp: 'It follows the radius.' },
+      { q: 'Smaller veins that drain into a larger vein are called arterial branches.', a: false, exp: 'Smaller veins joining larger veins are called tributaries.' },
+      { q: 'The great saphenous vein is a deep vein of the lower limb.', a: false, exp: 'It is the longest superficial vein of the lower limb.' },
+      { q: 'An anastomosis connects two arteries to provide collateral blood flow.', a: true, exp: 'Important around joints such as the scapula and elbow.' },
+      { q: 'In the CNS, a collection of neuron cell bodies is called a nucleus.', a: true, exp: 'Bundles of axons in the CNS are tracts.' },
+      { q: 'Ligaments connect skeletal muscle to bone.', a: false, exp: 'Ligaments connect bone to bone; tendons connect muscle to bone.' },
+      { q: 'Hyaline cartilage covers the articular surfaces of synovial joints.', a: true, exp: 'It provides a smooth, low-friction surface.' },
+      { q: 'The visceral layer of a serous membrane directly covers the organ.', a: true, exp: 'The parietal layer lines the outer cavity wall.' },
+      { q: 'A foramen is a rounded natural opening through a bone.', a: true, exp: 'Transmits nerves and blood vessels.' }
+    ];
+
+    const mcqQuestions = [
+      { q: 'Which organization publishes Terminologia Anatomica?', opts: ['WHO', 'FIPAT', 'AMA', 'CDC'], a: 1 },
+      { q: 'Which prefix means "around"?', opts: ['Sub-', 'Peri-', 'Inter-', 'Intra-'], a: 1 },
+      { q: 'Which root word refers specifically to bone?', opts: ['Myo-', 'Neuro-', 'Osteo-', 'Chondro-'], a: 2 },
+      { q: 'Which language supplies most descriptive gross anatomical names?', opts: ['English', 'French', 'Latin', 'German'], a: 2 },
+      { q: 'The phalanges of the fingers are classified as:', opts: ['Short bones', 'Long bones', 'Flat bones', 'Irregular bones'], a: 1 },
+      { q: 'Which of the following is a pneumatic bone?', opts: ['Mandible', 'Maxilla', 'Parietal', 'Clavicle'], a: 1 },
+      { q: 'Sesamoid bones develop inside:', opts: ['Tendons', 'Arteries', 'Cranial sutures', 'Lymph nodes'], a: 0 },
+      { q: 'Extra small ossicles within the lambdoid suture are called:', opts: ['Pneumatic bones', 'Sutural bones', 'Flat bones', 'Short bones'], a: 1 },
+      { q: 'The smooth, rounded articular end of the femur is the:', opts: ['Neck', 'Head', 'Crest', 'Spine'], a: 1 },
+      { q: 'A narrow, slit-like cleft between adjacent bones is a:', opts: ['Foramen', 'Meatus', 'Fissure', 'Fossa'], a: 2 },
+      { q: 'Which marking is a very large, blunt projection unique to the femur?', opts: ['Tubercle', 'Trochanter', 'Epicondyle', 'Facet'], a: 1 },
+      { q: 'How many bones make up the appendicular skeleton?', opts: ['60', '80', '106', '126'], a: 3 },
+      { q: 'Which bone name literally means "boat-shaped"?', opts: ['Pisiform', 'Scaphoid', 'Trapezium', 'Capitate'], a: 1 },
+      { q: 'Which muscle runs from the coracoid process to the humerus?', opts: ['Brachioradialis', 'Coracobrachialis', 'Sternocleidomastoid', 'Supinator'], a: 1 },
+      { q: 'A muscle that moves a limb away from the midline is an:', opts: ['Adductor', 'Abductor', 'Flexor', 'Depressor'], a: 1 },
+      { q: 'The term "rectus" in a muscle name refers to:', opts: ['Diagonal fibres', 'Straight fibres', 'Circular fibres', 'Triangular shape'], a: 1 },
+      { q: 'Bundles of parallel muscle fibres inside a muscle are called:', opts: ['Nuclei', 'Fascicles', 'Tracts', 'Bursae'], a: 1 },
+      { q: 'The proximal, less movable attachment of a muscle is its:', opts: ['Insertion', 'Origin', 'Belly', 'Aponeurosis'], a: 1 },
+      { q: 'Which artery supplies the arm (brachium)?', opts: ['Femoral artery', 'Brachial artery', 'Radial artery', 'Ulnar artery'], a: 1 },
+      { q: 'Which superficial vein runs along the lateral side of the upper limb?', opts: ['Basilic vein', 'Cephalic vein', 'Femoral vein', 'Great saphenous vein'], a: 1 },
+      { q: 'A valveless dural venous channel inside the skull is a:', opts: ['Venous sinus', 'Arterial branch', 'Perforating vein', 'Lymphatic duct'], a: 0 },
+      { q: 'Vessels that pierce deep fascia linking superficial and deep veins are:', opts: ['Tributaries', 'Perforating vessels', 'Capillaries', 'Sinusoids'], a: 1 },
+      { q: 'Bundles of axons sharing origin and function in the CNS are:', opts: ['Nuclei', 'Tracts', 'Ganglia', 'Fascia'], a: 1 },
+      { q: 'The dense fibrous sheet investing muscles into compartments is:', opts: ['Superficial fascia', 'Deep fascia', 'Peritoneum', 'Synovium'], a: 1 },
+      { q: 'Flat, sheet-like tendons attaching broad muscles to bone are:', opts: ['Ligaments', 'Aponeuroses', 'Bursae', 'Menisci'], a: 1 },
+      { q: 'Which cartilage type forms the intervertebral discs?', opts: ['Hyaline', 'Elastic', 'Fibrocartilage', 'Reticular'], a: 2 },
+      { q: 'Which cartilage type gives flexibility to the external ear?', opts: ['Hyaline', 'Elastic', 'Fibrocartilage', 'Calcified'], a: 1 },
+      { q: 'The serous membrane lining the outer wall of a cavity is:', opts: ['Visceral', 'Parietal', 'Endosteal', 'Medullary'], a: 1 },
+      { q: 'Fluid-filled synovial sacs that reduce friction near joints are:', opts: ['Tendons', 'Bursae', 'Ligaments', 'Fissures'], a: 1 },
+      { q: 'The triangular hollow at the anterior aspect of the elbow is the:', opts: ['Quadrangular space', 'Cubital fossa', 'Optic canal', 'Sciatic notch'], a: 1 }
+    ];
+
+    const gapQuestions = [
+      { q: 'The official international reference for anatomical names is ________ Anatomica.', a: ['terminologia'] },
+      { q: 'The prefix ________ means "below" or "under" (e.g., subclavian).', a: ['sub', 'hypo'] },
+      { q: 'The root word ________ means "muscle."', a: ['myo'] },
+      { q: 'The suffix ________ means "study of."', a: ['logy', 'ology'] },
+      { q: 'Bones longer than they are wide with a shaft and two ends are ________ bones.', a: ['long'] },
+      { q: 'Carpal and tarsal bones are examples of ________ bones.', a: ['short'] },
+      { q: 'Air-filled skull bones such as the maxilla are called ________ bones.', a: ['pneumatic'] },
+      { q: 'Small bones embedded inside tendons are ________ bones.', a: ['sesamoid'] },
+      { q: 'Extra small bones within cranial sutures are called ________ bones.', a: ['sutural', 'wormian'] },
+      { q: 'The narrowed constriction just below the head of a bone is the ________.', a: ['neck'] },
+      { q: 'The smooth, rounded articular prominence of a bone is a ________.', a: ['condyle'] },
+      { q: 'A non-articular bump located above a condyle is an ________.', a: ['epicondyle'] },
+      { q: 'A small, rounded elevation for tendon attachment is a ________.', a: ['tubercle'] },
+      { q: 'A very large, blunt projection unique to the femur is a ________.', a: ['trochanter'] },
+      { q: 'A shallow depression on a bone surface is called a ________.', a: ['fossa'] },
+      { q: 'A bony tunnel or passageway is called a ________.', a: ['canal'] },
+      { q: 'A narrow, slit-like cleft between adjacent bones is a ________.', a: ['fissure'] },
+      { q: 'The ________ skeleton contains 80 bones along the central axis.', a: ['axial'] },
+      { q: 'The ________ skeleton contains 126 bones of the limbs and girdles.', a: ['appendicular'] },
+      { q: 'The ________ muscle connects the sternum, clavicle, and mastoid process.', a: ['sternocleidomastoid'] },
+      { q: 'A muscle that decreases the angle at a joint is a ________.', a: ['flexor'] },
+      { q: 'A muscle that moves a limb toward the midline is an ________.', a: ['adductor'] },
+      { q: 'A muscle that turns the palm anteriorly is a ________.', a: ['supinator'] },
+      { q: 'The distal, more movable attachment of a muscle is its ________.', a: ['insertion'] },
+      { q: 'A direct communication between two arteries is an ________.', a: ['anastomosis'] },
+      { q: 'Smaller veins that join to form a larger vein are called ________.', a: ['tributaries'] },
+      { q: 'Bundles of axons sharing function in the CNS are called ________.', a: ['tracts'] },
+      { q: 'Dense fibrous bands connecting bone to bone are ________.', a: ['ligaments'] },
+      { q: 'The layer of a serous membrane directly covering an organ is the ________ layer.', a: ['visceral'] },
+      { q: 'A natural rounded opening through a bone is called a ________.', a: ['foramen'] }
+    ];
+
+    const theoryQuestions = [
+      {
+        q: 'Define Terminologia Anatomica and explain four key principles used when naming anatomical structures.',
+        rubric: 'Terminologia Anatomica is the international standard reference of Latin and English anatomical terms published by FIPAT. Principles: (1) One unique official name per structure; (2) Descriptive names conveying shape, location, size, attachment, or action; (3) Consistent regional naming for neurovascular structures; (4) Replacing eponyms with descriptive anatomical terms.'
+      },
+      {
+        q: 'Classify bones into seven anatomical types, briefly describing each and giving one specific example.',
+        rubric: '(1) Long (length > width; humerus/femur); (2) Short (cuboidal; carpals/tarsals); (3) Flat (thin protective plates; scapula/sternum); (4) Irregular (complex shapes; vertebrae); (5) Sesamoid (embedded in tendons; patella); (6) Pneumatic (air-filled sinuses; maxilla/frontal); (7) Sutural/Wormian (extra ossicles inside cranial sutures).'
+      },
+      {
+        q: 'Explain how skeletal muscles are named according to attachments, action, shape, and fibre direction, with one example for each criterion.',
+        rubric: 'Attachments: origin to insertion (e.g., sternocleidomastoid, coracobrachialis). Action: movement performed (e.g., flexor, extensor, abductor, pronator). Shape: geometric outline (e.g., deltoid, trapezius). Fibre direction: orientation relative to midline (e.g., rectus, obliquus, transversus).'
+      },
+      {
+        q: 'Differentiate between arterial branches, venous tributaries, anastomoses, and perforating vessels.',
+        rubric: 'Arterial branches divide off a parent artery carrying blood away from the heart. Venous tributaries are smaller veins draining into a larger parent vein toward the heart. Anastomoses are direct communications between arteries providing collateral flow. Perforating vessels pierce deep fascia to connect superficial and deep vascular systems.'
+      },
+      {
+        q: 'Define fascia, ligaments, tendons, aponeuroses, and bursae, explaining the primary role of each in the musculoskeletal system.',
+        rubric: 'Fascia: superficial loose tissue and deep fibrous sheaths investing muscles. Ligaments: bone-to-bone bands stabilizing joints. Tendons: cord-like muscle-to-bone attachments. Aponeuroses: flat sheet-like tendons. Bursae: fluid-filled synovial sacs reducing friction between adjacent moving structures.'
+      }
+    ];
+
+    function buildExamUI() {
+      document.getElementById('sectionAContainer').innerHTML = tfQuestions.map((item, i) => `
+        <div id="tf-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40">
+          <p class="text-sm font-medium text-med-navy mb-3"><span class="font-bold text-med-royal mr-1.5">${i + 1}.</span>${item.q}</p>
+          <div class="flex flex-wrap gap-3">
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-royal text-sm font-medium text-med-navy">
+              <input type="radio" name="tf_${i}" value="true" class="accent-blue-600" /> True
+            </label>
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-royal text-sm font-medium text-med-navy">
+              <input type="radio" name="tf_${i}" value="false" class="accent-blue-600" /> False
+            </label>
+          </div>
+          <p id="tf-fb-${i}" class="hidden mt-2.5 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      document.getElementById('sectionBContainer').innerHTML = mcqQuestions.map((item, i) => `
+        <div id="mcq-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40">
+          <p class="text-sm font-medium text-med-navy mb-3"><span class="font-bold text-med-cerulean mr-1.5">${i + 1}.</span>${item.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${item.opts.map((opt, j) => `
+              <label class="flex items-start gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-cerulean text-sm text-med-navy">
+                <input type="radio" name="mcq_${i}" value="${j}" class="mt-0.5 accent-sky-600" />
+                <span><strong class="text-med-slate mr-1">${String.fromCharCode(65 + j)}.</strong>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="mcq-fb-${i}" class="hidden mt-2.5 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      document.getElementById('sectionCContainer').innerHTML = gapQuestions.map((item, i) => `
+        <div id="gap-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40">
+          <label for="gap_${i}" class="block text-sm font-medium text-med-navy mb-2.5">
+            <span class="font-bold text-indigo-600 mr-1.5">${i + 1}.</span>${item.q}
+          </label>
+          <input id="gap_${i}" type="text" placeholder="Type your answer..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl bg-white border border-med-border text-sm text-med-navy focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p id="gap-fb-${i}" class="hidden mt-2 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      document.getElementById('sectionDContainer').innerHTML = theoryQuestions.map((item, i) => `
+        <div class="p-5 rounded-2xl border border-med-border bg-med-ice/40">
+          <p class="text-sm font-semibold text-med-navy mb-3"><span class="font-bold text-med-royal mr-1.5">Q${i + 1}.</span>${item.q}</p>
+          <textarea id="theory_${i}" rows="4" placeholder="Write your detailed answer here..." class="w-full p-4 rounded-xl bg-white border border-med-border text-sm text-med-navy focus:outline-none focus:ring-2 focus:ring-med-royal resize-y"></textarea>
+          <details id="rubric_${i}" class="hidden mt-3 rounded-xl bg-white border border-med-border p-4">
+            <summary class="text-xs font-bold uppercase tracking-wider text-med-royal cursor-pointer select-none">View Model Answer Rubric</summary>
+            <p class="mt-2.5 text-sm text-med-slate leading-relaxed">${item.rubric}</p>
+          </details>
+        </div>
+      `).join('');
+    }
+
+    buildExamUI();
+
+    let timeLeft = 3600;
+    let timerInterval = null;
+    let examSubmitted = false;
+
+    const examCover = document.getElementById('examCover');
+    const examActive = document.getElementById('examActive');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const scoreDashboard = document.getElementById('scoreDashboard');
+    const confirmModal = document.getElementById('confirmModal');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(timeLeft);
+      timerDisplay.classList.remove('bg-med-ice', 'text-med-navy', 'bg-amber-100', 'text-amber-800', 'bg-red-100', 'text-red-700', 'timer-danger');
+      if (timeLeft <= 300) {
+        timerDisplay.classList.add('bg-red-100', 'text-red-700', 'timer-danger');
+      } else {
+        timerDisplay.classList.add('bg-med-ice', 'text-med-navy');
+      }
+    }
+
+    function startExam() {
+      examSubmitted = false;
+      timeLeft = 3600;
+      updateTimerUI();
+      examCover.classList.add('hidden');
+      examActive.classList.remove('hidden');
+      scoreDashboard.classList.add('hidden');
+      examActive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timeLeft <= 1) {
+          timeLeft = 0;
+          updateTimerUI();
+          clearInterval(timerInterval);
+          gradeExamination();
+          return;
+        }
+        timeLeft--;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function gradeExamination() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      clearInterval(timerInterval);
+      confirmModal.classList.add('hidden');
+
+      let scoreA = 0, scoreB = 0, scoreC = 0;
+
+      tfQuestions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="tf_${i}"]:checked`);
+        const card = document.getElementById(`tf-card-${i}`);
+        const fb = document.getElementById(`tf-fb-${i}`);
+        const isCorrect = selected && selected.value === String(item.a);
+        if (isCorrect) scoreA++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.className = `mt-2.5 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = `${isCorrect ? 'Correct!' : `Incorrect. Answer: ${item.a ? 'True' : 'False'}.`} ${item.exp}`;
+      });
+
+      mcqQuestions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="mcq_${i}"]:checked`);
+        const card = document.getElementById(`mcq-card-${i}`);
+        const fb = document.getElementById(`mcq-fb-${i}`);
+        const isCorrect = selected && Number(selected.value) === item.a;
+        if (isCorrect) scoreB++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.className = `mt-2.5 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = isCorrect ? 'Correct!' : `Incorrect. Correct answer: ${String.fromCharCode(65 + item.a)}. ${item.opts[item.a]}`;
+      });
+
+      gapQuestions.forEach((item, i) => {
+        const input = document.getElementById(`gap_${i}`);
+        const card = document.getElementById(`gap-card-${i}`);
+        const fb = document.getElementById(`gap-fb-${i}`);
+        const isCorrect = item.a.includes(input.value.trim().toLowerCase());
+        if (isCorrect) scoreC++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.className = `mt-2 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = isCorrect ? 'Correct!' : `Incorrect. Expected answer: ${item.a[0]}`;
+      });
+
+      theoryQuestions.forEach((_, i) => {
+        document.getElementById(`rubric_${i}`).classList.remove('hidden');
+      });
+
+      examActive.querySelectorAll('input, textarea').forEach(el => { el.disabled = true; });
+      document.getElementById('topSubmitBtn').disabled = true;
+      document.getElementById('bottomSubmitBtn').disabled = true;
+
+      const total = scoreA + scoreB + scoreC;
+      const pct = Math.round((total / 85) * 100);
+      document.getElementById('secAScore').textContent = `${scoreA} / 25`;
+      document.getElementById('secBScore').textContent = `${scoreB} / 30`;
+      document.getElementById('secCScore').textContent = `${scoreC} / 30`;
+      document.getElementById('totalScoreDisplay').textContent = `${total} / 85 Objective Marks`;
+      document.getElementById('totalPctDisplay').textContent = `${pct}%`;
+      document.getElementById('resultHeadline').textContent = pct >= 70 ? 'Excellent Performance!' : pct >= 50 ? 'Good Effort — Keep Reviewing' : 'Keep Studying & Try Again';
+      scoreDashboard.classList.remove('hidden');
+      scoreDashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('startExamBtn').addEventListener('click', startExam);
+    document.getElementById('topSubmitBtn').addEventListener('click', () => { if (!examSubmitted) confirmModal.classList.remove('hidden'); });
+    document.getElementById('bottomSubmitBtn').addEventListener('click', () => { if (!examSubmitted) confirmModal.classList.remove('hidden'); });
+    document.getElementById('cancelSubmitBtn').addEventListener('click', () => confirmModal.classList.add('hidden'));
+    document.getElementById('confirmSubmitBtn').addEventListener('click', gradeExamination);
+    document.getElementById('retakeExamBtn').addEventListener('click', () => {
+      buildExamUI();
+      document.getElementById('topSubmitBtn').disabled = false;
+      document.getElementById('bottomSubmitBtn').disabled = false;
+      startExam();
+    });
+  </script>
+</body>
+</html>
