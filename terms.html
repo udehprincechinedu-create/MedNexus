@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Position and Movement | MedNexus</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            med: {
+              navy: '#0F2544',
+              deep: '#0B1D36',
+              slate: '#4A607A',
+              royal: '#1D5FD8',
+              cerulean: '#0E8AC9',
+              ice: '#F0F6FC',
+              mist: '#E3EEF9',
+              band: '#E8F1FB',
+              border: '#D5E4F3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Soft porcelain-ice blue gradient backdrop matching MedNexus design system */
+    body {
+      background: linear-gradient(180deg, #F0F6FC 0%, #EBF3FB 42%, #E3EEF9 100%);
+      color: #0F2544;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic sticky navigation bar */
+    .glass-nav {
+      background: rgba(244, 249, 254, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #D5E4F3;
+    }
+
+    /* Elevated pure white cards with subtle blue-tinted shadow */
+    .med-card {
+      background: #FFFFFF;
+      border: 1px solid #D5E4F3;
+      box-shadow: 0 10px 30px -12px rgba(15, 37, 68, 0.08), 0 2px 8px -2px rgba(29, 95, 216, 0.04);
+    }
+
+    .med-callout {
+      background: linear-gradient(135deg, #F5FAFF 0%, #EBF4FD 100%);
+      border-left: 4px solid #1D5FD8;
+      border-top: 1px solid #D5E4F3;
+      border-right: 1px solid #D5E4F3;
+      border-bottom: 1px solid #D5E4F3;
+    }
+
+    .clinical-callout {
+      background: linear-gradient(135deg, #F2FAFD 0%, #E6F4FA 100%);
+      border-left: 4px solid #0E8AC9;
+      border-top: 1px solid #CBE5F2;
+      border-right: 1px solid #CBE5F2;
+      border-bottom: 1px solid #CBE5F2;
+    }
+
+    .toc-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .toc-scroll::-webkit-scrollbar-thumb {
+      background: #C5D9EE;
+      border-radius: 9999px;
+    }
+
+    .tab-btn-active {
+      background: #1D5FD8;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(29, 95, 216, 0.4);
+    }
+    .tab-btn-inactive {
+      background: #FFFFFF;
+      color: #4A607A;
+      border: 1px solid #D5E4F3;
+    }
+    .tab-btn-inactive:hover {
+      color: #1D5FD8;
+      border-color: #B4D0EC;
+      background: #F5FAFF;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .timer-danger {
+      animation: pulseSoft 1.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col selection:bg-blue-100 selection:text-med-navy">
+
+  <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: MedNexus SVG Logo + Wordmark -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform duration-200">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+            <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3" stroke-width="1.9"/>
+          </svg>
+        </div>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-med-navy">
+          Med<span class="text-med-royal">Nexus</span>
+        </span>
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-med-slate" aria-label="Primary Navigation">
+        <a href="index.html" class="hover:text-med-royal transition-colors py-1">Home</a>
+        <a href="anatomy.html" class="hover:text-med-royal transition-colors py-1">Human Anatomy</a>
+        <a href="gross.html" class="text-med-royal font-semibold py-1">Gross Anatomy</a>
+      </nav>
+
+      <!-- Right: Back to Gross Anatomy Pill & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="gross.html"
+          class="hidden sm:inline-flex items-center gap-1.5 justify-center px-5 py-2.5 rounded-full bg-med-royal/10 hover:bg-med-royal text-med-royal hover:text-white text-sm font-semibold border border-med-royal/20 transition-all duration-200"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Gross Anatomy</span>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-med-border bg-white/80 text-med-navy hover:bg-white transition-colors"
+        >
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-med-border bg-white/95 backdrop-blur-md">
+      <div class="px-5 py-4 space-y-2">
+        <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Home</a>
+        <a href="anatomy.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-med-navy hover:bg-med-ice hover:text-med-royal transition-colors">Human Anatomy</a>
+        <a href="gross.html" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-med-royal bg-med-ice/80">Gross Anatomy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ==================== 2. HERO & BREADCRUMB ==================== -->
+    <section class="relative pt-8 pb-10 sm:pt-12 sm:pb-12 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-blue-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 w-[22rem] h-[22rem] rounded-full bg-sky-200/30 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Breadcrumb Trail -->
+        <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-med-slate mb-7" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-med-royal transition-colors">Home</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <a href="anatomy.html" class="hover:text-med-royal transition-colors">Human Anatomy</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <a href="gross.html" class="hover:text-med-royal transition-colors">Gross Anatomy</a>
+          <span class="text-blue-300" aria-hidden="true">/</span>
+          <span class="text-med-navy font-semibold">Terms of Position and Movement</span>
+        </nav>
+
+        <!-- Title Banner -->
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-med-border shadow-sm text-med-royal text-xs font-semibold uppercase tracking-[0.16em] mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-med-cerulean"></span>
+            Gross Anatomy &middot; Introduction 03
+          </div>
+          <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-med-navy mb-4 leading-tight">
+            Terms of Position and Movement
+          </h1>
+          <p class="text-base sm:text-lg leading-relaxed text-med-slate mb-7">
+            A comprehensive guide to standardized directional language, regional terminology, fundamental and special joint movements, articular classification, and clinical applications in physical examination and imaging.
+          </p>
+
+          <!-- Main Switchable Tabs -->
+          <div class="inline-flex flex-wrap items-center gap-3 p-1.5 rounded-2xl bg-white/80 border border-med-border shadow-sm" role="tablist" aria-label="Page View Switcher">
+            <button
+              id="tabNotesBtn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="lectureNotesPanel"
+              class="tab-btn-active inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span>Lecture Notes</span>
+            </button>
+            <button
+              id="tabExamBtn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="examPanel"
+              class="tab-btn-inactive inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span>Timed Examination (60 Min)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 1: LECTURE NOTES PANEL ==================== -->
+    <div id="lectureNotesPanel" role="tabpanel" aria-labelledby="tabNotesBtn" class="pb-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
+
+          <!-- Sticky Table of Contents Sidebar (Desktop) -->
+          <aside class="hidden lg:block w-72 shrink-0 sticky top-24">
+            <div class="med-card rounded-2xl p-6 toc-scroll max-h-[calc(100vh-7.5rem)] overflow-y-auto">
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-med-royal mb-4">Table of Contents</p>
+              <nav class="space-y-1.5 text-sm" aria-label="Lecture Notes Sections">
+                <a href="#sec-3-1" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">3.1 Position &amp; Relationship</a>
+                <a href="#sec-3-2" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">3.2 Regional &amp; Specialised Terms</a>
+                <a href="#sec-3-3" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">3.3 Terms of Movement</a>
+                <a href="#sec-3-4" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">3.4 Movements by Joint</a>
+                <a href="#sec-3-5" class="block px-3 py-2 rounded-lg text-med-slate hover:text-med-royal hover:bg-med-ice transition-colors font-medium">3.5 Clinical Applications</a>
+              </nav>
+              <div class="mt-6 pt-5 border-t border-med-border">
+                <button
+                  type="button"
+                  onclick="switchTab('exam')"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-med-royal hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                >
+                  <span>Take 60-Min Exam</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Lecture Content Column -->
+          <div class="flex-1 min-w-0 space-y-10">
+
+            <!-- Mobile Quick Jump Strip -->
+            <div class="lg:hidden med-card rounded-2xl p-4 flex flex-wrap gap-2">
+              <a href="#sec-3-1" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">3.1 Position</a>
+              <a href="#sec-3-2" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">3.2 Regional</a>
+              <a href="#sec-3-3" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">3.3 Movement</a>
+              <a href="#sec-3-4" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">3.4 By Joint</a>
+              <a href="#sec-3-5" class="px-3 py-1.5 rounded-full bg-med-ice text-med-royal text-xs font-semibold">3.5 Clinical</a>
+            </div>
+
+            <!-- ============ 3.1 ANATOMICAL TERMS OF POSITION AND RELATIONSHIP ============ -->
+            <article id="sec-3-1" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">3.1</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Anatomical Terms of Position and Relationship</h2>
+              </div>
+
+              <p class="text-sm sm:text-base text-med-slate leading-relaxed mb-5">
+                All anatomical terms of position and relationship are defined assuming the body is in the <strong class="text-med-navy">standard anatomical position</strong>—standing upright, eyes facing horizontally forward, upper limbs at the sides with palms facing anteriorly (supinated), and feet flat pointing forward. Because these terms are mostly arranged in <strong class="text-med-navy">opposite pairs</strong>, they remove ambiguity during physical examinations, radiological reporting, and surgery.
+              </p>
+
+              <!-- 3.1 A: Directional Terms -->
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-3">A. Directional Terms</h3>
+
+              <!-- INLINE FIGURE: directional-terms.jpg -->
+              <figure class="my-5 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                  <img
+                    src="directional-terms.jpg"
+                    alt="Cardinal anatomical directional terms"
+                    class="w-full max-h-[360px] object-contain"
+                    onerror="handleImgFallback(this, 'directional-terms.jpg', 'Major Cardinal Directional Terms')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 3.1:</strong> Major cardinal directional terms—superior (cranial), inferior (caudal), anterior (ventral), posterior (dorsal), medial, and lateral—mapped onto the standard anatomical position.
+                </figcaption>
+              </figure>
+
+              <div class="overflow-x-auto rounded-2xl border border-med-border my-6">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-med-navy text-white">
+                      <th class="px-4 py-3 font-semibold">Term (Synonym)</th>
+                      <th class="px-4 py-3 font-semibold">Definition &amp; Opposite</th>
+                      <th class="px-4 py-3 font-semibold">Anatomical &amp; Clinical Example</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-med-border bg-white text-med-slate">
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-med-navy">Superior <span class="font-normal text-xs">(cranial)</span></td>
+                      <td class="px-4 py-3">Closer to the head / vertex of the skull. <em>Opposite: Inferior.</em></td>
+                      <td class="px-4 py-3">The heart is <strong>superior</strong> to the diaphragm; the head is superior to the neck.</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-4 py-3 font-semibold text-med-navy">Inferior <span class="font-normal text-xs">(caudal)</span></td>
+                      <td class="px-4 py-3">Closer to the feet / lower end of the trunk. <em>Opposite: Superior.</em></td>
+                      <td class="px-4 py-3">The stomach is <strong>inferior</strong> to the lungs; the urinary bladder lies inferior to the umbilicus.</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-med-navy">Anterior <span class="font-normal text-xs">(ventral)</span></td>
+                      <td class="px-4 py-3">Nearer to the front surface of the body. <em>Opposite: Posterior.</em></td>
+                      <td class="px-4 py-3">The sternum is <strong>anterior</strong> to the heart; the patella lies on the anterior aspect of the knee.</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-4 py-3 font-semibold text-med-navy">Posterior <span class="font-normal text-xs">(dorsal)</span></td>
+                      <td class="px-4 py-3">Nearer to the back surface of the body. <em>Opposite: Anterior.</em></td>
+                      <td class="px-4 py-3">The vertebral column is <strong>posterior</strong> to the esophagus; the calcaneus forms the posterior heel.</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-med-navy">Medial</td>
+                      <td class="px-4 py-3">Closer to the median (midsagittal) plane of the body. <em>Opposite: Lateral.</em></td>
+                      <td class="px-4 py-3">The ulna is <strong>medial</strong> to the radius; the little finger (5th digit) is on the medial side of the hand.</td>
+                    </tr>
+                    <tr class="bg-med-ice/40">
+                      <td class="px-4 py-3 font-semibold text-med-navy">Lateral</td>
+                      <td class="px-4 py-3">Farther away from the median plane. <em>Opposite: Medial.</em></td>
+                      <td class="px-4 py-3">The lungs are <strong>lateral</strong> to the heart; the thumb (1st digit) is on the lateral side of the hand.</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-med-navy">Intermediate</td>
+                      <td class="px-4 py-3">Positioned strictly between two named structures (medial/lateral or superficial/deep).</td>
+                      <td class="px-4 py-3">The middle finger is <strong>intermediate</strong> between the index and ring fingers; the collarbone is intermediate between the sternum and shoulder.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- INLINE FIGURE: directional-terms(2).jpg -->
+              <figure class="my-5 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                  <img
+                    src="directional-terms(2).jpg"
+                    alt="Anterior, posterior, medial, lateral, and proximal/distal views"
+                    class="w-full max-h-[360px] object-contain"
+                    onerror="handleImgFallback(this, 'directional-terms(2).jpg', 'Anterior/Posterior, Medial/Lateral & Proximal/Distal Views')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 3.2:</strong> Multi-view anatomical diagram illustrating anterior/posterior, medial/lateral, and proximal/distal spatial relationships across the trunk and limbs.
+                </figcaption>
+              </figure>
+
+              <!-- 3.1 B: Terms Describing Depth -->
+              <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">B. Terms Describing Depth</h3>
+              <p class="text-sm text-med-slate leading-relaxed mb-4">
+                Depth terms describe the position of a structure relative to the <strong class="text-med-navy">external surface of the body</strong> (or the surface of an organ cavity).
+              </p>
+              <div class="grid sm:grid-cols-3 gap-4 mb-5">
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">Superficial</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Nearer to the surface of the body (e.g., the <em>epidermis</em> and superficial veins like the cephalic vein are superficial to the underlying skeletal muscles).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">Intermediate</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Between a superficial and a deep layer (e.g., the <em>flexor digitorum superficialis</em> lies intermediate in the anterior forearm; the <em>serous parietal pericardium</em> lies between fibrous pericardium and visceral pericardium).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1.5">Deep</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Farther away from the body surface, toward the core (e.g., the <em>femur</em> is deep to the quadriceps muscle; the heart is deep to the sternum).</p>
+                </div>
+              </div>
+              <div class="med-callout rounded-2xl p-4 my-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-med-royal mb-1">Classic Layer Progression (Superficial &rarr; Deep)</p>
+                <p class="text-sm text-med-navy leading-relaxed">
+                  <strong>Limb wall:</strong> Skin &rarr; Subcutaneous tissue (superficial fascia) &rarr; Deep fascia &rarr; Skeletal muscle &rarr; Bone.<br />
+                  <strong>Pericardial layers:</strong> Fibrous pericardium &rarr; Parietal layer of serous pericardium &rarr; Pericardial cavity &rarr; Visceral layer (epicardium) &rarr; Myocardium.
+                </p>
+              </div>
+
+              <!-- 3.1 C: Terms Describing Distance -->
+              <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">C. Terms Describing Distance (Limbs &amp; Tubular Structures)</h3>
+              <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-royal text-sm mb-1.5">Proximal</h4>
+                  <p class="text-xs sm:text-sm text-med-slate leading-relaxed">Closer to the <strong>point of attachment (root)</strong> of a limb to the trunk, or closer to the origin of a vessel or nerve. <em>Example:</em> The elbow is proximal to the wrist; the proximal convoluted tubule is closest to the glomerulus.</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <h4 class="font-semibold text-med-cerulean text-sm mb-1.5">Distal</h4>
+                  <p class="text-xs sm:text-sm text-med-slate leading-relaxed">Farther away from the <strong>point of attachment (root)</strong> of a limb or the origin of a structure. <em>Example:</em> The fingers (phalanges) are distal to the wrist; the ankle is distal to the knee.</p>
+                </div>
+              </div>
+              <p class="text-xs text-med-slate italic bg-med-ice/60 border border-med-border rounded-xl px-4 py-2.5">
+                <strong class="text-med-navy not-italic">Exam Rule:</strong> Use <em>proximal/distal</em> for limbs and tubular structures (vessels, gut, nephrons), whereas <em>superior/inferior</em> is reserved for the head, neck, and trunk.
+              </p>
+
+              <!-- 3.1 D: Terms Describing Sides -->
+              <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">D. Terms Describing Sides (Laterality)</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Ipsilateral</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Occurring on the <strong>same side</strong> of the body. <em>Example:</em> The right thumb and right great toe are ipsilateral. A lesion of the corticospinal tract <em>below</em> its decussation in the medulla causes <strong>ipsilateral</strong> paralysis.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Contralateral</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Occurring on the <strong>opposite side</strong> of the body. <em>Example:</em> Because corticospinal fibers cross (decussate) in the medulla, a stroke in the left motor cortex produces <strong>contralateral</strong> (right-sided) hemiparesis.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Bilateral</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Present on <strong>both sides</strong> of the body (paired structures). <em>Example:</em> The kidneys, lungs, eyes, and cerebral hemispheres are bilateral organs.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Unilateral</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Present on <strong>one side only</strong>. <em>Example:</em> The spleen (left), liver/gallbladder (mostly right), and appendix (right) are unilateral structures.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- ============ 3.2 REGIONAL AND SPECIALISED ANATOMICAL TERMS ============ -->
+            <article id="sec-3-2" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">3.2</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Regional and Specialised Anatomical Terms</h2>
+              </div>
+
+              <div class="grid md:grid-cols-3 gap-5 mt-5">
+                <!-- A. Upper Limb -->
+                <div class="p-5 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 text-med-royal text-[11px] font-bold uppercase mb-3">A. Upper Limb</div>
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-med-slate">
+                    <li><strong class="text-med-navy">Palmar:</strong> Anterior surface of the hand (palm) in the anatomical position.</li>
+                    <li><strong class="text-med-navy">Dorsal (of hand):</strong> Posterior surface (back) of the hand bearing the knuckles and fingernails.</li>
+                    <li><strong class="text-med-navy">Radial:</strong> Lateral side of the forearm and hand (thumb side, corresponding to the radius).</li>
+                    <li><strong class="text-med-navy">Ulnar:</strong> Medial side of the forearm and hand (little-finger side, corresponding to the ulna).</li>
+                    <li><strong class="text-med-navy">Volar:</strong> Clinical synonym for <em>palmar</em> (anterior forearm/wrist/hand surface).</li>
+                  </ul>
+                </div>
+
+                <!-- B. Lower Limb -->
+                <div class="p-5 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-50 text-med-cerulean text-[11px] font-bold uppercase mb-3">B. Lower Limb</div>
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-med-slate">
+                    <li><strong class="text-med-navy">Plantar:</strong> Inferior surface (sole) of the foot that contacts the ground.</li>
+                    <li><strong class="text-med-navy">Dorsal (of foot):</strong> Superior (upper) surface of the foot where the dorsalis pedis pulse is palpated.</li>
+                    <li><strong class="text-med-navy">Tibial:</strong> Medial side of the leg and foot (big-toe side, corresponding to the tibia).</li>
+                    <li><strong class="text-med-navy">Fibular <span class="font-normal">(peroneal)</span>:</strong> Lateral side of the leg and foot (little-toe side, corresponding to the fibula).</li>
+                  </ul>
+                </div>
+
+                <!-- C. Trunk and Head -->
+                <div class="p-5 rounded-2xl border border-med-border bg-white shadow-sm">
+                  <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold uppercase mb-3">C. Trunk &amp; Head</div>
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-med-slate">
+                    <li><strong class="text-med-navy">Ventral:</strong> Anterior (belly) surface of the trunk; in the brain, the inferior surface.</li>
+                    <li><strong class="text-med-navy">Dorsal:</strong> Posterior (back) surface of the trunk; in the cerebrum, the superior surface.</li>
+                    <li><strong class="text-med-navy">Cranial:</strong> Toward the head end (synonym for superior in the trunk).</li>
+                    <li><strong class="text-med-navy">Caudal:</strong> Toward the tail / coccyx / feet end.</li>
+                    <li><strong class="text-med-navy">Rostral:</strong> Toward the <em>nose / beak</em>—used specifically in neuroanatomy to mean anterior along the forebrain axis or superior along the brainstem.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- ============ 3.3 ANATOMICAL TERMS OF MOVEMENT ============ -->
+            <article id="sec-3-3" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">3.3</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Anatomical Terms of Movement</h2>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-4 mb-3">Fundamental Movements Overview</h3>
+              <p class="text-sm text-med-slate leading-relaxed mb-4">
+                Most synovial joint movements occur in pairs around specific axes perpendicular to the cardinal anatomical planes, starting from the standard anatomical position.
+              </p>
+
+              <!-- INLINE FIGURE: fundamental-movements.jpg -->
+              <figure class="my-5 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[190px]">
+                  <img
+                    src="fundamental-movements.jpg"
+                    alt="Fundamental anatomical movements"
+                    class="w-full max-h-[360px] object-contain"
+                    onerror="handleImgFallback(this, 'fundamental-movements.jpg', 'Fundamental Anatomical Movements')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 3.3:</strong> Overview of fundamental synovial joint movements including flexion, extension, abduction, adduction, and rotation.
+                </figcaption>
+              </figure>
+
+              <div class="grid sm:grid-cols-2 gap-4 my-6">
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Flexion &amp; Extension</h4>
+                  <p class="text-xs text-med-slate leading-relaxed"><strong>Flexion</strong> decreases the angle between two articulating bones (usually bending anteriorly in the sagittal plane, except at the knee). <strong>Extension</strong> increases the angle back toward the anatomical position.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Hyperextension</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Continuation of extension <strong>beyond</strong> the normal neutral 180&deg; anatomical position (e.g., tilting the head far backward or extending the hip posteriorly).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Abduction &amp; Adduction</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Occur in the coronal plane. <strong>Abduction</strong> moves a limb <em>away</em> from the median plane (or digits away from the 3rd finger / 2nd toe). <strong>Adduction</strong> moves a limb <em>toward</em> the midline.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Medial &amp; Lateral Rotation</h4>
+                  <p class="text-xs text-med-slate leading-relaxed">Pivoting around a longitudinal axis. <strong>Medial (internal) rotation</strong> turns the anterior surface toward the midline; <strong>lateral (external) rotation</strong> turns it away from the midline.</p>
+                </div>
+              </div>
+
+              <!-- Circumduction -->
+              <div class="p-5 rounded-2xl bg-med-ice/60 border border-med-border my-5">
+                <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">Circumduction</h4>
+                <p class="text-sm text-med-slate leading-relaxed mb-4">
+                  A smooth, continuous conical movement combining <strong class="text-med-navy">flexion, abduction, extension, and adduction</strong> in sequence. The distal end of the limb traces a circle while the proximal joint remains relatively fixed (characteristic of the shoulder and hip joints).
+                </p>
+                <!-- INLINE FIGURE: circumduction.jpg -->
+                <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-md mx-auto">
+                  <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[160px]">
+                    <img
+                      src="circumduction.jpg"
+                      alt="Circumduction movement"
+                      class="w-full max-h-[260px] object-contain"
+                      onerror="handleImgFallback(this, 'circumduction.jpg', 'Circumduction (Conical Movement)')"
+                    />
+                  </div>
+                  <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Figure 3.4:</strong> Circumduction traces a cone by sequentially combining flexion, abduction, extension, and adduction.</figcaption>
+                </figure>
+              </div>
+
+              <!-- 3.3 C: Forearm Movements -->
+              <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">C. Forearm Movements (Radioulnar Joints)</h3>
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h4 class="font-semibold text-med-royal text-sm mb-1">Pronation</h4>
+                  <p class="text-xs sm:text-sm text-med-slate leading-relaxed">Rotates the forearm medially so the <strong>radius crosses over the ulna anteriorly</strong>, turning the palm to face <strong>posteriorly</strong> (or downward when the elbow is flexed).</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h4 class="font-semibold text-med-cerulean text-sm mb-1">Supination</h4>
+                  <p class="text-xs sm:text-sm text-med-slate leading-relaxed">Rotates the forearm laterally so the <strong>radius and ulna lie parallel</strong>, turning the palm to face <strong>anteriorly</strong> (standard anatomical position) or upward (&ldquo;holding a bowl of soup&rdquo;).</p>
+                </div>
+              </div>
+              <!-- INLINE FIGURE: hand-movement.jpg -->
+              <figure class="my-5 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[180px]">
+                  <img
+                    src="hand-movement.jpg"
+                    alt="Forearm and hand movements: pronation and supination"
+                    class="w-full max-h-[300px] object-contain"
+                    onerror="handleImgFallback(this, 'hand-movement.jpg', 'Pronation & Supination of the Forearm/Hand')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 3.5:</strong> Pronation (radius crossing over ulna) and supination (radius and ulna parallel) at the proximal and distal radioulnar joints.
+                </figcaption>
+              </figure>
+
+              <!-- 3.3 D: Foot Movements -->
+              <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">D. Foot Movements</h3>
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Dorsiflexion &amp; Plantarflexion <span class="text-xs font-normal text-med-slate">(Talocrural / Ankle Joint)</span></h4>
+                  <p class="text-xs sm:text-sm text-med-slate leading-relaxed"><strong>Dorsiflexion</strong> lifts the dorsum of the foot upward toward the shin (walking on heels). <strong>Plantarflexion</strong> points the toes downward (standing on tiptoes).</p>
+                </div>
+                <div class="p-4 rounded-2xl border border-med-border bg-white">
+                  <h4 class="font-semibold text-med-navy text-sm mb-1">Inversion &amp; Eversion <span class="text-xs font-normal text-med-slate">(Subtalar / Transverse Tarsal Joints)</span></h4>
+                  <p class="text-xs sm:text-sm text-med-slate leading-relaxed"><strong>Inversion</strong> turns the sole (plantar surface) medially toward the midline. <strong>Eversion</strong> turns the sole laterally away from the midline.</p>
+                </div>
+              </div>
+              <!-- INLINE FIGURE: foot-movements.jpg -->
+              <figure class="my-5 rounded-2xl border border-med-border bg-med-ice/50 overflow-hidden p-4">
+                <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[180px]">
+                  <img
+                    src="foot-movements.jpg"
+                    alt="Foot movements: dorsiflexion, plantarflexion, inversion, eversion"
+                    class="w-full max-h-[300px] object-contain"
+                    onerror="handleImgFallback(this, 'foot-movements.jpg', 'Dorsiflexion, Plantarflexion, Inversion & Eversion')"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs text-center text-med-slate">
+                  <strong class="text-med-navy">Figure 3.6:</strong> Primary movements of the foot: dorsiflexion and plantarflexion (ankle joint) alongside inversion and eversion (subtalar and transverse tarsal joints).
+                </figcaption>
+              </figure>
+
+              <!-- 3.3 E: Special Movements -->
+              <h3 class="text-lg font-semibold text-med-navy mt-8 mb-3">E. Special Movements</h3>
+              <div class="space-y-4">
+                <div class="p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-2">Elevation, Depression, Protraction &amp; Retraction</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-med-slate mb-4">
+                    <li><strong class="text-med-navy">Elevation:</strong> Moving a structure superiorly (e.g., shrugging the scapulae or closing the mandible).</li>
+                    <li><strong class="text-med-navy">Depression:</strong> Moving a structure inferiorly (e.g., lowering the shoulders or opening the jaw).</li>
+                    <li><strong class="text-med-navy">Protraction:</strong> Gliding a structure anteriorly (e.g., rounding the shoulders forward or jutting the chin).</li>
+                    <li><strong class="text-med-navy">Retraction:</strong> Gliding a structure posteriorly (e.g., pulling the scapulae back together).</li>
+                  </ul>
+                  <!-- INLINE FIGURE: scapula-movement.jpg -->
+                  <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-lg mx-auto">
+                    <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[160px]">
+                      <img
+                        src="scapula-movement.jpg"
+                        alt="Scapula movements: elevation, depression, protraction, retraction"
+                        class="w-full max-h-[260px] object-contain"
+                        onerror="handleImgFallback(this, 'scapula-movement.jpg', 'Scapular Elevation, Depression, Protraction & Retraction')"
+                      />
+                    </div>
+                    <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Figure 3.7:</strong> Movements of the scapula on the posterior thoracic wall.</figcaption>
+                  </figure>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-2xl border border-med-border bg-white">
+                    <h4 class="font-semibold text-med-navy text-sm mb-1">Opposition &amp; Reposition</h4>
+                    <p class="text-xs sm:text-sm text-med-slate leading-relaxed">Unique to the thumb&rsquo;s <strong>carpometacarpal (CMC) saddle joint</strong>. <strong>Opposition</strong> sweeps the pad of the thumb across the palm to touch the other fingertips; <strong>reposition</strong> returns it to neutral anatomical position.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl border border-med-border bg-white">
+                    <h4 class="font-semibold text-med-navy text-sm mb-1">Lateral Flexion</h4>
+                    <p class="text-xs sm:text-sm text-med-slate leading-relaxed">Side-bending of the <strong>vertebral column</strong> (neck or trunk) to the right or left in the coronal plane.</p>
+                  </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h4 class="font-semibold text-med-navy text-sm sm:text-base mb-1.5">Excursion (Mandibular Lateral &amp; Medial Gliding)</h4>
+                  <p class="text-xs sm:text-sm text-med-slate leading-relaxed mb-4">
+                    Side-to-side gliding movements of the mandible at the <strong class="text-med-navy">temporomandibular joint (TMJ)</strong> used during mastication (chewing). <strong>Lateral excursion</strong> moves the chin away from the midline; <strong>medial excursion</strong> returns it toward the midline.
+                  </p>
+                  <!-- INLINE FIGURE: mandible-movement.jpg -->
+                  <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-lg mx-auto">
+                    <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[160px]">
+                      <img
+                        src="mandible-movement.jpg"
+                        alt="Mandible movements at the TMJ"
+                        class="w-full max-h-[260px] object-contain"
+                        onerror="handleImgFallback(this, 'mandible-movement.jpg', 'Mandibular Movements (Protraction, Retraction, Excursion)')"
+                      />
+                    </div>
+                    <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Figure 3.8:</strong> Mandibular elevation, depression, protraction, retraction, and lateral excursion at the TMJ.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+
+            <!-- ============ 3.4 CLASSIFICATION OF MOVEMENTS ACCORDING TO JOINTS ============ -->
+            <article id="sec-3-4" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">3.4</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Classification of Movements According to Joints</h2>
+              </div>
+
+              <div class="space-y-5 mt-5">
+                <!-- Shoulder -->
+                <div class="p-5 rounded-2xl border border-med-border bg-white">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-serif text-xl font-semibold text-med-navy">1. Shoulder (Glenohumeral) Joint</h3>
+                    <span class="px-2.5 py-1 rounded-full bg-blue-50 text-med-royal text-xs font-semibold">Multiaxial Ball-and-Socket</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-med-slate mb-2"><strong class="text-med-navy">Articular surfaces:</strong> Head of humerus &amp; glenoid cavity of scapula (deepened by glenoid labrum).</p>
+                  <p class="text-xs sm:text-sm text-med-slate mb-4"><strong class="text-med-navy">Movements:</strong> Flexion, extension, hyperextension, abduction, adduction, medial/lateral rotation, and circumduction across all three cardinal planes.</p>
+                  <!-- INLINE FIGURE: shoulder-movement.jpg -->
+                  <figure class="rounded-2xl border border-med-border bg-med-ice/40 p-3 max-w-lg mx-auto">
+                    <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[160px]">
+                      <img
+                        src="shoulder-movement.jpg"
+                        alt="Movements at the shoulder joint"
+                        class="w-full max-h-[260px] object-contain"
+                        onerror="handleImgFallback(this, 'shoulder-movement.jpg', 'Shoulder (Glenohumeral) Joint Movements')"
+                      />
+                    </div>
+                    <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Figure 3.9:</strong> Full multiaxial range of motion at the glenohumeral (shoulder) joint.</figcaption>
+                  </figure>
+                </div>
+
+                <!-- Elbow -->
+                <div class="p-5 rounded-2xl border border-med-border bg-med-ice/50">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-serif text-xl font-semibold text-med-navy">2. Elbow (Humeroulnar &amp; Humeroradial) Joint</h3>
+                    <span class="px-2.5 py-1 rounded-full bg-white border border-med-border text-med-cerulean text-xs font-semibold">Uniaxial Hinge (Ginglymus)</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-med-slate mb-1.5"><strong class="text-med-navy">Articular surfaces:</strong> Trochlea/capitulum of humerus with trochlear notch of ulna &amp; head of radius.</p>
+                  <p class="text-xs sm:text-sm text-med-slate"><strong class="text-med-navy">Movements:</strong> Flexion and extension in the sagittal plane (note: pronation and supination occur at the adjacent radioulnar pivot joints).</p>
+                </div>
+
+                <!-- Wrist -->
+                <div class="p-5 rounded-2xl border border-med-border bg-med-ice/50">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-serif text-xl font-semibold text-med-navy">3. Wrist (Radiocarpal) Joint</h3>
+                    <span class="px-2.5 py-1 rounded-full bg-white border border-med-border text-indigo-600 text-xs font-semibold">Biaxial Condyloid (Ellipsoid)</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-med-slate mb-1.5"><strong class="text-med-navy">Articular surfaces:</strong> Distal radius &amp; articular disc with scaphoid, lunate, and triquetrum.</p>
+                  <p class="text-xs sm:text-sm text-med-slate"><strong class="text-med-navy">Movements:</strong> Flexion/extension (sagittal plane), abduction/radial deviation and adduction/ulnar deviation (coronal plane), and limited circumduction.</p>
+                </div>
+
+                <!-- Hip -->
+                <div class="p-5 rounded-2xl border border-med-border bg-white">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-serif text-xl font-semibold text-med-navy">4. Hip (Coxofemoral) Joint</h3>
+                    <span class="px-2.5 py-1 rounded-full bg-blue-50 text-med-royal text-xs font-semibold">Multiaxial Ball-and-Socket</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-med-slate mb-2"><strong class="text-med-navy">Articular surfaces:</strong> Head of femur &amp; deep acetabulum of the hip bone (acetabular labrum).</p>
+                  <p class="text-xs sm:text-sm text-med-slate mb-4"><strong class="text-med-navy">Movements:</strong> Flexion, extension, hyperextension, abduction, adduction, medial/lateral rotation, and circumduction (greater stability but smaller range than shoulder).</p>
+                  <!-- INLINE FIGURE: hip-movement.jpg -->
+                  <figure class="rounded-2xl border border-med-border bg-med-ice/40 p-3 max-w-lg mx-auto">
+                    <div class="rounded-xl overflow-hidden bg-white border border-med-border flex items-center justify-center min-h-[160px]">
+                      <img
+                        src="hip-movement.jpg"
+                        alt="Movements at the hip joint"
+                        class="w-full max-h-[260px] object-contain"
+                        onerror="handleImgFallback(this, 'hip-movement.jpg', 'Hip (Coxofemoral) Joint Movements')"
+                      />
+                    </div>
+                    <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Figure 3.10:</strong> Multiaxial movements at the hip (coxofemoral) joint.</figcaption>
+                  </figure>
+                </div>
+
+                <!-- Remaining 4 joints in compact clean 2x2 grid -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-2xl border border-med-border bg-med-ice/50">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1">5. Knee (Tibiofemoral &amp; Patellofemoral)</h3>
+                    <p class="text-xs text-med-royal font-semibold mb-1.5">Modified Hinge Joint</p>
+                    <p class="text-xs text-med-slate leading-relaxed">Primary flexion and extension (sagittal plane), plus minor medial/lateral rotation when flexed and &ldquo;locking&rdquo; rotation in full extension.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl border border-med-border bg-med-ice/50">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1">6. Ankle (Talocrural) Joint</h3>
+                    <p class="text-xs text-med-cerulean font-semibold mb-1.5">Uniaxial Hinge Joint</p>
+                    <p class="text-xs text-med-slate leading-relaxed">Distal tibia/fibula mortise with trochlea of talus. Permits <strong>dorsiflexion</strong> and <strong>plantarflexion</strong> in the sagittal plane.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl border border-med-border bg-med-ice/50">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1">7. Vertebral Column</h3>
+                    <p class="text-xs text-indigo-600 font-semibold mb-1.5">Symphyses &amp; Plane Facet Joints</p>
+                    <p class="text-xs text-med-slate leading-relaxed">Cumulative flexion, extension, hyperextension, lateral flexion (coronal plane), and axial rotation (greatest in cervical/thoracic regions).</p>
+                  </div>
+                  <div class="p-4 rounded-2xl border border-med-border bg-med-ice/50">
+                    <h3 class="font-serif text-lg font-semibold text-med-navy mb-1">8. Mandible (TMJ)</h3>
+                    <p class="text-xs text-med-royal font-semibold mb-1.5">Modified Hinge / Condylar Joint</p>
+                    <p class="text-xs text-med-slate leading-relaxed">Permits elevation, depression, protraction, retraction, and lateral/medial excursion (chewing).</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ============ 3.5 CLINICAL APPLICATIONS ============ -->
+            <article id="sec-3-5" class="med-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-med-royal text-xs font-bold">3.5</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-med-navy">Clinical Applications of Anatomical Terms</h2>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1.5">Physical Examination &amp; ROM</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">Clinicians assess <strong>Active Range of Motion (AROM)</strong> (patient moves actively; tests muscle, tendon, and nerve integrity) vs. <strong>Passive ROM (PROM)</strong> (examiner moves joint; tests capsule and articular surfaces). Angles are quantified in degrees using a <strong>goniometer</strong>.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1.5">Organ Relationships</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">Distinguishing <strong>intraperitoneal</strong> organs (e.g., liver, stomach) from <strong>retroperitoneal</strong> organs (e.g., kidneys, abdominal aorta, pancreas head) guides surgical approaches and imaging interpretation.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1.5">Fractures &amp; Dislocations</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">Radiographs describe <strong>angulation</strong> (apex direction), <strong>displacement</strong> (lateral/medial/anterior/posterior shift), <strong>overriding</strong> (shortening), and <strong>anterior vs. posterior dislocation</strong> (e.g., anterior glenohumeral dislocation is most common).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-med-ice/60 border border-med-border">
+                  <h3 class="text-sm font-semibold text-med-navy mb-1.5">Neurological Deficits</h3>
+                  <p class="text-xs text-med-slate leading-relaxed">Precise laterality distinguishes <strong>ipsilateral</strong> vs. <strong>contralateral</strong> hemiparesis, cranial nerve palsies, and dissociated sensory loss—pinpointing lesion levels along the brain and spinal cord.</p>
+                </div>
+              </div>
+
+              <!-- Abnormal Postures & Deformities -->
+              <div class="clinical-callout rounded-2xl p-6 my-5">
+                <h3 class="text-base font-semibold text-med-navy mb-2">Abnormal Postures &amp; Classic Clinical Deformities</h3>
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-med-slate mb-4">
+                  <li><strong class="text-med-navy">Kyphosis:</strong> Excessive posterior thoracic convexity (&ldquo;hunchback&rdquo;).</li>
+                  <li><strong class="text-med-navy">Lordosis:</strong> Excessive anterior lumbar curvature (&ldquo;swayback&rdquo;).</li>
+                  <li><strong class="text-med-navy">Scoliosis:</strong> Abnormal lateral curvature of the spine.</li>
+                  <li><strong class="text-med-navy">Genu Varum / Valgum:</strong> Bow-legs (knees lateral) / knock-knees (knees medial).</li>
+                  <li><strong class="text-med-navy">Pes Planus:</strong> Loss of the medial longitudinal arch (&ldquo;flat foot&rdquo;).</li>
+                  <li><strong class="text-med-navy">Wrist Drop / Claw Hand / Winged Scapula:</strong> Radial nerve / ulnar nerve / long thoracic nerve palsies respectively.</li>
+                </ul>
+                <!-- INLINE FIGURE: abnormal-posture.jpg -->
+                <figure class="rounded-2xl border border-med-border bg-white p-3 max-w-lg mx-auto">
+                  <div class="rounded-xl overflow-hidden bg-med-ice/30 border border-med-border flex items-center justify-center min-h-[170px]">
+                    <img
+                      src="abnormal-posture.jpg"
+                      alt="Abnormal postures and deformities"
+                      class="w-full max-h-[280px] object-contain"
+                      onerror="handleImgFallback(this, 'abnormal-posture.jpg', 'Abnormal Spinal Postures & Deformities')"
+                    />
+                  </div>
+                  <figcaption class="mt-2 text-xs text-center text-med-slate"><strong class="text-med-navy">Figure 3.11:</strong> Comparison of normal spinal curvature versus kyphosis, lordosis, and scoliosis.</figcaption>
+                </figure>
+              </div>
+
+              <h3 class="text-lg font-semibold text-med-navy mt-6 mb-2">Clinical Interpretation of Movement Restrictions</h3>
+              <p class="text-sm text-med-slate leading-relaxed">
+                When joint range of motion is restricted, the &ldquo;end-feel&rdquo; helps identify the cause: a <strong class="text-med-navy">capsular pattern</strong> (e.g., frozen shoulder / adhesive capsulitis) shows firm restriction in specific proportions; a <strong class="text-med-navy">hard bony block</strong> indicates osteophytes or malunited fracture; <strong class="text-med-navy">muscle spasm</strong> produces sudden guarded resistance from pain; and a <strong class="text-med-navy">contracture</strong> results from fixed shortening of soft tissues after prolonged immobilization or burns.
+              </p>
+            </article>
+
+            <!-- Bottom Prompt to Launch Exam -->
+            <div class="rounded-3xl bg-gradient-to-r from-med-royal to-med-cerulean p-8 sm:p-10 text-white shadow-xl shadow-blue-600/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-blue-100 mb-1.5">Ready to Test Your Mastery?</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Start the 60-Minute Timed Examination</h3>
+                <p class="text-sm text-blue-100 mt-1">90 questions across True/False, Multiple Choice, Fill-in-the-Gaps, and Theory.</p>
+              </div>
+              <button
+                type="button"
+                onclick="switchTab('exam')"
+                class="shrink-0 px-7 py-3.5 rounded-full bg-white text-med-royal hover:bg-blue-50 text-sm font-bold shadow-md transition-all"
+              >
+                Go to Examination &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PART 2: TIMED EXAMINATION PANEL ==================== -->
+    <div id="examPanel" role="tabpanel" aria-labelledby="tabExamBtn" class="hidden pb-24">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+
+        <!-- Exam Cover Card (Locked before Start) -->
+        <div id="examCover" class="med-card rounded-3xl p-8 sm:p-12 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 border border-blue-100 text-med-royal flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-med-royal mb-2">MedNexus Assessment</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-med-navy mb-3">
+            Terms of Position &amp; Movement
+          </h2>
+          <p class="text-med-slate text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+            This timed assessment evaluates your mastery of Sections 3.1–3.5. Your 60-minute countdown starts immediately when you click <strong class="text-med-navy">Start Examination</strong>.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-9 text-left">
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-royal">Section A</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">25</p>
+              <p class="text-xs text-med-slate">True / False</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-cerulean">Section B</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">30</p>
+              <p class="text-xs text-med-slate">Multiple Choice</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-indigo-600">Section C</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">30</p>
+              <p class="text-xs text-med-slate">Fill in the Gaps</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-med-ice/80 border border-med-border">
+              <p class="text-[11px] font-bold uppercase text-med-navy">Section D</p>
+              <p class="text-2xl font-serif font-semibold text-med-navy mt-1">5</p>
+              <p class="text-xs text-med-slate">Theory Essays</p>
+            </div>
+          </div>
+
+          <button
+            id="startExamBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-med-royal hover:bg-blue-700 text-white text-base font-bold shadow-lg shadow-blue-600/25 hover:scale-[1.02] transition-all"
+          >
+            <span>Start Examination</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <p class="mt-4 text-xs text-med-slate">Duration: <strong>60 Minutes</strong> &middot; Auto-submits at 00:00</p>
+        </div>
+
+        <!-- Active Examination (Hidden until Start) -->
+        <div id="examActive" class="hidden space-y-8">
+          <div class="sticky top-20 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-med-border shadow-md px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-med-slate">Time Remaining</span>
+              <span id="timerDisplay" class="font-mono text-xl sm:text-2xl font-bold px-3.5 py-1 rounded-xl bg-med-ice text-med-navy border border-med-border">60:00</span>
+            </div>
+            <button id="topSubmitBtn" type="button" class="px-5 py-2.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+              Submit Examination
+            </button>
+          </div>
+
+          <!-- Score Dashboard -->
+          <div id="scoreDashboard" class="hidden med-card rounded-3xl p-7 sm:p-10 border-t-4 border-t-med-royal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-med-border">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-royal mb-1">Examination Results</p>
+                <h3 class="font-serif text-3xl font-semibold text-med-navy" id="resultHeadline">Score Summary</h3>
+                <p class="text-sm text-med-slate mt-1">Review your inline objective feedback and expanded Section D model rubrics below.</p>
+              </div>
+              <div class="text-center sm:text-right">
+                <p class="text-4xl font-serif font-bold text-med-royal" id="totalPctDisplay">0%</p>
+                <p class="text-xs font-semibold text-med-slate" id="totalScoreDisplay">0 / 85 Objective Marks</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section A (True/False)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secAScore">0 / 25</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section B (MCQ)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secBScore">0 / 30</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-med-ice/70 border border-med-border text-center">
+                <p class="text-xs font-semibold text-med-slate">Section C (Fill-in-Gaps)</p>
+                <p class="text-2xl font-serif font-bold text-med-navy mt-1" id="secCScore">0 / 30</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="retakeExamBtn" type="button" class="px-6 py-3 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors">Retake Exam</button>
+              <button type="button" onclick="switchTab('notes')" class="px-6 py-3 rounded-full bg-white hover:bg-med-ice text-med-royal border border-med-border text-sm font-semibold transition-colors">Back to Lecture Notes</button>
+            </div>
+          </div>
+
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-royal">Section A &middot; 25 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">True or False Questions</h3>
+            </div>
+            <div id="sectionAContainer" class="space-y-4"></div>
+          </section>
+
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-cerulean">Section B &middot; 30 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Multiple Choice Questions</h3>
+            </div>
+            <div id="sectionBContainer" class="space-y-6"></div>
+          </section>
+
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">Section C &middot; 30 Marks</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Fill-in-the-Gaps Questions</h3>
+            </div>
+            <div id="sectionCContainer" class="space-y-5"></div>
+          </section>
+
+          <section class="med-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-med-border pb-4 mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-med-navy">Section D &middot; Theory &amp; Model Rubrics</p>
+              <h3 class="font-serif text-2xl font-semibold text-med-navy mt-1">Structured Theory Questions</h3>
+            </div>
+            <div id="sectionDContainer" class="space-y-6"></div>
+          </section>
+
+          <div class="text-center pt-2">
+            <button id="bottomSubmitBtn" type="button" class="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full bg-med-royal hover:bg-blue-700 text-white text-base font-bold shadow-lg shadow-blue-600/25 transition-all">
+              Submit Examination
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- In-page Confirm Modal (NO alert()/confirm()) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-med-deep/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-med-border shadow-2xl max-w-md w-full p-7 text-center">
+      <h3 class="font-serif text-2xl font-semibold text-med-navy mb-2">Submit Examination?</h3>
+      <p class="text-sm text-med-slate leading-relaxed mb-6">
+        Are you sure you want to submit now? Your timer will stop, all 85 objective questions will be graded, and Section D model rubrics will be revealed.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="cancelSubmitBtn" type="button" class="px-5 py-2.5 rounded-full bg-med-ice hover:bg-med-mist text-med-navy text-sm font-semibold">Keep Working</button>
+        <button id="confirmSubmitBtn" type="button" class="px-6 py-2.5 rounded-full bg-med-royal hover:bg-blue-700 text-white text-sm font-semibold">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. CLEAN DEEP-NAVY FOOTER (NO SOCIAL MEDIA) ==================== -->
+  <footer class="bg-med-navy text-blue-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-9 border-b border-white/10">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-med-royal to-med-cerulean flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z" opacity="0.9"/>
+                <path d="M6.8 12h2.1l1.4-3.1 2.2 6.2 1.7-3.1h3"/>
+              </svg>
+            </div>
+            <span class="font-serif text-xl font-semibold text-white">MedNexus</span>
+          </a>
+          <p class="text-xs sm:text-sm text-blue-200/80 max-w-xs">
+            A calm, high-yield foundation for Basic Medical Sciences.
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium" aria-label="Footer Navigation">
+          <a href="index.html" class="text-blue-100/90 hover:text-white transition-colors">Home</a>
+          <a href="anatomy.html" class="text-blue-100/90 hover:text-white transition-colors">Human Anatomy</a>
+          <a href="gross.html" class="text-blue-100/90 hover:text-white transition-colors">Gross Anatomy</a>
+        </nav>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <p>&copy; 2026 MedNexus. All rights reserved.</p>
+        <p>Basic Medical Sciences Education</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', !isHidden);
+      menuCloseIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Fallback placeholder when image files aren't locally loaded
+    function handleImgFallback(img, filename, label) {
+      const parent = img.parentElement;
+      parent.innerHTML = `
+        <div class="w-full py-10 px-6 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#F4F9FE] to-[#E6F1FC] text-med-slate rounded-xl border border-dashed border-[#B4D0EC]">
+          <svg class="w-9 h-9 text-med-royal/70 mb-2.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <p class="text-sm font-semibold text-med-navy mb-1">${label}</p>
+          <span class="inline-block px-3 py-1 rounded-full bg-white border border-med-border text-[11px] font-mono text-med-royal">${filename}</span>
+        </div>
+      `;
+    }
+
+    // Tab switching
+    const tabNotesBtn = document.getElementById('tabNotesBtn');
+    const tabExamBtn = document.getElementById('tabExamBtn');
+    const lectureNotesPanel = document.getElementById('lectureNotesPanel');
+    const examPanel = document.getElementById('examPanel');
+
+    function switchTab(target) {
+      const isNotes = target === 'notes';
+      lectureNotesPanel.classList.toggle('hidden', !isNotes);
+      examPanel.classList.toggle('hidden', isNotes);
+      tabNotesBtn.className = `${isNotes ? 'tab-btn-active' : 'tab-btn-inactive'} inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200`;
+      tabExamBtn.className = `${!isNotes ? 'tab-btn-active' : 'tab-btn-inactive'} inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200`;
+      tabNotesBtn.setAttribute('aria-selected', String(isNotes));
+      tabExamBtn.setAttribute('aria-selected', String(!isNotes));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabNotesBtn.addEventListener('click', () => switchTab('notes'));
+    tabExamBtn.addEventListener('click', () => switchTab('exam'));
+
+    // ==================== 90-QUESTION ASSESSMENT DATA ====================
+    const tfQuestions = [
+      { q: 'The term "superior" is synonymous with "cranial" when describing structures in the trunk.', a: true, exp: 'Both indicate closer to the head end.' },
+      { q: 'The sternum is posterior to the heart in the standard anatomical position.', a: false, exp: 'The sternum lies anterior (ventral) to the heart.' },
+      { q: 'The ulna is medial to the radius in the standard anatomical position.', a: true, exp: 'In supination, the ulna lies on the medial (little-finger) side.' },
+      { q: 'The term "intermediate" can describe a structure positioned between superficial and deep layers.', a: true, exp: 'It indicates between two named reference structures.' },
+      { q: 'The epidermis is deep to the underlying skeletal muscles.', a: false, exp: 'The epidermis is superficial to skeletal muscles.' },
+      { q: 'Proximal and distal are strictly used for limbs and tubular structures relative to their point of attachment.', a: true, exp: 'Superior/inferior are preferred for the head, neck, and trunk.' },
+      { q: 'The wrist is proximal to the elbow joint.', a: false, exp: 'The wrist is distal to the elbow (farther from the shoulder root).' },
+      { q: 'Ipsilateral structures lie on the same side of the body.', a: true, exp: 'Contralateral structures lie on opposite sides.' },
+      { q: 'A stroke in the left motor cortex typically causes ipsilateral (left-sided) hemiparesis.', a: false, exp: 'Because corticospinal fibers decussate in the medulla, it causes contralateral (right-sided) hemiparesis.' },
+      { q: 'The kidneys and lungs are bilateral organs.', a: true, exp: 'They are paired structures present on both sides.' },
+      { q: '"Volar" is a clinical synonym for the palmar aspect of the hand and wrist.', a: true, exp: 'Commonly used in orthopedics and hand surgery.' },
+      { q: 'The plantar surface refers to the superior (upper) aspect of the foot.', a: false, exp: 'Plantar refers to the inferior (sole) surface; dorsal is the superior surface.' },
+      { q: 'The fibular (peroneal) side of the leg corresponds to the medial side.', a: false, exp: 'Fibular is the lateral side; tibial is the medial side.' },
+      { q: 'In neuroanatomy, "rostral" means toward the nose or anterior along the forebrain axis.', a: true, exp: 'Derived from Latin rostrum (beak/snout).' },
+      { q: 'Flexion typically increases the angle between two articulating bones.', a: false, exp: 'Flexion decreases the angle; extension increases it.' },
+      { q: 'Abduction moves a limb away from the median plane in the coronal plane.', a: true, exp: 'Adduction moves it toward the median plane.' },
+      { q: 'Circumduction combines flexion, abduction, extension, and adduction in a conical sequence.', a: true, exp: 'Characteristic of ball-and-socket joints.' },
+      { q: 'During pronation of the forearm, the radius and ulna lie parallel to each other.', a: false, exp: 'During pronation, the radius crosses over the ulna anteriorly.' },
+      { q: 'Dorsiflexion and plantarflexion occur primarily at the talocrural (ankle) joint.', a: true, exp: 'Inversion and eversion occur at the subtalar and transverse tarsal joints.' },
+      { q: 'Inversion turns the sole of the foot laterally away from the midline.', a: false, exp: 'Inversion turns the sole medially; eversion turns it laterally.' },
+      { q: 'Opposition is a special movement occurring at the thumb carpometacarpal (CMC) saddle joint.', a: true, exp: 'It allows the thumb pad to touch the other fingertips.' },
+      { q: 'The elbow (humeroulnar) joint is a multiaxial ball-and-socket joint.', a: false, exp: 'It is a uniaxial hinge (ginglymus) joint.' },
+      { q: 'The hip joint has greater stability but a smaller range of motion than the shoulder joint.', a: true, exp: 'Due to its deep acetabulum and strong ligaments.' },
+      { q: 'Scoliosis is an abnormal lateral curvature of the vertebral column.', a: true, exp: 'Kyphosis is thoracic posterior convexity; lordosis is lumbar anterior curvature.' },
+      { q: 'Active range of motion (AROM) is performed by the examiner while the patient remains completely relaxed.', a: false, exp: 'That describes passive ROM (PROM).' }
+    ];
+
+    const mcqQuestions = [
+      { q: 'Which term means closer to the feet or lower end of the trunk?', opts: ['Cranial', 'Caudal', 'Ventral', 'Rostral'], a: 1 },
+      { q: 'The patella is located on which aspect of the knee joint?', opts: ['Posterior', 'Anterior', 'Medial', 'Inferior'], a: 1 },
+      { q: 'The lungs lie ________ to the heart.', opts: ['Medial', 'Lateral', 'Proximal', 'Dorsal'], a: 1 },
+      { q: 'Which term describes the position of the middle finger relative to the index and ring fingers?', opts: ['Proximal', 'Distal', 'Intermediate', 'Superficial'], a: 2 },
+      { q: 'Which layer progression moves strictly from superficial to deep in a limb?', opts: ['Muscle -> Fascia -> Skin -> Bone', 'Skin -> Subcutaneous tissue -> Deep fascia -> Muscle -> Bone', 'Deep fascia -> Skin -> Bone -> Muscle', 'Bone -> Muscle -> Skin -> Fascia'], a: 1 },
+      { q: 'The visceral pericardium (epicardium) lies immediately ________ to the myocardium.', opts: ['Deep', 'Superficial', 'Distal', 'Lateral'], a: 1 },
+      { q: 'The ankle is ________ to the knee joint.', opts: ['Superior', 'Proximal', 'Distal', 'Medial'], a: 2 },
+      { q: 'A lesion of the corticospinal tract ABOVE its medullary decussation causes:', opts: ['Ipsilateral hemiparesis', 'Contralateral hemiparesis', 'Bilateral paralysis', 'No motor deficit'], a: 1 },
+      { q: 'The spleen and appendix are examples of ________ structures.', opts: ['Bilateral', 'Unilateral', 'Contralateral', 'Intermediate'], a: 1 },
+      { q: 'Which term denotes the little-finger side of the forearm and hand?', opts: ['Radial', 'Ulnar', 'Tibial', 'Fibular'], a: 1 },
+      { q: 'Where is the dorsalis pedis pulse palpated?', opts: ['Plantar foot', 'Dorsal foot', 'Tibial ankle', 'Fibular knee'], a: 1 },
+      { q: 'Which term is synonymous with the sole of the foot?', opts: ['Palmar', 'Volar', 'Plantar', 'Dorsal'], a: 2 },
+      { q: 'In neuroanatomy, "rostral" along the brainstem means:', opts: ['Inferior', 'Superior', 'Posterior', 'Lateral'], a: 1 },
+      { q: 'Tilting the head backward beyond the neutral upright position is called:', opts: ['Flexion', 'Hyperextension', 'Abduction', 'Circumduction'], a: 1 },
+      { q: 'Moving a limb toward the median plane in the coronal plane is:', opts: ['Abduction', 'Adduction', 'Pronation', 'Eversion'], a: 1 },
+      { q: 'Which movement traces a cone with the distal end of a limb?', opts: ['Rotation', 'Circumduction', 'Supination', 'Protraction'], a: 1 },
+      { q: 'Which forearm movement places the radius and ulna parallel to each other?', opts: ['Pronation', 'Supination', 'Opposition', 'Excursion'], a: 1 },
+      { q: 'Standing on tiptoes is an example of:', opts: ['Dorsiflexion', 'Plantarflexion', 'Inversion', 'Eversion'], a: 1 },
+      { q: 'Inversion and eversion occur primarily at the:', opts: ['Talocrural joint', 'Subtalar and transverse tarsal joints', 'Hip joint', 'Knee joint'], a: 1 },
+      { q: 'Shrugging the shoulders upward is an example of scapular:', opts: ['Depression', 'Elevation', 'Retraction', 'Protraction'], a: 1 },
+      { q: 'Pulling the scapulae posteriorly toward the midline is:', opts: ['Protraction', 'Retraction', 'Elevation', 'Opposition'], a: 1 },
+      { q: 'Which joint allows opposition and reposition of the thumb?', opts: ['Radiocarpal joint', 'Thumb CMC saddle joint', 'Elbow hinge joint', 'Talocrural joint'], a: 1 },
+      { q: 'Side-to-side chewing gliding of the mandible at the TMJ is called:', opts: ['Circumduction', 'Excursion', 'Inversion', 'Supination'], a: 1 },
+      { q: 'What type of joint is the wrist (radiocarpal) joint?', opts: ['Ball-and-socket', 'Hinge', 'Biaxial condyloid (ellipsoid)', 'Pivot'], a: 2 },
+      { q: 'What type of joint is the glenohumeral (shoulder) joint?', opts: ['Multiaxial ball-and-socket', 'Uniaxial hinge', 'Plane gliding', 'Saddle'], a: 0 },
+      { q: 'Which instrument measures joint range of motion in degrees?', opts: ['Stethoscope', 'Goniometer', 'Sphygmomanometer', 'Ophthalmoscope'], a: 1 },
+      { q: 'Which organ is retroperitoneal?', opts: ['Liver', 'Stomach', 'Kidney', 'Spleen'], a: 2 },
+      { q: 'Excessive posterior thoracic convexity ("hunchback") is called:', opts: ['Lordosis', 'Kyphosis', 'Scoliosis', 'Genu varum'], a: 1 },
+      { q: 'Which nerve injury classically produces a winged scapula?', opts: ['Radial nerve', 'Ulnar nerve', 'Long thoracic nerve', 'Median nerve'], a: 2 },
+      { q: 'Fixed shortening of soft tissues after prolonged immobilization is a:', opts: ['Bony block', 'Contracture', 'Hyperextension', 'Luxation'], a: 1 }
+    ];
+
+    const gapQuestions = [
+      { q: 'Closer to the head end of the body is described as ________ (cranial).', a: ['superior'] },
+      { q: 'Closer to the front surface of the body is ________ (ventral).', a: ['anterior'] },
+      { q: 'Closer to the median plane of the body is ________.', a: ['medial'] },
+      { q: 'Farther away from the median plane is ________.', a: ['lateral'] },
+      { q: 'Farther from the external surface of the body is ________.', a: ['deep'] },
+      { q: 'Nearer to the external surface of the body is ________.', a: ['superficial'] },
+      { q: 'Closer to the root or point of attachment of a limb is ________.', a: ['proximal'] },
+      { q: 'Farther away from the root of a limb is ________.', a: ['distal'] },
+      { q: 'Structures on the same side of the body are ________.', a: ['ipsilateral'] },
+      { q: 'Structures on opposite sides of the body are ________.', a: ['contralateral'] },
+      { q: 'Paired structures present on both sides of the body are ________.', a: ['bilateral'] },
+      { q: 'The anterior (palm) surface of the hand is the ________ surface.', a: ['palmar', 'volar'] },
+      { q: 'The thumb side of the forearm is the ________ side.', a: ['radial'] },
+      { q: 'The sole (inferior surface) of the foot is the ________ surface.', a: ['plantar'] },
+      { q: 'The lateral side of the leg corresponding to the fibula is the ________ side.', a: ['fibular', 'peroneal'] },
+      { q: 'In neuroanatomy, toward the nose/beak is termed ________.', a: ['rostral'] },
+      { q: 'Decreasing the angle between two articulating bones is ________.', a: ['flexion'] },
+      { q: 'Moving a limb away from the median plane is ________.', a: ['abduction'] },
+      { q: 'A conical sequence combining flexion, abduction, extension, and adduction is ________.', a: ['circumduction'] },
+      { q: 'Forearm rotation that crosses the radius over the ulna anteriorly is ________.', a: ['pronation'] },
+      { q: 'Forearm rotation that places the radius and ulna parallel is ________.', a: ['supination'] },
+      { q: 'Lifting the dorsum of the foot upward toward the shin is ________.', a: ['dorsiflexion'] },
+      { q: 'Turning the sole of the foot medially is ________.', a: ['inversion'] },
+      { q: 'Turning the sole of the foot laterally is ________.', a: ['eversion'] },
+      { q: 'Moving the scapulae superiorly (shrugging) is ________.', a: ['elevation'] },
+      { q: 'Gliding the scapulae anteriorly (rounding shoulders) is ________.', a: ['protraction'] },
+      { q: 'Sweeping the thumb across the palm to touch the fingertips is ________.', a: ['opposition'] },
+      { q: 'Side-to-side chewing movement of the mandible is lateral ________.', a: ['excursion'] },
+      { q: 'A device used to measure joint angles in degrees is a ________.', a: ['goniometer'] },
+      { q: 'Excessive anterior curvature of the lumbar spine ("swayback") is ________.', a: ['lordosis'] }
+    ];
+
+    const theoryQuestions = [
+      {
+        q: 'Differentiate between the following pairs of anatomical terms and give one example for each: (a) Superior vs. Inferior, (b) Proximal vs. Distal, (c) Ipsilateral vs. Contralateral.',
+        rubric: '(a) Superior (cranial) = nearer head (heart superior to diaphragm); Inferior (caudal) = nearer feet (stomach inferior to lungs). (b) Proximal = nearer limb root/attachment (elbow proximal to wrist); Distal = farther from root (fingers distal to wrist). (c) Ipsilateral = same side (right thumb & right great toe); Contralateral = opposite side (left motor cortex stroke causing right hemiparesis).'
+      },
+      {
+        q: 'Define superficial, intermediate, and deep, illustrating them using either the tissue layers of a limb or the pericardial layers surrounding the heart.',
+        rubric: 'Superficial = nearer surface; Intermediate = between superficial and deep; Deep = farther from surface. Limb example: skin -> subcutaneous tissue -> deep fascia -> muscle -> bone. Pericardial example: fibrous pericardium -> parietal serous pericardium -> pericardial cavity -> visceral serous pericardium (epicardium) -> myocardium.'
+      },
+      {
+        q: 'Explain the anatomical mechanics and joints involved in: (a) Pronation and Supination, (b) Dorsiflexion and Plantarflexion, (c) Inversion and Eversion.',
+        rubric: '(a) Pronation/Supination occur at proximal and distal radioulnar pivot joints: pronation crosses radius over ulna (palm posterior); supination aligns radius and ulna parallel (palm anterior). (b) Dorsiflexion/Plantarflexion occur at talocrural (ankle) hinge joint. (c) Inversion (sole medially) and eversion (sole laterally) occur at subtalar and transverse tarsal joints.'
+      },
+      {
+        q: 'Compare the Shoulder (glenohumeral) joint and the Hip (coxofemoral) joint in terms of joint type, articular surfaces, stability vs. mobility, and movements permitted.',
+        rubric: 'Both are multiaxial ball-and-socket joints permitting flexion, extension, hyperextension, abduction, adduction, medial/lateral rotation, and circumduction. Shoulder: humeral head + shallow glenoid cavity -> maximum mobility, lower stability. Hip: femoral head + deep acetabulum -> greater stability, slightly less range of motion.'
+      },
+      {
+        q: 'Describe four ways anatomical terms of position and movement are applied in clinical practice, including examples of abnormal spinal postures and movement restrictions.',
+        rubric: 'Applications: (1) Physical examination (AROM vs. PROM, goniometry); (2) Organ relations (intraperitoneal vs. retroperitoneal); (3) Fractures/dislocations (angulation, displacement, overriding, anterior/posterior dislocation); (4) Neurological deficits (ipsilateral vs. contralateral hemiparesis). Abnormal postures: kyphosis, lordosis, scoliosis. Restrictions: capsular pattern, bony block, muscle spasm, contracture.'
+      }
+    ];
+
+    function buildExamUI() {
+      document.getElementById('sectionAContainer').innerHTML = tfQuestions.map((item, i) => `
+        <div id="tf-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40">
+          <p class="text-sm font-medium text-med-navy mb-3"><span class="font-bold text-med-royal mr-1.5">${i + 1}.</span>${item.q}</p>
+          <div class="flex flex-wrap gap-3">
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-royal text-sm font-medium text-med-navy">
+              <input type="radio" name="tf_${i}" value="true" class="accent-blue-600" /> True
+            </label>
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-royal text-sm font-medium text-med-navy">
+              <input type="radio" name="tf_${i}" value="false" class="accent-blue-600" /> False
+            </label>
+          </div>
+          <p id="tf-fb-${i}" class="hidden mt-2.5 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      document.getElementById('sectionBContainer').innerHTML = mcqQuestions.map((item, i) => `
+        <div id="mcq-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40">
+          <p class="text-sm font-medium text-med-navy mb-3"><span class="font-bold text-med-cerulean mr-1.5">${i + 1}.</span>${item.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${item.opts.map((opt, j) => `
+              <label class="flex items-start gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-med-border cursor-pointer hover:border-med-cerulean text-sm text-med-navy">
+                <input type="radio" name="mcq_${i}" value="${j}" class="mt-0.5 accent-sky-600" />
+                <span><strong class="text-med-slate mr-1">${String.fromCharCode(65 + j)}.</strong>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="mcq-fb-${i}" class="hidden mt-2.5 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      document.getElementById('sectionCContainer').innerHTML = gapQuestions.map((item, i) => `
+        <div id="gap-card-${i}" class="p-4 rounded-2xl border border-med-border bg-med-ice/40">
+          <label for="gap_${i}" class="block text-sm font-medium text-med-navy mb-2.5">
+            <span class="font-bold text-indigo-600 mr-1.5">${i + 1}.</span>${item.q}
+          </label>
+          <input id="gap_${i}" type="text" placeholder="Type your answer..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl bg-white border border-med-border text-sm text-med-navy focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p id="gap-fb-${i}" class="hidden mt-2 text-xs font-medium"></p>
+        </div>
+      `).join('');
+
+      document.getElementById('sectionDContainer').innerHTML = theoryQuestions.map((item, i) => `
+        <div class="p-5 rounded-2xl border border-med-border bg-med-ice/40">
+          <p class="text-sm font-semibold text-med-navy mb-3"><span class="font-bold text-med-royal mr-1.5">Q${i + 1}.</span>${item.q}</p>
+          <textarea id="theory_${i}" rows="4" placeholder="Write your detailed answer here..." class="w-full p-4 rounded-xl bg-white border border-med-border text-sm text-med-navy focus:outline-none focus:ring-2 focus:ring-med-royal resize-y"></textarea>
+          <details id="rubric_${i}" class="hidden mt-3 rounded-xl bg-white border border-med-border p-4">
+            <summary class="text-xs font-bold uppercase tracking-wider text-med-royal cursor-pointer select-none">View Model Answer Rubric</summary>
+            <p class="mt-2.5 text-sm text-med-slate leading-relaxed">${item.rubric}</p>
+          </details>
+        </div>
+      `).join('');
+    }
+
+    buildExamUI();
+
+    let timeLeft = 3600;
+    let timerInterval = null;
+    let examSubmitted = false;
+
+    const examCover = document.getElementById('examCover');
+    const examActive = document.getElementById('examActive');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const scoreDashboard = document.getElementById('scoreDashboard');
+    const confirmModal = document.getElementById('confirmModal');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(timeLeft);
+      timerDisplay.classList.remove('bg-med-ice', 'text-med-navy', 'bg-amber-100', 'text-amber-800', 'bg-red-100', 'text-red-700', 'timer-danger');
+      if (timeLeft <= 120) {
+        timerDisplay.classList.add('bg-red-100', 'text-red-700', 'timer-danger');
+      } else if (timeLeft <= 600) {
+        timerDisplay.classList.add('bg-amber-100', 'text-amber-800');
+      } else {
+        timerDisplay.classList.add('bg-med-ice', 'text-med-navy');
+      }
+    }
+
+    function startExam() {
+      examSubmitted = false;
+      timeLeft = 3600;
+      updateTimerUI();
+      examCover.classList.add('hidden');
+      examActive.classList.remove('hidden');
+      scoreDashboard.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timeLeft <= 1) {
+          timeLeft = 0;
+          updateTimerUI();
+          clearInterval(timerInterval);
+          gradeExamination();
+          return;
+        }
+        timeLeft--;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function gradeExamination() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      clearInterval(timerInterval);
+      confirmModal.classList.add('hidden');
+
+      let scoreA = 0, scoreB = 0, scoreC = 0;
+
+      tfQuestions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="tf_${i}"]:checked`);
+        const card = document.getElementById(`tf-card-${i}`);
+        const fb = document.getElementById(`tf-fb-${i}`);
+        const isCorrect = selected && selected.value === String(item.a);
+        if (isCorrect) scoreA++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.className = `mt-2.5 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = `${isCorrect ? 'Correct!' : `Incorrect. Answer: ${item.a ? 'True' : 'False'}.`} ${item.exp}`;
+      });
+
+      mcqQuestions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="mcq_${i}"]:checked`);
+        const card = document.getElementById(`mcq-card-${i}`);
+        const fb = document.getElementById(`mcq-fb-${i}`);
+        const isCorrect = selected && Number(selected.value) === item.a;
+        if (isCorrect) scoreB++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.className = `mt-2.5 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = isCorrect ? 'Correct!' : `Incorrect. Correct answer: ${String.fromCharCode(65 + item.a)}. ${item.opts[item.a]}`;
+      });
+
+      gapQuestions.forEach((item, i) => {
+        const input = document.getElementById(`gap_${i}`);
+        const card = document.getElementById(`gap-card-${i}`);
+        const fb = document.getElementById(`gap-fb-${i}`);
+        const isCorrect = item.a.includes(input.value.trim().toLowerCase());
+        if (isCorrect) scoreC++;
+        card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}`;
+        fb.className = `mt-2 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        fb.textContent = isCorrect ? 'Correct!' : `Incorrect. Expected answer: ${item.a[0]}`;
+      });
+
+      theoryQuestions.forEach((_, i) => {
+        document.getElementById(`rubric_${i}`).classList.remove('hidden');
+      });
+
+      examActive.querySelectorAll('input, textarea').forEach(el => { el.disabled = true; });
+      document.getElementById('topSubmitBtn').disabled = true;
+      document.getElementById('bottomSubmitBtn').disabled = true;
+
+      const total = scoreA + scoreB + scoreC;
+      const pct = Math.round((total / 85) * 100);
+      document.getElementById('secAScore').textContent = `${scoreA} / 25`;
+      document.getElementById('secBScore').textContent = `${scoreB} / 30`;
+      document.getElementById('secCScore').textContent = `${scoreC} / 30`;
+      document.getElementById('totalScoreDisplay').textContent = `${total} / 85 Objective Marks`;
+      document.getElementById('totalPctDisplay').textContent = `${pct}%`;
+      document.getElementById('resultHeadline').textContent = pct >= 70 ? 'Excellent Performance!' : pct >= 50 ? 'Good Effort — Keep Reviewing' : 'Keep Studying & Try Again';
+      scoreDashboard.classList.remove('hidden');
+      scoreDashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('startExamBtn').addEventListener('click', startExam);
+    document.getElementById('topSubmitBtn').addEventListener('click', () => { if (!examSubmitted) confirmModal.classList.remove('hidden'); });
+    document.getElementById('bottomSubmitBtn').addEventListener('click', () => { if (!examSubmitted) confirmModal.classList.remove('hidden'); });
+    document.getElementById('cancelSubmitBtn').addEventListener('click', () => confirmModal.classList.add('hidden'));
+    document.getElementById('confirmSubmitBtn').addEventListener('click', gradeExamination);
+    document.getElementById('retakeExamBtn').addEventListener('click', () => {
+      buildExamUI();
+      document.getElementById('topSubmitBtn').disabled = false;
+      document.getElementById('bottomSubmitBtn').disabled = false;
+      startExam();
+    });
+  </script>
+</body>
+</html>
